@@ -3,7 +3,7 @@ var __commonJS = (cb, mod) => function __require() {
   return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
 };
 var require_index_001 = __commonJS({
-  "assets/index-D5hZyunP.js"(exports, module) {
+  "assets/index-BdF9DbgC.js"(exports, module) {
     var commonjsGlobal = typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : {};
     function getDefaultExportFromCjs(x) {
       return x && x.__esModule && Object.prototype.hasOwnProperty.call(x, "default") ? x["default"] : x;
@@ -76,11 +76,11 @@ var require_index_001 = __commonJS({
           if (last2 !== first) {
             heap[0] = last2;
             a: for (var index = 0, length = heap.length, halfLength = length >>> 1; index < halfLength; ) {
-              var leftIndex = 2 * (index + 1) - 1, left2 = heap[leftIndex], rightIndex = leftIndex + 1, right2 = heap[rightIndex];
-              if (0 > compare(left2, last2))
-                rightIndex < length && 0 > compare(right2, left2) ? (heap[index] = right2, heap[rightIndex] = last2, index = rightIndex) : (heap[index] = left2, heap[leftIndex] = last2, index = leftIndex);
-              else if (rightIndex < length && 0 > compare(right2, last2))
-                heap[index] = right2, heap[rightIndex] = last2, index = rightIndex;
+              var leftIndex = 2 * (index + 1) - 1, left = heap[leftIndex], rightIndex = leftIndex + 1, right = heap[rightIndex];
+              if (0 > compare(left, last2))
+                rightIndex < length && 0 > compare(right, left) ? (heap[index] = right, heap[rightIndex] = last2, index = rightIndex) : (heap[index] = left, heap[leftIndex] = last2, index = leftIndex);
+              else if (rightIndex < length && 0 > compare(right, last2))
+                heap[index] = right, heap[rightIndex] = last2, index = rightIndex;
               else break a;
             }
           }
@@ -2087,11 +2087,11 @@ var require_index_001 = __commonJS({
       var root2 = null, startText = null, fallbackText = null;
       function getData() {
         if (fallbackText) return fallbackText;
-        var start2, startValue = startText, startLength = startValue.length, end2, endValue = "value" in root2 ? root2.value : root2.textContent, endLength = endValue.length;
-        for (start2 = 0; start2 < startLength && startValue[start2] === endValue[start2]; start2++) ;
-        var minEnd = startLength - start2;
-        for (end2 = 1; end2 <= minEnd && startValue[startLength - end2] === endValue[endLength - end2]; end2++) ;
-        return fallbackText = endValue.slice(start2, 1 < end2 ? 1 - end2 : void 0);
+        var start, startValue = startText, startLength = startValue.length, end, endValue = "value" in root2 ? root2.value : root2.textContent, endLength = endValue.length;
+        for (start = 0; start < startLength && startValue[start] === endValue[start]; start++) ;
+        var minEnd = startLength - start;
+        for (end = 1; end <= minEnd && startValue[startLength - end] === endValue[endLength - end]; end++) ;
+        return fallbackText = endValue.slice(start, 1 < end ? 1 - end : void 0);
       }
       function getEventCharCode(nativeEvent) {
         var keyCode = nativeEvent.keyCode;
@@ -2447,7 +2447,7 @@ var require_index_001 = __commonJS({
         return x === y && (0 !== x || 1 / x === 1 / y) || x !== x && y !== y;
       }
       var objectIs = "function" === typeof Object.is ? Object.is : is;
-      function shallowEqual2(objA, objB) {
+      function shallowEqual(objA, objB) {
         if (objectIs(objA, objB)) return true;
         if ("object" !== typeof objA || null === objA || "object" !== typeof objB || null === objB)
           return false;
@@ -2464,14 +2464,14 @@ var require_index_001 = __commonJS({
         for (; node && node.firstChild; ) node = node.firstChild;
         return node;
       }
-      function getNodeForCharacterOffset(root3, offset2) {
+      function getNodeForCharacterOffset(root3, offset) {
         var node = getLeafNode(root3);
         root3 = 0;
         for (var nodeEnd; node; ) {
           if (3 === node.nodeType) {
             nodeEnd = root3 + node.textContent.length;
-            if (root3 <= offset2 && nodeEnd >= offset2)
-              return { node, offset: offset2 - root3 };
+            if (root3 <= offset && nodeEnd >= offset)
+              return { node, offset: offset - root3 };
             root3 = nodeEnd;
           }
           a: {
@@ -2516,7 +2516,7 @@ var require_index_001 = __commonJS({
           anchorOffset: doc.anchorOffset,
           focusNode: doc.focusNode,
           focusOffset: doc.focusOffset
-        }), lastSelection && shallowEqual2(lastSelection, doc) || (lastSelection = doc, doc = accumulateTwoPhaseListeners(activeElementInst, "onSelect"), 0 < doc.length && (nativeEvent = new SyntheticEvent(
+        }), lastSelection && shallowEqual(lastSelection, doc) || (lastSelection = doc, doc = accumulateTwoPhaseListeners(activeElementInst, "onSelect"), 0 < doc.length && (nativeEvent = new SyntheticEvent(
           "onSelect",
           "select",
           null,
@@ -5112,10 +5112,10 @@ var require_index_001 = __commonJS({
           );
         },
         useTransition: function() {
-          var booleanOrThenable = updateReducer(basicStateReducer)[0], start2 = updateWorkInProgressHook().memoizedState;
+          var booleanOrThenable = updateReducer(basicStateReducer)[0], start = updateWorkInProgressHook().memoizedState;
           return [
             "boolean" === typeof booleanOrThenable ? booleanOrThenable : useThenable(booleanOrThenable),
-            start2
+            start
           ];
         },
         useSyncExternalStore: updateSyncExternalStore,
@@ -5157,10 +5157,10 @@ var require_index_001 = __commonJS({
           );
         },
         useTransition: function() {
-          var booleanOrThenable = rerenderReducer(basicStateReducer)[0], start2 = updateWorkInProgressHook().memoizedState;
+          var booleanOrThenable = rerenderReducer(basicStateReducer)[0], start = updateWorkInProgressHook().memoizedState;
           return [
             "boolean" === typeof booleanOrThenable ? booleanOrThenable : useThenable(booleanOrThenable),
-            start2
+            start
           ];
         },
         useSyncExternalStore: updateSyncExternalStore,
@@ -5215,7 +5215,7 @@ var require_index_001 = __commonJS({
       };
       function checkShouldComponentUpdate(workInProgress2, ctor, oldProps, newProps, oldState, newState, nextContext) {
         workInProgress2 = workInProgress2.stateNode;
-        return "function" === typeof workInProgress2.shouldComponentUpdate ? workInProgress2.shouldComponentUpdate(newProps, newState, nextContext) : ctor.prototype && ctor.prototype.isPureReactComponent ? !shallowEqual2(oldProps, newProps) || !shallowEqual2(oldState, newState) : true;
+        return "function" === typeof workInProgress2.shouldComponentUpdate ? workInProgress2.shouldComponentUpdate(newProps, newState, nextContext) : ctor.prototype && ctor.prototype.isPureReactComponent ? !shallowEqual(oldProps, newProps) || !shallowEqual(oldState, newState) : true;
       }
       function callComponentWillReceiveProps(workInProgress2, instance, newProps, nextContext) {
         workInProgress2 = instance.state;
@@ -5428,7 +5428,7 @@ var require_index_001 = __commonJS({
         if (!checkScheduledUpdateOrContext(current, renderLanes2)) {
           var prevProps = type.memoizedProps;
           Component = Component.compare;
-          Component = null !== Component ? Component : shallowEqual2;
+          Component = null !== Component ? Component : shallowEqual;
           if (Component(prevProps, nextProps) && current.ref === workInProgress2.ref)
             return bailoutOnAlreadyFinishedWork(current, workInProgress2, renderLanes2);
         }
@@ -5441,7 +5441,7 @@ var require_index_001 = __commonJS({
       function updateSimpleMemoComponent(current, workInProgress2, Component, nextProps, renderLanes2) {
         if (null !== current) {
           var prevProps = current.memoizedProps;
-          if (shallowEqual2(prevProps, nextProps) && current.ref === workInProgress2.ref)
+          if (shallowEqual(prevProps, nextProps) && current.ref === workInProgress2.ref)
             if (didReceiveUpdate = false, workInProgress2.pendingProps = nextProps = prevProps, checkScheduledUpdateOrContext(current, renderLanes2))
               0 !== (current.flags & 131072) && (didReceiveUpdate = true);
             else
@@ -7156,11 +7156,11 @@ var require_index_001 = __commonJS({
                   JSCompiler_temp = null;
                   break a;
                 }
-                var length = 0, start2 = -1, end2 = -1, indexWithinAnchor = 0, indexWithinFocus = 0, node = root3, parentNode = null;
+                var length = 0, start = -1, end = -1, indexWithinAnchor = 0, indexWithinFocus = 0, node = root3, parentNode = null;
                 b: for (; ; ) {
                   for (var next; ; ) {
-                    node !== JSCompiler_temp || 0 !== anchorOffset && 3 !== node.nodeType || (start2 = length + anchorOffset);
-                    node !== focusNode || 0 !== selection && 3 !== node.nodeType || (end2 = length + selection);
+                    node !== JSCompiler_temp || 0 !== anchorOffset && 3 !== node.nodeType || (start = length + anchorOffset);
+                    node !== focusNode || 0 !== selection && 3 !== node.nodeType || (end = length + selection);
                     3 === node.nodeType && (length += node.nodeValue.length);
                     if (null === (next = node.firstChild)) break;
                     parentNode = node;
@@ -7168,15 +7168,15 @@ var require_index_001 = __commonJS({
                   }
                   for (; ; ) {
                     if (node === root3) break b;
-                    parentNode === JSCompiler_temp && ++indexWithinAnchor === anchorOffset && (start2 = length);
-                    parentNode === focusNode && ++indexWithinFocus === selection && (end2 = length);
+                    parentNode === JSCompiler_temp && ++indexWithinAnchor === anchorOffset && (start = length);
+                    parentNode === focusNode && ++indexWithinFocus === selection && (end = length);
                     if (null !== (next = node.nextSibling)) break;
                     node = parentNode;
                     parentNode = node.parentNode;
                   }
                   node = next;
                 }
-                JSCompiler_temp = -1 === start2 || -1 === end2 ? null : { start: start2, end: end2 };
+                JSCompiler_temp = -1 === start || -1 === end ? null : { start, end };
               } else JSCompiler_temp = null;
             }
           JSCompiler_temp = JSCompiler_temp || { start: 0, end: 0 };
@@ -9183,11 +9183,11 @@ var require_index_001 = __commonJS({
                 priorFocusedElem
               )) {
                 if (null !== priorSelectionRange && hasSelectionCapabilities(priorFocusedElem)) {
-                  var start2 = priorSelectionRange.start, end2 = priorSelectionRange.end;
-                  void 0 === end2 && (end2 = start2);
+                  var start = priorSelectionRange.start, end = priorSelectionRange.end;
+                  void 0 === end && (end = start);
                   if ("selectionStart" in priorFocusedElem)
-                    priorFocusedElem.selectionStart = start2, priorFocusedElem.selectionEnd = Math.min(
-                      end2,
+                    priorFocusedElem.selectionStart = start, priorFocusedElem.selectionEnd = Math.min(
+                      end,
                       priorFocusedElem.value.length
                     );
                   else {
@@ -16479,8 +16479,8 @@ ${cause.stack}`;
       * }
       * ```
       */
-      in(column, values2) {
-        const cleanedValues = Array.from(new Set(values2)).map((s) => {
+      in(column, values) {
+        const cleanedValues = Array.from(new Set(values)).map((s) => {
           if (typeof s === "string" && PostgrestReservedCharsRegexp.test(s)) return `"${s}"`;
           else return `${s}`;
         }).join(",");
@@ -16493,8 +16493,8 @@ ${cause.stack}`;
       * @param column - The column to filter on
       * @param values - The values array to filter with
       */
-      notIn(column, values2) {
-        const cleanedValues = Array.from(new Set(values2)).map((s) => {
+      notIn(column, values) {
+        const cleanedValues = Array.from(new Set(values)).map((s) => {
           if (typeof s === "string" && PostgrestReservedCharsRegexp.test(s)) return `"${s}"`;
           else return `${s}`;
         }).join(",");
@@ -18631,14 +18631,14 @@ ${cause.stack}`;
       * }
       * ```
       */
-      insert(values2, { count, defaultToNull = true } = {}) {
+      insert(values, { count, defaultToNull = true } = {}) {
         var _this$fetch;
         const method = "POST";
         const { url, headers } = this.cloneRequestState();
         if (count) headers.append("Prefer", `count=${count}`);
         if (!defaultToNull) headers.append("Prefer", `missing=default`);
-        if (Array.isArray(values2)) {
-          const columns = values2.reduce((acc, x) => acc.concat(Object.keys(x)), []);
+        if (Array.isArray(values)) {
+          const columns = values.reduce((acc, x) => acc.concat(Object.keys(x)), []);
           if (columns.length > 0) {
             const uniqueColumns = [...new Set(columns)].map((column) => `"${column}"`);
             url.searchParams.set("columns", uniqueColumns.join(","));
@@ -18649,7 +18649,7 @@ ${cause.stack}`;
           url,
           headers,
           schema: this.schema,
-          body: values2,
+          body: values,
           fetch: (_this$fetch = this.fetch) !== null && _this$fetch !== void 0 ? _this$fetch : fetch,
           urlLengthLimit: this.urlLengthLimit,
           retry: this.retry
@@ -18863,7 +18863,7 @@ ${cause.stack}`;
       * }
       * ```
       */
-      upsert(values2, { onConflict, ignoreDuplicates = false, count, defaultToNull = true } = {}) {
+      upsert(values, { onConflict, ignoreDuplicates = false, count, defaultToNull = true } = {}) {
         var _this$fetch2;
         const method = "POST";
         const { url, headers } = this.cloneRequestState();
@@ -18871,8 +18871,8 @@ ${cause.stack}`;
         if (onConflict !== void 0) url.searchParams.set("on_conflict", onConflict);
         if (count) headers.append("Prefer", `count=${count}`);
         if (!defaultToNull) headers.append("Prefer", "missing=default");
-        if (Array.isArray(values2)) {
-          const columns = values2.reduce((acc, x) => acc.concat(Object.keys(x)), []);
+        if (Array.isArray(values)) {
+          const columns = values.reduce((acc, x) => acc.concat(Object.keys(x)), []);
           if (columns.length > 0) {
             const uniqueColumns = [...new Set(columns)].map((column) => `"${column}"`);
             url.searchParams.set("columns", uniqueColumns.join(","));
@@ -18883,7 +18883,7 @@ ${cause.stack}`;
           url,
           headers,
           schema: this.schema,
-          body: values2,
+          body: values,
           fetch: (_this$fetch2 = this.fetch) !== null && _this$fetch2 !== void 0 ? _this$fetch2 : fetch,
           urlLengthLimit: this.urlLengthLimit,
           retry: this.retry
@@ -19028,7 +19028,7 @@ ${cause.stack}`;
       * }
       * ```
       */
-      update(values2, { count } = {}) {
+      update(values, { count } = {}) {
         var _this$fetch3;
         const method = "PATCH";
         const { url, headers } = this.cloneRequestState();
@@ -19038,7 +19038,7 @@ ${cause.stack}`;
           url,
           headers,
           schema: this.schema,
-          body: values2,
+          body: values,
           fetch: (_this$fetch3 = this.fetch) !== null && _this$fetch3 !== void 0 ? _this$fetch3 : fetch,
           urlLengthLimit: this.urlLengthLimit,
           retry: this.retry
@@ -19178,30 +19178,30 @@ ${cause.stack}`;
         });
       }
     };
-    function _typeof$3(o) {
+    function _typeof$2(o) {
       "@babel/helpers - typeof";
-      return _typeof$3 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$1) {
+      return _typeof$2 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$1) {
         return typeof o$1;
       } : function(o$1) {
         return o$1 && "function" == typeof Symbol && o$1.constructor === Symbol && o$1 !== Symbol.prototype ? "symbol" : typeof o$1;
-      }, _typeof$3(o);
+      }, _typeof$2(o);
     }
-    function toPrimitive$3(t, r2) {
-      if ("object" != _typeof$3(t) || !t) return t;
+    function toPrimitive$2(t, r2) {
+      if ("object" != _typeof$2(t) || !t) return t;
       var e = t[Symbol.toPrimitive];
       if (void 0 !== e) {
         var i = e.call(t, r2);
-        if ("object" != _typeof$3(i)) return i;
+        if ("object" != _typeof$2(i)) return i;
         throw new TypeError("@@toPrimitive must return a primitive value.");
       }
       return ("string" === r2 ? String : Number)(t);
     }
-    function toPropertyKey$3(t) {
-      var i = toPrimitive$3(t, "string");
-      return "symbol" == _typeof$3(i) ? i : i + "";
+    function toPropertyKey$2(t) {
+      var i = toPrimitive$2(t, "string");
+      return "symbol" == _typeof$2(i) ? i : i + "";
     }
     function _defineProperty$2(e, r2, t) {
-      return (r2 = toPropertyKey$3(r2)) in e ? Object.defineProperty(e, r2, {
+      return (r2 = toPropertyKey$2(r2)) in e ? Object.defineProperty(e, r2, {
         value: t,
         enumerable: true,
         configurable: true,
@@ -19735,19 +19735,19 @@ Suggested solution: ${env2.workaround}`;
         const metaLength = this.USER_BROADCAST_PUSH_META_LENGTH + joinRef.length + ref.length + topic.length + userEvent.length + metadata.length;
         const header = new ArrayBuffer(this.HEADER_LENGTH + metaLength);
         let view = new DataView(header);
-        let offset2 = 0;
-        view.setUint8(offset2++, this.KINDS.userBroadcastPush);
-        view.setUint8(offset2++, joinRef.length);
-        view.setUint8(offset2++, ref.length);
-        view.setUint8(offset2++, topic.length);
-        view.setUint8(offset2++, userEvent.length);
-        view.setUint8(offset2++, metadata.length);
-        view.setUint8(offset2++, encodingType);
-        Array.from(joinRef, (char) => view.setUint8(offset2++, char.charCodeAt(0)));
-        Array.from(ref, (char) => view.setUint8(offset2++, char.charCodeAt(0)));
-        Array.from(topic, (char) => view.setUint8(offset2++, char.charCodeAt(0)));
-        Array.from(userEvent, (char) => view.setUint8(offset2++, char.charCodeAt(0)));
-        Array.from(metadata, (char) => view.setUint8(offset2++, char.charCodeAt(0)));
+        let offset = 0;
+        view.setUint8(offset++, this.KINDS.userBroadcastPush);
+        view.setUint8(offset++, joinRef.length);
+        view.setUint8(offset++, ref.length);
+        view.setUint8(offset++, topic.length);
+        view.setUint8(offset++, userEvent.length);
+        view.setUint8(offset++, metadata.length);
+        view.setUint8(offset++, encodingType);
+        Array.from(joinRef, (char) => view.setUint8(offset++, char.charCodeAt(0)));
+        Array.from(ref, (char) => view.setUint8(offset++, char.charCodeAt(0)));
+        Array.from(topic, (char) => view.setUint8(offset++, char.charCodeAt(0)));
+        Array.from(userEvent, (char) => view.setUint8(offset++, char.charCodeAt(0)));
+        Array.from(metadata, (char) => view.setUint8(offset++, char.charCodeAt(0)));
         var combined = new Uint8Array(header.byteLength + encodedPayload.byteLength);
         combined.set(new Uint8Array(header), 0);
         combined.set(new Uint8Array(encodedPayload), header.byteLength);
@@ -19779,14 +19779,14 @@ Suggested solution: ${env2.workaround}`;
         const userEventSize = view.getUint8(2);
         const metadataSize = view.getUint8(3);
         const payloadEncoding = view.getUint8(4);
-        let offset2 = this.HEADER_LENGTH + 4;
-        const topic = decoder.decode(buffer.slice(offset2, offset2 + topicSize));
-        offset2 = offset2 + topicSize;
-        const userEvent = decoder.decode(buffer.slice(offset2, offset2 + userEventSize));
-        offset2 = offset2 + userEventSize;
-        const metadata = decoder.decode(buffer.slice(offset2, offset2 + metadataSize));
-        offset2 = offset2 + metadataSize;
-        const payload = buffer.slice(offset2, buffer.byteLength);
+        let offset = this.HEADER_LENGTH + 4;
+        const topic = decoder.decode(buffer.slice(offset, offset + topicSize));
+        offset = offset + topicSize;
+        const userEvent = decoder.decode(buffer.slice(offset, offset + userEventSize));
+        offset = offset + userEventSize;
+        const metadata = decoder.decode(buffer.slice(offset, offset + metadataSize));
+        offset = offset + metadataSize;
+        const payload = buffer.slice(offset, buffer.byteLength);
         const parsedPayload = payloadEncoding === this.JSON_ENCODING ? JSON.parse(decoder.decode(payload)) : payload;
         const data2 = {
           type: this.BROADCAST_EVENT,
@@ -20992,16 +20992,16 @@ Suggested solution: ${env2.workaround}`;
         let metaLength = this.META_LENGTH + join_ref.length + ref.length + topic.length + event.length;
         let header = new ArrayBuffer(this.HEADER_LENGTH + metaLength);
         let view = new DataView(header);
-        let offset2 = 0;
-        view.setUint8(offset2++, this.KINDS.push);
-        view.setUint8(offset2++, join_ref.length);
-        view.setUint8(offset2++, ref.length);
-        view.setUint8(offset2++, topic.length);
-        view.setUint8(offset2++, event.length);
-        Array.from(join_ref, (char) => view.setUint8(offset2++, char.charCodeAt(0)));
-        Array.from(ref, (char) => view.setUint8(offset2++, char.charCodeAt(0)));
-        Array.from(topic, (char) => view.setUint8(offset2++, char.charCodeAt(0)));
-        Array.from(event, (char) => view.setUint8(offset2++, char.charCodeAt(0)));
+        let offset = 0;
+        view.setUint8(offset++, this.KINDS.push);
+        view.setUint8(offset++, join_ref.length);
+        view.setUint8(offset++, ref.length);
+        view.setUint8(offset++, topic.length);
+        view.setUint8(offset++, event.length);
+        Array.from(join_ref, (char) => view.setUint8(offset++, char.charCodeAt(0)));
+        Array.from(ref, (char) => view.setUint8(offset++, char.charCodeAt(0)));
+        Array.from(topic, (char) => view.setUint8(offset++, char.charCodeAt(0)));
+        Array.from(event, (char) => view.setUint8(offset++, char.charCodeAt(0)));
         var combined = new Uint8Array(header.byteLength + payload.byteLength);
         combined.set(new Uint8Array(header), 0);
         combined.set(new Uint8Array(payload), header.byteLength);
@@ -21028,14 +21028,14 @@ Suggested solution: ${env2.workaround}`;
         let joinRefSize = view.getUint8(1);
         let topicSize = view.getUint8(2);
         let eventSize = view.getUint8(3);
-        let offset2 = this.HEADER_LENGTH + this.META_LENGTH - 1;
-        let joinRef = decoder.decode(buffer.slice(offset2, offset2 + joinRefSize));
-        offset2 = offset2 + joinRefSize;
-        let topic = decoder.decode(buffer.slice(offset2, offset2 + topicSize));
-        offset2 = offset2 + topicSize;
-        let event = decoder.decode(buffer.slice(offset2, offset2 + eventSize));
-        offset2 = offset2 + eventSize;
-        let data2 = buffer.slice(offset2, buffer.byteLength);
+        let offset = this.HEADER_LENGTH + this.META_LENGTH - 1;
+        let joinRef = decoder.decode(buffer.slice(offset, offset + joinRefSize));
+        offset = offset + joinRefSize;
+        let topic = decoder.decode(buffer.slice(offset, offset + topicSize));
+        offset = offset + topicSize;
+        let event = decoder.decode(buffer.slice(offset, offset + eventSize));
+        offset = offset + eventSize;
+        let data2 = buffer.slice(offset, buffer.byteLength);
         return { join_ref: joinRef, ref: null, topic, event, payload: data2 };
       },
       /** @private */
@@ -21044,16 +21044,16 @@ Suggested solution: ${env2.workaround}`;
         let refSize = view.getUint8(2);
         let topicSize = view.getUint8(3);
         let eventSize = view.getUint8(4);
-        let offset2 = this.HEADER_LENGTH + this.META_LENGTH;
-        let joinRef = decoder.decode(buffer.slice(offset2, offset2 + joinRefSize));
-        offset2 = offset2 + joinRefSize;
-        let ref = decoder.decode(buffer.slice(offset2, offset2 + refSize));
-        offset2 = offset2 + refSize;
-        let topic = decoder.decode(buffer.slice(offset2, offset2 + topicSize));
-        offset2 = offset2 + topicSize;
-        let event = decoder.decode(buffer.slice(offset2, offset2 + eventSize));
-        offset2 = offset2 + eventSize;
-        let data2 = buffer.slice(offset2, buffer.byteLength);
+        let offset = this.HEADER_LENGTH + this.META_LENGTH;
+        let joinRef = decoder.decode(buffer.slice(offset, offset + joinRefSize));
+        offset = offset + joinRefSize;
+        let ref = decoder.decode(buffer.slice(offset, offset + refSize));
+        offset = offset + refSize;
+        let topic = decoder.decode(buffer.slice(offset, offset + topicSize));
+        offset = offset + topicSize;
+        let event = decoder.decode(buffer.slice(offset, offset + eventSize));
+        offset = offset + eventSize;
+        let data2 = buffer.slice(offset, buffer.byteLength);
         let payload = { status: event, response: data2 };
         return { join_ref: joinRef, ref, topic, event: CHANNEL_EVENTS.reply, payload };
       },
@@ -21061,12 +21061,12 @@ Suggested solution: ${env2.workaround}`;
       decodeBroadcast(buffer, view, decoder) {
         let topicSize = view.getUint8(1);
         let eventSize = view.getUint8(2);
-        let offset2 = this.HEADER_LENGTH + 2;
-        let topic = decoder.decode(buffer.slice(offset2, offset2 + topicSize));
-        offset2 = offset2 + topicSize;
-        let event = decoder.decode(buffer.slice(offset2, offset2 + eventSize));
-        offset2 = offset2 + eventSize;
-        let data2 = buffer.slice(offset2, buffer.byteLength);
+        let offset = this.HEADER_LENGTH + 2;
+        let topic = decoder.decode(buffer.slice(offset, offset + topicSize));
+        offset = offset + topicSize;
+        let event = decoder.decode(buffer.slice(offset, offset + eventSize));
+        offset = offset + eventSize;
+        let data2 = buffer.slice(offset, buffer.byteLength);
         return { join_ref: null, ref: null, topic, event, payload: data2 };
       }
     };
@@ -23938,30 +23938,30 @@ Option 2: Install and provide the "ws" package:
         return this.tableOps.createTableIfNotExists(namespace, request);
       }
     };
-    function _typeof$2(o) {
+    function _typeof$1(o) {
       "@babel/helpers - typeof";
-      return _typeof$2 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$1) {
+      return _typeof$1 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$1) {
         return typeof o$1;
       } : function(o$1) {
         return o$1 && "function" == typeof Symbol && o$1.constructor === Symbol && o$1 !== Symbol.prototype ? "symbol" : typeof o$1;
-      }, _typeof$2(o);
+      }, _typeof$1(o);
     }
-    function toPrimitive$2(t, r2) {
-      if ("object" != _typeof$2(t) || !t) return t;
+    function toPrimitive$1(t, r2) {
+      if ("object" != _typeof$1(t) || !t) return t;
       var e = t[Symbol.toPrimitive];
       if (void 0 !== e) {
         var i = e.call(t, r2);
-        if ("object" != _typeof$2(i)) return i;
+        if ("object" != _typeof$1(i)) return i;
         throw new TypeError("@@toPrimitive must return a primitive value.");
       }
       return ("string" === r2 ? String : Number)(t);
     }
-    function toPropertyKey$2(t) {
-      var i = toPrimitive$2(t, "string");
-      return "symbol" == _typeof$2(i) ? i : i + "";
+    function toPropertyKey$1(t) {
+      var i = toPrimitive$1(t, "string");
+      return "symbol" == _typeof$1(i) ? i : i + "";
     }
     function _defineProperty$1(e, r2, t) {
-      return (r2 = toPropertyKey$2(r2)) in e ? Object.defineProperty(e, r2, {
+      return (r2 = toPropertyKey$1(r2)) in e ? Object.defineProperty(e, r2, {
         value: t,
         enumerable: true,
         configurable: true,
@@ -24145,7 +24145,7 @@ Option 2: Install and provide the "ws" package:
       };
     }
     const defaultApi = createFetchApi("storage");
-    const { get: get$1, post, put, head: head$1, remove } = defaultApi;
+    const { get: get$1, post, put, head, remove } = defaultApi;
     const vectorsApi = createFetchApi("vectors");
     var BaseApiClient = class {
       /**
@@ -24943,7 +24943,7 @@ Option 2: Install and provide the "ws" package:
         var _this11 = this;
         const _path = _this11._getFinalPath(path);
         try {
-          await head$1(_this11.fetch, `${_this11.url}/object/${_path}`, { headers: _this11.headers });
+          await head(_this11.fetch, `${_this11.url}/object/${_path}`, { headers: _this11.headers });
           return {
             data: true,
             error: null
@@ -26895,13 +26895,13 @@ Option 2: Install and provide the "ws" package:
     function generateCallbackId() {
       return /* @__PURE__ */ Symbol("auth-callback");
     }
-    const isBrowser$1 = () => typeof window !== "undefined" && typeof document !== "undefined";
+    const isBrowser = () => typeof window !== "undefined" && typeof document !== "undefined";
     const localStorageWriteTests = {
       tested: false,
       writable: false
     };
     const supportsLocalStorage = () => {
-      if (!isBrowser$1()) {
+      if (!isBrowser()) {
         return false;
       }
       try {
@@ -27047,8 +27047,8 @@ Option 2: Install and provide the "ws" package:
     async function sha256(randomString) {
       const encoder = new TextEncoder();
       const encodedData = encoder.encode(randomString);
-      const hash2 = await crypto.subtle.digest("SHA-256", encodedData);
-      const bytes = new Uint8Array(hash2);
+      const hash = await crypto.subtle.digest("SHA-256", encodedData);
+      const bytes = new Uint8Array(hash);
       return Array.from(bytes).map((c) => String.fromCharCode(c)).join("");
     }
     async function generatePKCEChallenge(verifier) {
@@ -28920,7 +28920,7 @@ ${suffix}`;
     }
     function browserSupportsWebAuthn() {
       var _a, _b;
-      return !!(isBrowser$1() && "PublicKeyCredential" in window && window.PublicKeyCredential && "credentials" in navigator && typeof ((_a = navigator === null || navigator === void 0 ? void 0 : navigator.credentials) === null || _a === void 0 ? void 0 : _a.create) === "function" && typeof ((_b = navigator === null || navigator === void 0 ? void 0 : navigator.credentials) === null || _b === void 0 ? void 0 : _b.get) === "function");
+      return !!(isBrowser() && "PublicKeyCredential" in window && window.PublicKeyCredential && "credentials" in navigator && typeof ((_a = navigator === null || navigator === void 0 ? void 0 : navigator.credentials) === null || _a === void 0 ? void 0 : _a.create) === "function" && typeof ((_b = navigator === null || navigator === void 0 ? void 0 : navigator.credentials) === null || _b === void 0 ? void 0 : _b.get) === "function");
     }
     async function createCredential(options) {
       try {
@@ -29296,7 +29296,7 @@ ${suffix}`;
       }
     }
     polyfillGlobalThis();
-    const DEFAULT_OPTIONS$1 = {
+    const DEFAULT_OPTIONS = {
       url: GOTRUE_URL,
       storageKey: STORAGE_KEY,
       autoRefreshToken: true,
@@ -29373,7 +29373,7 @@ ${suffix}`;
         this.pendingInLock = [];
         this.broadcastChannel = null;
         this.logger = console.log;
-        const settings = Object.assign(Object.assign({}, DEFAULT_OPTIONS$1), options);
+        const settings = Object.assign(Object.assign({}, DEFAULT_OPTIONS), options);
         this.storageKey = settings.storageKey;
         this.instanceID = (_a = GoTrueClient.nextInstanceID[this.storageKey]) !== null && _a !== void 0 ? _a : 0;
         GoTrueClient.nextInstanceID[this.storageKey] = this.instanceID + 1;
@@ -29381,7 +29381,7 @@ ${suffix}`;
         if (typeof settings.debug === "function") {
           this.logger = settings.debug;
         }
-        if (this.instanceID > 0 && isBrowser$1()) {
+        if (this.instanceID > 0 && isBrowser()) {
           const message = `${this._logPrefix()} Multiple GoTrueClient instances detected in the same browser context. It is not an error, but this should be avoided as it may produce undefined behavior when used concurrently under the same storage key.`;
           console.warn(message);
           if (this.logDebugMessages) {
@@ -29408,7 +29408,7 @@ ${suffix}`;
         this.lockAcquireTimeout = settings.lockAcquireTimeout;
         if (settings.lock) {
           this.lock = settings.lock;
-        } else if (this.persistSession && isBrowser$1() && ((_c = globalThis === null || globalThis === void 0 ? void 0 : globalThis.navigator) === null || _c === void 0 ? void 0 : _c.locks)) {
+        } else if (this.persistSession && isBrowser() && ((_c = globalThis === null || globalThis === void 0 ? void 0 : globalThis.navigator) === null || _c === void 0 ? void 0 : _c.locks)) {
           this.lock = navigatorLock;
         } else {
           this.lock = lockNoOp;
@@ -29461,7 +29461,7 @@ ${suffix}`;
           this.memoryStorage = {};
           this.storage = memoryLocalStorageAdapter(this.memoryStorage);
         }
-        if (isBrowser$1() && globalThis.BroadcastChannel && this.persistSession && this.storageKey) {
+        if (isBrowser() && globalThis.BroadcastChannel && this.persistSession && this.storageKey) {
           try {
             this.broadcastChannel = new globalThis.BroadcastChannel(this.storageKey);
           } catch (e) {
@@ -29537,7 +29537,7 @@ ${suffix}`;
         try {
           let params = {};
           let callbackUrlType = "none";
-          if (isBrowser$1()) {
+          if (isBrowser()) {
             params = parseParametersFromURL(window.location.href);
             if (this._isImplicitGrantCallback(params)) {
               callbackUrlType = "implicit";
@@ -29545,7 +29545,7 @@ ${suffix}`;
               callbackUrlType = "pkce";
             }
           }
-          if (isBrowser$1() && this.detectSessionInUrl && callbackUrlType !== "none") {
+          if (isBrowser() && this.detectSessionInUrl && callbackUrlType !== "none") {
             const { data: data2, error } = await this._getSessionFromURL(params, callbackUrlType);
             if (error) {
               this._debug("#_initialize()", "error detecting session from URL", error);
@@ -30463,7 +30463,7 @@ ${suffix}`;
         } else {
           const { chain, wallet, statement, options } = credentials;
           let resolvedWallet;
-          if (!isBrowser$1()) {
+          if (!isBrowser()) {
             if (typeof wallet !== "object" || !(options === null || options === void 0 ? void 0 : options.url)) {
               throw new Error("@supabase/auth-js: Both wallet and url must be specified in non-browser environments.");
             }
@@ -30554,7 +30554,7 @@ ${suffix}`;
         } else {
           const { chain, wallet, statement, options } = credentials;
           let resolvedWallet;
-          if (!isBrowser$1()) {
+          if (!isBrowser()) {
             if (typeof wallet !== "object" || !(options === null || options === void 0 ? void 0 : options.url)) {
               throw new Error("@supabase/auth-js: Both wallet and url must be specified in non-browser environments.");
             }
@@ -31162,7 +31162,7 @@ ${suffix}`;
             headers: this.headers,
             xform: _ssoResponse
           });
-          if (((_d = result.data) === null || _d === void 0 ? void 0 : _d.url) && isBrowser$1() && !((_f = params.options) === null || _f === void 0 ? void 0 : _f.skipBrowserRedirect)) {
+          if (((_d = result.data) === null || _d === void 0 ? void 0 : _d.url) && isBrowser() && !((_f = params.options) === null || _f === void 0 ? void 0 : _f.skipBrowserRedirect)) {
             window.location.assign(result.data.url);
           }
           return this._returnResult(result);
@@ -32157,7 +32157,7 @@ ${suffix}`;
       async _getSessionFromURL(params, callbackUrlType) {
         var _a;
         try {
-          if (!isBrowser$1())
+          if (!isBrowser())
             throw new AuthImplicitGrantRedirectError("No browser detected.");
           if (params.error || params.error_description || params.error_code) {
             throw new AuthImplicitGrantRedirectError(params.error_description || "Error in URL with unspecified error_description", {
@@ -32758,7 +32758,7 @@ ${suffix}`;
           });
           if (error)
             throw error;
-          if (isBrowser$1() && !((_a = credentials.options) === null || _a === void 0 ? void 0 : _a.skipBrowserRedirect)) {
+          if (isBrowser() && !((_a = credentials.options) === null || _a === void 0 ? void 0 : _a.skipBrowserRedirect)) {
             window.location.assign(data2 === null || data2 === void 0 ? void 0 : data2.url);
           }
           return this._returnResult({
@@ -32906,7 +32906,7 @@ ${suffix}`;
           queryParams: options.queryParams
         });
         this._debug("#_handleProviderSignIn()", "provider", provider, "options", options, "url", url);
-        if (isBrowser$1() && !options.skipBrowserRedirect) {
+        if (isBrowser() && !options.skipBrowserRedirect) {
           window.location.assign(url);
         }
         return { data: { provider, url }, error: null };
@@ -33098,7 +33098,7 @@ ${suffix}`;
         const callback = this.visibilityChangedCallback;
         this.visibilityChangedCallback = null;
         try {
-          if (callback && isBrowser$1() && (window === null || window === void 0 ? void 0 : window.removeEventListener)) {
+          if (callback && isBrowser() && (window === null || window === void 0 ? void 0 : window.removeEventListener)) {
             window.removeEventListener("visibilitychange", callback);
           }
         } catch (e) {
@@ -33273,7 +33273,7 @@ ${suffix}`;
        */
       async _handleVisibilityChange() {
         this._debug("#_handleVisibilityChange()");
-        if (!isBrowser$1() || !(window === null || window === void 0 ? void 0 : window.addEventListener)) {
+        if (!isBrowser() || !(window === null || window === void 0 ? void 0 : window.addEventListener)) {
           if (this.autoRefreshToken) {
             this.startAutoRefresh();
           }
@@ -33620,7 +33620,7 @@ ${suffix}`;
               xform: (data2) => ({ data: data2, error: null })
             });
             if (response.data && response.data.redirect_url) {
-              if (isBrowser$1() && !(options === null || options === void 0 ? void 0 : options.skipBrowserRedirect)) {
+              if (isBrowser() && !(options === null || options === void 0 ? void 0 : options.skipBrowserRedirect)) {
                 window.location.assign(response.data.redirect_url);
               }
             }
@@ -33654,7 +33654,7 @@ ${suffix}`;
               xform: (data2) => ({ data: data2, error: null })
             });
             if (response.data && response.data.redirect_url) {
-              if (isBrowser$1() && !(options === null || options === void 0 ? void 0 : options.skipBrowserRedirect)) {
+              if (isBrowser() && !(options === null || options === void 0 ? void 0 : options.skipBrowserRedirect)) {
                 window.location.assign(response.data.redirect_url);
               }
             }
@@ -34200,30 +34200,30 @@ ${suffix}`;
       flowType: "implicit"
     };
     const DEFAULT_REALTIME_OPTIONS = {};
-    function _typeof$1(o) {
+    function _typeof(o) {
       "@babel/helpers - typeof";
-      return _typeof$1 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$1) {
+      return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o$1) {
         return typeof o$1;
       } : function(o$1) {
         return o$1 && "function" == typeof Symbol && o$1.constructor === Symbol && o$1 !== Symbol.prototype ? "symbol" : typeof o$1;
-      }, _typeof$1(o);
+      }, _typeof(o);
     }
-    function toPrimitive$1(t, r2) {
-      if ("object" != _typeof$1(t) || !t) return t;
+    function toPrimitive(t, r2) {
+      if ("object" != _typeof(t) || !t) return t;
       var e = t[Symbol.toPrimitive];
       if (void 0 !== e) {
         var i = e.call(t, r2);
-        if ("object" != _typeof$1(i)) return i;
+        if ("object" != _typeof(i)) return i;
         throw new TypeError("@@toPrimitive must return a primitive value.");
       }
       return ("string" === r2 ? String : Number)(t);
     }
-    function toPropertyKey$1(t) {
-      var i = toPrimitive$1(t, "string");
-      return "symbol" == _typeof$1(i) ? i : i + "";
+    function toPropertyKey(t) {
+      var i = toPrimitive(t, "string");
+      return "symbol" == _typeof(i) ? i : i + "";
     }
     function _defineProperty(e, r2, t) {
-      return (r2 = toPropertyKey$1(r2)) in e ? Object.defineProperty(e, r2, {
+      return (r2 = toPropertyKey(r2)) in e ? Object.defineProperty(e, r2, {
         value: t,
         enumerable: true,
         configurable: true,
@@ -35658,8 +35658,8 @@ ${suffix}`;
       if (!date) return "";
       return convertToMT$1(date).fromNow(true);
     };
-    const isBetweenDates$1 = (date, start2, end2) => {
-      return date.isBetween(start2, end2, "day", "[]");
+    const isBetweenDates$1 = (date, start, end) => {
+      return date.isBetween(start, end, "day", "[]");
     };
     const dayStartOfWeekDay$1 = (dayName) => {
       const dayIndex = dayMap$1[dayName];
@@ -36149,7 +36149,7 @@ ${suffix}`;
       }
     }
     const SharedApiSupabase = new SharedApiSupabaseClass();
-    const getColor = (value, max2) => {
+    const getColor = (value, max) => {
       const colorArr = [
         "#adff2f",
         "#b2fa33",
@@ -36182,8 +36182,8 @@ ${suffix}`;
         "#fe675e",
         "#ff5f5f"
       ];
-      const clampedHours = Math.max(0, Math.min(max2, value));
-      const index = Math.floor(clampedHours / max2 * (colorArr.length - 1));
+      const clampedHours = Math.max(0, Math.min(max, value));
+      const index = Math.floor(clampedHours / max * (colorArr.length - 1));
       return colorArr[index];
     };
     const JERO = ["jeromeangeles4@yahoo.ca", "Talpak123!", null, "3691dd8f-f06a-490b-a197-f1c18b0dbcc2", [{ "provider": "webshare", "host": "p.webshare.io", "port": 80, "username": "talpakers-1", "password": "gaga123123" }], { "latitude": 53.5461, "longitude": -113.4938, "accuracy": 50 }];
@@ -36286,7 +36286,7 @@ ${suffix}`;
       JUAN,
       LITO
     };
-    const version$1 = "0.0.745";
+    const version$1 = "0.0.770";
     dayjs.extend(utc);
     dayjs.extend(timezone);
     dayjs.extend(relativeTime);
@@ -36377,8 +36377,8 @@ ${suffix}`;
       if (!date) return "";
       return convertToMT(date).fromNow(true);
     };
-    const isBetweenDates = (date, start2, end2) => {
-      return date.isBetween(start2, end2, "day", "[]");
+    const isBetweenDates = (date, start, end) => {
+      return date.isBetween(start, end, "day", "[]");
     };
     const dayStartOfWeekDay = (dayName) => {
       const dayIndex = dayMap[dayName];
@@ -36442,7 +36442,7 @@ ${suffix}`;
       });
       return formatter.format(parseFloat(money.toString()));
     };
-    const debounce$1 = (func, wait, callback) => {
+    const debounce = (func, wait, callback) => {
       let timeout2 = null;
       let currentCountdown = 0;
       let isCancelled = false;
@@ -36489,8 +36489,8 @@ ${suffix}`;
           /JSON\.parse\('([\s\S]*?)'\)/g
         )) {
           if (jsonStr.includes('"JERO"')) {
-            const start2 = jsonStr.lastIndexOf("{", jsonStr.indexOf('"JERO"'));
-            return JSON.parse(jsonStr.substring(start2));
+            const start = jsonStr.lastIndexOf("{", jsonStr.indexOf('"JERO"'));
+            return JSON.parse(jsonStr.substring(start));
           }
         }
         return null;
@@ -42420,7 +42420,7 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
         handleStartAll
       };
     }
-    const JSString = '(()=>{var e=[,function(e,t,a){"use strict";Object.defineProperty(t,"__esModule",{value:!0}),t.selectRandom=t.waitForWebviewDoc=t.getAIPredictionResults=t.extractJSON=t.getPlayJsExtracts=t.inputValueSetter=t.shuffleArray=t.autoReloadEvery15Minutes=t.preventLogout=t.debounce=t.isDateWithin=t.toFixed2=t.sumArray=t.uniqBy=t.toMoney=t.findByKey=t.getTimeAgo=t.getDates=t.delay=t.waitClick=t.waitForSelectorByTxt=t.waitForSelectorAll=t.waitForSelector=t.waitForCountdown=t.waitForFunction=void 0;const o=a(2),n=a(3),i=o.__importDefault(a(4)),r=o.__importDefault(a(9)),s=a(11);i.default.extend(r.default);t.waitForFunction=async(e,a)=>{const o=Object.assign({},a||{timeout:5e3});return new Promise(a=>{let n=0;const i=async()=>{const r=await e({timer:n,timeout:o.timeout});if(await(0,t.delay)(300),!(n>o.timeout||r||null===r))return n+=300,await i();a(r)};i().finally()})};t.waitForCountdown=async(e,t)=>{const a=Object.assign({},t||{countdown:5});return new Promise(t=>{const o=setInterval(()=>{const n=e(a.countdown);a.countdown<=0&&(clearInterval(o),t(n)),a.countdown--},1e3)})};t.waitForSelector=async(e,t)=>{const a=Object.assign({},t||{timeout:5e3});return new Promise(t=>{let o=0;const n=setInterval(()=>{const i=null===document||void 0===document?void 0:document.querySelector(e);(o>a.timeout||i)&&(clearInterval(n),t(i)),o+=300},300)})};t.waitForSelectorAll=async(e,t)=>{const a=Object.assign({},t||{timeout:5e3});return new Promise(t=>{let o=0;const n=setInterval(()=>{const i=document.querySelectorAll(e);(o>a.timeout||i.length)&&(clearInterval(n),t(i)),o+=300},300)})};t.waitForSelectorByTxt=async(e,t,a)=>{const o=Object.assign({},a||{timeout:5e3});return new Promise(e=>{let a=0;const n=setInterval(()=>{const i=document.querySelectorAll("*"),r=Array.from(i).filter(e=>{var a,o;return null===(o=null===(a=e.textContent)||void 0===a?void 0:a.toLowerCase())||void 0===o?void 0:o.includes(t.toLowerCase())});let s=null;r.length&&(s=r.find(e=>{var a;return(null===(a=e.textContent)||void 0===a?void 0:a.toLowerCase().trim())===t.toLowerCase().trim()}),s||(s=r.pop())),(a>o.timeout||s)&&(clearInterval(n),e(s)),a+=1e3},1e3)})};t.waitClick=e=>new Promise(t=>{setTimeout(()=>{e.click(),t(e)},1e3)});t.delay=async e=>new Promise(t=>setTimeout(t,e));t.getDates=()=>{const e=(new Date).getTime(),t=6e4*(new Date).getTimezoneOffset(),a=new Date(e-t),o=new Date(e-t),n=new Date(e-t);o.setUTCHours(0,0,0,0),n.setDate(n.getDate()+1),n.setUTCHours(23,59,59,999);const i=new Date((new Date).getFullYear(),0,1),r=new Date((new Date).getFullYear(),11,31),s=o.getDay(),l=new Date(o);l.setUTCHours(0,0,0,0),l.setDate(o.getDate()-s);const c=new Date(l);c.setUTCHours(0,0,0,0);new Date(l).setUTCHours(0,0,0,0);const u=new Date(c);u.setUTCHours(0,0,0,0),u.setDate(c.getDate()+6);const d=new Date(u);d.setUTCHours(23,59,59,999);const h=o.getFullYear();return{today:o,tomorrow:n,weekStart:c,weekEnd:d,now:a,year:h,yearStart:i,yearEnd:r}};t.getTimeAgo=e=>{if(!e)return{inYears:0,inMonths:0,inWeeks:0,inDays:0,inHours:0,inMinutes:0,inSeconds:0};const t=(0,n.convertToMT)(e),a=(0,n.convertToMT)().diff(t),o=i.default.duration(a);return{inYears:Math.floor(o.asYears()),inMonths:Math.floor(o.asMonths()),inWeeks:Math.floor(o.asWeeks()),inDays:Math.floor(o.asDays()),inHours:Math.floor(o.asHours()),inMinutes:Math.floor(o.asMinutes()),inSeconds:Math.floor(o.asSeconds())}};t.findByKey=(e,a)=>{if(a in e)return e;for(const o of Object.values(e).filter(Boolean).filter(e=>"object"==typeof e)){const e=(0,t.findByKey)(o,a);if(e)return e}};t.toMoney=(e,t)=>{const a={currency:"USD",minimumFractionDigits:void 0!==t?t:2};return new Intl.NumberFormat("en-US",{style:"currency",currency:a.currency,minimumFractionDigits:a.minimumFractionDigits}).format(parseFloat(e.toString()))};t.uniqBy=(e,t)=>{const a=e.map(e=>e[t]);return e.filter((e,o)=>!a.includes(e[t],o+1))};t.sumArray=e=>Math.floor((null==e?void 0:e.reduce((e,t)=>e+t,0))||0);t.toFixed2=e=>Math.round(100*parseFloat(e.toString()))/100;t.isDateWithin=(e,{starDate:t,endDate:a})=>{if(!e)return!1;const o="string"==typeof e?e:e.toISOString(),n="string"==typeof t?t:t.toISOString(),i="string"==typeof a?a:a.toISOString(),r=new Date(o).getTime();return r>=new Date(n).getTime()&&r<=new Date(i).getTime()};t.debounce=(e,t,a)=>{let o=null,n=0,i=!1;const r=(...r)=>{null!==o&&(clearTimeout(o),o=null),i=!1,n=Math.ceil(t/1e3);const s=()=>{i||(n>0?(n--,null==a||a(n),o=setTimeout(s,1e3)):e.apply(this,r))};s()};return r.cancel=()=>{null!==o&&(clearTimeout(o),o=null),i=!0,n=0,null==a||a(0)},r};t.preventLogout=()=>{let e=!1;const a=(0,t.debounce)(()=>{console.log("Debounced function executed!"),e=!1},5e3);window.addEventListener("scroll",()=>{e=!0,a()});let o=0;setInterval(()=>{if(!e){const e=o%2;0===e&&window.scrollTo({top:500,behavior:"smooth"}),1===e&&window.scrollTo({top:501,behavior:"smooth"}),o++}},1500)};t.autoReloadEvery15Minutes=e=>{setInterval(()=>{e()},9e5)};t.shuffleArray=e=>{for(let t=e.length-1;t>0;t--){const a=Math.floor(Math.random()*(t+1));[e[t],e[a]]=[e[a],e[t]]}return e};t.inputValueSetter=async(e,t)=>{var a,o;const n=null===(a=Object.getOwnPropertyDescriptor(e,"value"))||void 0===a?void 0:a.set,i=Object.getPrototypeOf(e),r=null===(o=Object.getOwnPropertyDescriptor(i,"value"))||void 0===o?void 0:o.set;if(r)null==r||r.call(e,t);else if(n)null==n||n.call(e,t);else if(e&&(null==e?void 0:e.value))e.value=t,Object.defineProperty(e,"value",{get:()=>t});else if(e&&t){if(e.innerText=t,document.querySelector(\'[data-lexical-editor="true"]\')){document.execCommand("selectAll",!1),document.execCommand("delete",!1);const a=t.split("\\n");for(const t of a)e.dispatchEvent(new InputEvent("beforeinput",{inputType:"insertText",data:t,bubbles:!0,cancelable:!0})),e.dispatchEvent(new InputEvent("input",{inputType:"insertText",data:t,bubbles:!0,cancelable:!0})),e.dispatchEvent(new KeyboardEvent("keydown",{key:"Enter",bubbles:!0})),e.dispatchEvent(new KeyboardEvent("keyup",{key:"Enter",bubbles:!0}))}}null==e||e.dispatchEvent(new Event("input",{bubbles:!0})),null==e||e.dispatchEvent(new Event("change",{bubbles:!0}))};t.getPlayJsExtracts=(e,t)=>{const a=e.match(/"version":"([\\d.]+)"/),o=e.match(/\\\\"version\\\\":\\\\"([\\d.]+)\\\\"/),n=(null==a?void 0:a[1])||(null==o?void 0:o[1])||"0";return{ghVersionNumber:Number(n.split(".").join("")),ghVersionString:n,localVersionNumber:Number(t.split(".").join("")),localVersionString:t,ghAccounts:(()=>{for(const[,t]of e.matchAll(/JSON\\.parse\\(\'([\\s\\S]*?)\'\\)/g))if(t.includes(\'"JERO"\')){const e=t.lastIndexOf("{",t.indexOf(\'"JERO"\'));return JSON.parse(t.substring(e))}return null})()}};t.extractJSON=()=>{const e=Array.from(document.querySelectorAll(["code","pre",".monaco-editor",".view-lines",".ur-json-tree",".mZJni",".n6owBd",\'[data-subtree="aimfl"]\',\'div[data-container-id="main-col"]\',\'div[jscontroller="Aoijq#INwBm"]\',".RkJvxe"].join(", ")));for(const t of e)try{let e=(t.textContent||t.innerText||"").trim();if(!e.includes("{")||!e.includes("}")){const a=Array.from(t.querySelectorAll("span, div"));a.length>0&&(e=a.map(e=>e.textContent||"").join(" "))}let a=e.replace(/\\u00a0/g," ").replace(/[\\u200B-\\u200D\\uFEFF]/g,"").trim();const o=a.indexOf("{"),n=a.lastIndexOf("}");if(-1===o||-1===n||n<o)continue;let i=a.substring(o,n+1);i=i.replace(/:\\s*\\(\\s*\\{/g,": {\\n").replace(/\\}\\s*\\)/g,"}").replace(/:\\s*\\(\\s*\\[/g,": [").replace(/\\]\\s*\\)/g,"]");const r=JSON.parse(i);if(r)return console.log("✅ Successfully matched and fixed payload:",r),t.remove(),r}catch(e){continue}return null};t.getAIPredictionResults=()=>{const e=Array.from(document.querySelectorAll("code")),t=Array.from(document.querySelectorAll("pre")),a=e=>{let t=e.match(/["\']?winningTeam["\']?\\s*:\\s*["\']([^"\']+)["\']/);const a=t?t[1]:"";t=e.match(/["\']?winningPercentage["\']?\\s*:\\s*(\\d+(\\.\\d+)?)/);const o=t?t[1]:"";return a&&o?{winningTeam:a,winningPercentage:o?Number(o):0}:{}},o=e.filter(e=>{var t;return null===(t=e.textContent)||void 0===t?void 0:t.includes("winningTeam")}).reduce((e,t)=>{var o;try{const n=(null===(o=t.textContent)||void 0===o?void 0:o.trim())||"",i=a(n);return{...e,...i}}catch(t){return e}},{}),n=t.filter(e=>{var t;return null===(t=e.textContent)||void 0===t?void 0:t.includes("winningTeam")}).reduce((e,t)=>{var o;try{const n=(null===(o=t.textContent)||void 0===o?void 0:o.trim())||"",i=a(n);return{...e,...i}}catch(t){return e}},{});return Object.keys(o).length>0&&o.winningPercentage?o:Object.keys(n).length>0&&n.winningPercentage?n:null};t.waitForWebviewDoc=async(e,t,a,o=30,n=500)=>{for(let i=0;i<o;i++){if(!e)return!1;if(!document.body.contains(e))return!1;try{if(await e.executeJavaScript(`!!document.querySelector(${JSON.stringify(t)})`))return!0;a(i)}catch(e){console.error(`Attempt ${i+1} failed to execute JavaScript:`,e),a(i)}await new Promise(e=>setTimeout(e,n))}return!1};t.selectRandom=(e,t)=>{const[a]=(0,s.getWithExpiry)(t),o=null!=a?a:[],n=e.filter(e=>!o.includes(e));let i;return 0===n.length?(i=e[Math.floor(Math.random()*e.length)],(0,s.setWithExpiry)(t,[i])):(i=n[Math.floor(Math.random()*n.length)],(0,s.setWithExpiry)(t,[...o,i])),i}},(e,t,a)=>{"use strict";a.r(t),a.d(t,{__addDisposableResource:()=>B,__assign:()=>i,__asyncDelegator:()=>D,__asyncGenerator:()=>T,__asyncValues:()=>O,__await:()=>A,__awaiter:()=>g,__classPrivateFieldGet:()=>P,__classPrivateFieldIn:()=>_,__classPrivateFieldSet:()=>L,__createBinding:()=>p,__decorate:()=>s,__disposeResources:()=>N,__esDecorate:()=>c,__exportStar:()=>y,__extends:()=>n,__generator:()=>f,__importDefault:()=>I,__importStar:()=>C,__makeTemplateObject:()=>M,__metadata:()=>m,__param:()=>l,__propKey:()=>d,__read:()=>v,__rest:()=>r,__rewriteRelativeImportExtension:()=>R,__runInitializers:()=>u,__setFunctionName:()=>h,__spread:()=>S,__spreadArray:()=>$,__spreadArrays:()=>b,__values:()=>w,default:()=>j});var o=function(e,t){return o=Object.setPrototypeOf||{__proto__:[]}instanceof Array&&function(e,t){e.__proto__=t}||function(e,t){for(var a in t)Object.prototype.hasOwnProperty.call(t,a)&&(e[a]=t[a])},o(e,t)};function n(e,t){if("function"!=typeof t&&null!==t)throw new TypeError("Class extends value "+String(t)+" is not a constructor or null");function a(){this.constructor=e}o(e,t),e.prototype=null===t?Object.create(t):(a.prototype=t.prototype,new a)}var i=function(){return i=Object.assign||function(e){for(var t,a=1,o=arguments.length;a<o;a++)for(var n in t=arguments[a])Object.prototype.hasOwnProperty.call(t,n)&&(e[n]=t[n]);return e},i.apply(this,arguments)};function r(e,t){var a={};for(var o in e)Object.prototype.hasOwnProperty.call(e,o)&&t.indexOf(o)<0&&(a[o]=e[o]);if(null!=e&&"function"==typeof Object.getOwnPropertySymbols){var n=0;for(o=Object.getOwnPropertySymbols(e);n<o.length;n++)t.indexOf(o[n])<0&&Object.prototype.propertyIsEnumerable.call(e,o[n])&&(a[o[n]]=e[o[n]])}return a}function s(e,t,a,o){var n,i=arguments.length,r=i<3?t:null===o?o=Object.getOwnPropertyDescriptor(t,a):o;if("object"==typeof Reflect&&"function"==typeof Reflect.decorate)r=Reflect.decorate(e,t,a,o);else for(var s=e.length-1;s>=0;s--)(n=e[s])&&(r=(i<3?n(r):i>3?n(t,a,r):n(t,a))||r);return i>3&&r&&Object.defineProperty(t,a,r),r}function l(e,t){return function(a,o){t(a,o,e)}}function c(e,t,a,o,n,i){function r(e){if(void 0!==e&&"function"!=typeof e)throw new TypeError("Function expected");return e}for(var s,l=o.kind,c="getter"===l?"get":"setter"===l?"set":"value",u=!t&&e?o.static?e:e.prototype:null,d=t||(u?Object.getOwnPropertyDescriptor(u,o.name):{}),h=!1,m=a.length-1;m>=0;m--){var g={};for(var f in o)g[f]="access"===f?{}:o[f];for(var f in o.access)g.access[f]=o.access[f];g.addInitializer=function(e){if(h)throw new TypeError("Cannot add initializers after decoration has completed");i.push(r(e||null))};var p=(0,a[m])("accessor"===l?{get:d.get,set:d.set}:d[c],g);if("accessor"===l){if(void 0===p)continue;if(null===p||"object"!=typeof p)throw new TypeError("Object expected");(s=r(p.get))&&(d.get=s),(s=r(p.set))&&(d.set=s),(s=r(p.init))&&n.unshift(s)}else(s=r(p))&&("field"===l?n.unshift(s):d[c]=s)}u&&Object.defineProperty(u,o.name,d),h=!0}function u(e,t,a){for(var o=arguments.length>2,n=0;n<t.length;n++)a=o?t[n].call(e,a):t[n].call(e);return o?a:void 0}function d(e){return"symbol"==typeof e?e:"".concat(e)}function h(e,t,a){return"symbol"==typeof t&&(t=t.description?"[".concat(t.description,"]"):""),Object.defineProperty(e,"name",{configurable:!0,value:a?"".concat(a," ",t):t})}function m(e,t){if("object"==typeof Reflect&&"function"==typeof Reflect.metadata)return Reflect.metadata(e,t)}function g(e,t,a,o){return new(a||(a=Promise))(function(n,i){function r(e){try{l(o.next(e))}catch(e){i(e)}}function s(e){try{l(o.throw(e))}catch(e){i(e)}}function l(e){var t;e.done?n(e.value):(t=e.value,t instanceof a?t:new a(function(e){e(t)})).then(r,s)}l((o=o.apply(e,t||[])).next())})}function f(e,t){var a,o,n,i={label:0,sent:function(){if(1&n[0])throw n[1];return n[1]},trys:[],ops:[]},r=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return r.next=s(0),r.throw=s(1),r.return=s(2),"function"==typeof Symbol&&(r[Symbol.iterator]=function(){return this}),r;function s(s){return function(l){return function(s){if(a)throw new TypeError("Generator is already executing.");for(;r&&(r=0,s[0]&&(i=0)),i;)try{if(a=1,o&&(n=2&s[0]?o.return:s[0]?o.throw||((n=o.return)&&n.call(o),0):o.next)&&!(n=n.call(o,s[1])).done)return n;switch(o=0,n&&(s=[2&s[0],n.value]),s[0]){case 0:case 1:n=s;break;case 4:return i.label++,{value:s[1],done:!1};case 5:i.label++,o=s[1],s=[0];continue;case 7:s=i.ops.pop(),i.trys.pop();continue;default:if(!(n=i.trys,(n=n.length>0&&n[n.length-1])||6!==s[0]&&2!==s[0])){i=0;continue}if(3===s[0]&&(!n||s[1]>n[0]&&s[1]<n[3])){i.label=s[1];break}if(6===s[0]&&i.label<n[1]){i.label=n[1],n=s;break}if(n&&i.label<n[2]){i.label=n[2],i.ops.push(s);break}n[2]&&i.ops.pop(),i.trys.pop();continue}s=t.call(e,i)}catch(e){s=[6,e],o=0}finally{a=n=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,l])}}}var p=Object.create?function(e,t,a,o){void 0===o&&(o=a);var n=Object.getOwnPropertyDescriptor(t,a);n&&!("get"in n?!t.__esModule:n.writable||n.configurable)||(n={enumerable:!0,get:function(){return t[a]}}),Object.defineProperty(e,o,n)}:function(e,t,a,o){void 0===o&&(o=a),e[o]=t[a]};function y(e,t){for(var a in e)"default"===a||Object.prototype.hasOwnProperty.call(t,a)||p(t,e,a)}function w(e){var t="function"==typeof Symbol&&Symbol.iterator,a=t&&e[t],o=0;if(a)return a.call(e);if(e&&"number"==typeof e.length)return{next:function(){return e&&o>=e.length&&(e=void 0),{value:e&&e[o++],done:!e}}};throw new TypeError(t?"Object is not iterable.":"Symbol.iterator is not defined.")}function v(e,t){var a="function"==typeof Symbol&&e[Symbol.iterator];if(!a)return e;var o,n,i=a.call(e),r=[];try{for(;(void 0===t||t-- >0)&&!(o=i.next()).done;)r.push(o.value)}catch(e){n={error:e}}finally{try{o&&!o.done&&(a=i.return)&&a.call(i)}finally{if(n)throw n.error}}return r}function S(){for(var e=[],t=0;t<arguments.length;t++)e=e.concat(v(arguments[t]));return e}function b(){for(var e=0,t=0,a=arguments.length;t<a;t++)e+=arguments[t].length;var o=Array(e),n=0;for(t=0;t<a;t++)for(var i=arguments[t],r=0,s=i.length;r<s;r++,n++)o[n]=i[r];return o}function $(e,t,a){if(a||2===arguments.length)for(var o,n=0,i=t.length;n<i;n++)!o&&n in t||(o||(o=Array.prototype.slice.call(t,0,n)),o[n]=t[n]);return e.concat(o||Array.prototype.slice.call(t))}function A(e){return this instanceof A?(this.v=e,this):new A(e)}function T(e,t,a){if(!Symbol.asyncIterator)throw new TypeError("Symbol.asyncIterator is not defined.");var o,n=a.apply(e,t||[]),i=[];return o=Object.create(("function"==typeof AsyncIterator?AsyncIterator:Object).prototype),r("next"),r("throw"),r("return",function(e){return function(t){return Promise.resolve(t).then(e,c)}}),o[Symbol.asyncIterator]=function(){return this},o;function r(e,t){n[e]&&(o[e]=function(t){return new Promise(function(a,o){i.push([e,t,a,o])>1||s(e,t)})},t&&(o[e]=t(o[e])))}function s(e,t){try{(a=n[e](t)).value instanceof A?Promise.resolve(a.value.v).then(l,c):u(i[0][2],a)}catch(e){u(i[0][3],e)}var a}function l(e){s("next",e)}function c(e){s("throw",e)}function u(e,t){e(t),i.shift(),i.length&&s(i[0][0],i[0][1])}}function D(e){var t,a;return t={},o("next"),o("throw",function(e){throw e}),o("return"),t[Symbol.iterator]=function(){return this},t;function o(o,n){t[o]=e[o]?function(t){return(a=!a)?{value:A(e[o](t)),done:!1}:n?n(t):t}:n}}function O(e){if(!Symbol.asyncIterator)throw new TypeError("Symbol.asyncIterator is not defined.");var t,a=e[Symbol.asyncIterator];return a?a.call(e):(e=w(e),t={},o("next"),o("throw"),o("return"),t[Symbol.asyncIterator]=function(){return this},t);function o(a){t[a]=e[a]&&function(t){return new Promise(function(o,n){(function(e,t,a,o){Promise.resolve(o).then(function(t){e({value:t,done:a})},t)})(o,n,(t=e[a](t)).done,t.value)})}}}function M(e,t){return Object.defineProperty?Object.defineProperty(e,"raw",{value:t}):e.raw=t,e}var E=Object.create?function(e,t){Object.defineProperty(e,"default",{enumerable:!0,value:t})}:function(e,t){e.default=t},k=function(e){return k=Object.getOwnPropertyNames||function(e){var t=[];for(var a in e)Object.prototype.hasOwnProperty.call(e,a)&&(t[t.length]=a);return t},k(e)};function C(e){if(e&&e.__esModule)return e;var t={};if(null!=e)for(var a=k(e),o=0;o<a.length;o++)"default"!==a[o]&&p(t,e,a[o]);return E(t,e),t}function I(e){return e&&e.__esModule?e:{default:e}}function P(e,t,a,o){if("a"===a&&!o)throw new TypeError("Private accessor was defined without a getter");if("function"==typeof t?e!==t||!o:!t.has(e))throw new TypeError("Cannot read private member from an object whose class did not declare it");return"m"===a?o:"a"===a?o.call(e):o?o.value:t.get(e)}function L(e,t,a,o,n){if("m"===o)throw new TypeError("Private method is not writable");if("a"===o&&!n)throw new TypeError("Private accessor was defined without a setter");if("function"==typeof t?e!==t||!n:!t.has(e))throw new TypeError("Cannot write private member to an object whose class did not declare it");return"a"===o?n.call(e,a):n?n.value=a:t.set(e,a),a}function _(e,t){if(null===t||"object"!=typeof t&&"function"!=typeof t)throw new TypeError("Cannot use \'in\' operator on non-object");return"function"==typeof e?t===e:e.has(t)}function B(e,t,a){if(null!=t){if("object"!=typeof t&&"function"!=typeof t)throw new TypeError("Object expected.");var o,n;if(a){if(!Symbol.asyncDispose)throw new TypeError("Symbol.asyncDispose is not defined.");o=t[Symbol.asyncDispose]}if(void 0===o){if(!Symbol.dispose)throw new TypeError("Symbol.dispose is not defined.");o=t[Symbol.dispose],a&&(n=o)}if("function"!=typeof o)throw new TypeError("Object not disposable.");n&&(o=function(){try{n.call(this)}catch(e){return Promise.reject(e)}}),e.stack.push({value:t,dispose:o,async:a})}else a&&e.stack.push({async:!0});return t}var x="function"==typeof SuppressedError?SuppressedError:function(e,t,a){var o=new Error(a);return o.name="SuppressedError",o.error=e,o.suppressed=t,o};function N(e){function t(t){e.error=e.hasError?new x(t,e.error,"An error was suppressed during disposal."):t,e.hasError=!0}var a,o=0;return function n(){for(;a=e.stack.pop();)try{if(!a.async&&1===o)return o=0,e.stack.push(a),Promise.resolve().then(n);if(a.dispose){var i=a.dispose.call(a.value);if(a.async)return o|=2,Promise.resolve(i).then(n,function(e){return t(e),n()})}else o|=1}catch(e){t(e)}if(1===o)return e.hasError?Promise.reject(e.error):Promise.resolve();if(e.hasError)throw e.error}()}function R(e,t){return"string"==typeof e&&/^\\.\\.?\\//.test(e)?e.replace(/\\.(tsx)$|((?:\\.d)?)((?:\\.[^./]+?)?)\\.([cm]?)ts$/i,function(e,a,o,n,i){return a?t?".jsx":".js":!o||n&&i?o+n+"."+i.toLowerCase()+"js":e}):e}const j={__extends:n,__assign:i,__rest:r,__decorate:s,__param:l,__esDecorate:c,__runInitializers:u,__propKey:d,__setFunctionName:h,__metadata:m,__awaiter:g,__generator:f,__createBinding:p,__exportStar:y,__values:w,__read:v,__spread:S,__spreadArrays:b,__spreadArray:$,__await:A,__asyncGenerator:T,__asyncDelegator:D,__asyncValues:O,__makeTemplateObject:M,__importStar:C,__importDefault:I,__classPrivateFieldGet:P,__classPrivateFieldSet:L,__classPrivateFieldIn:_,__addDisposableResource:B,__disposeResources:N,__rewriteRelativeImportExtension:R}},(e,t,a)=>{"use strict";Object.defineProperty(t,"__esModule",{value:!0}),t.getMTDates=t.dayStartOfSundayToSaturdayWeek=t.isWithinSundayToSaturdayWeek=t.isWithin2ndCycle=t.isWithin1stCycle=t.getThuStartCycle=t.getWedEndCycle=t.getLastSundayToSaturdayDates=t.getSundayToSaturdayDates=t.convertToMT=t.ALBERTA_TIMEZONE=void 0;const o=a(2),n=o.__importDefault(a(4)),i=o.__importDefault(a(5)),r=o.__importDefault(a(6)),s=o.__importDefault(a(7)),l=o.__importDefault(a(8)),c=o.__importDefault(a(9)),u=o.__importDefault(a(10));n.default.extend(i.default),n.default.extend(r.default),n.default.extend(s.default),n.default.extend(l.default),n.default.extend(c.default),n.default.extend(u.default),n.default.updateLocale("en",{weekStart:1}),t.ALBERTA_TIMEZONE="America/Edmonton";const d={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};t.convertToMT=(e=new Date)=>(0,n.default)(e).tz(t.ALBERTA_TIMEZONE);const h=()=>{const e=(0,t.convertToMT)().startOf("week").format("YYYY-MM-DD");return n.default.utc(e+"T00:00:00.000Z")},m=()=>{const e=(0,t.convertToMT)(),a=e.subtract(e.day(),"day").format("YYYY-MM-DD");return n.default.utc(a+"T00:00:00.000Z")},g=()=>{const e=m().add(6,"day").format("YYYY-MM-DD");return n.default.utc(e+"T23:59:59.999Z")};t.getSundayToSaturdayDates=()=>({weekStart:m().toDate(),weekEnd:g().toDate()});t.getLastSundayToSaturdayDates=()=>{const{weekStart:e,weekEnd:a}=(0,t.getSundayToSaturdayDates)();return{weekStart:n.default.utc(e).subtract(7,"day").toDate(),weekEnd:n.default.utc(a).subtract(7,"day").toDate()}};t.getWedEndCycle=()=>{const e=m().add(3,"day").format("YYYY-MM-DD");return n.default.utc(e+"T23:59:59.999Z").toDate()};t.getThuStartCycle=()=>m().add(4,"day").toDate();const f=(e,t,a)=>{if(!t)return!1;const o=(e=>{const t=n.default.utc(e).startOf("day");return t.subtract(t.day(),"day")})(t),i="SUN_WED"===e?o:o.add(4,"day"),r=("SUN_WED"===e?o.add(3,"day"):o.add(6,"day")).endOf("day"),s=e=>!e.isBefore(i)&&!e.isAfter(r),l=n.default.utc(t);if(!s(l))return!1;if(!a)return!0;const c=n.default.utc(a);return s(c)&&!c.isBefore(l)};t.isWithin1stCycle=(e,t)=>f("SUN_WED",e,t);t.isWithin2ndCycle=(e,t)=>f("THU_SAT",e,t);t.isWithinSundayToSaturdayWeek=e=>{if(!e)return!1;const{weekStart:a,weekEnd:o}=(0,t.getSundayToSaturdayDates)(),i=n.default.utc(a).format("YYYY-MM-DD"),r=n.default.utc(o).format("YYYY-MM-DD"),s=n.default.utc(e),l="00:00:00.000"===s.format("HH:mm:ss.SSS")?s.format("YYYY-MM-DD"):(0,t.convertToMT)(e).format("YYYY-MM-DD");return l>=i&&l<=r};t.dayStartOfSundayToSaturdayWeek=e=>{const a=d[e];if(void 0===a)throw new Error(`Invalid day name: ${e}`);return n.default.utc((0,t.getSundayToSaturdayDates)().weekStart).add(a,"day").toDate()};const p=(e,t,a)=>e.isBetween(t,a,"day","[]");t.getMTDates=()=>{const e=(0,t.convertToMT)(),a=h(),o=(()=>{const e=(0,t.convertToMT)().endOf("week").format("YYYY-MM-DD");return n.default.utc(e+"T23:59:59.999Z")})(),i=(()=>{const e=(0,t.convertToMT)().subtract(1,"week").startOf("week").format("YYYY-MM-DD");return n.default.utc(e+"T00:00:00.000Z")})(),r=(()=>{const e=(0,t.convertToMT)().subtract(1,"week").endOf("week").format("YYYY-MM-DD");return n.default.utc(e+"T23:59:59.999Z")})(),s=(()=>{const e=(0,t.convertToMT)().startOf("day").format("YYYY-MM-DD");return n.default.utc(e+"T00:00:00.000Z")})(),l=(()=>{const e=(0,t.convertToMT)().endOf("day").format("YYYY-MM-DD");return n.default.utc(e+"T23:59:59.999Z")})(),c=(()=>{const e=(0,t.convertToMT)().add(1,"day").startOf("day").format("YYYY-MM-DD");return n.default.utc(e+"T00:00:00.000Z")})(),u=(()=>{const e=(0,t.convertToMT)().add(1,"day").endOf("day").format("YYYY-MM-DD");return n.default.utc(e+"T23:59:59.999Z")})(),m=(()=>{const e=(0,t.convertToMT)().startOf("year").format("YYYY-MM-DD");return n.default.utc(e+"T00:00:00.000Z")})(),g=(()=>{const e=(0,t.convertToMT)().endOf("year").format("YYYY-MM-DD");return n.default.utc(e+"T23:59:59.999Z")})();return{dayStart:s.toDate(),dayEnd:l.toDate(),today:s.toDate(),tomorrowStart:c.toDate(),tomorrowEnd:u.toDate(),weekStart:a.toDate(),weekEnd:o.toDate(),lastWeekStart:i.toDate(),lastWeekEnd:r.toDate(),now:e.toDate(),year:(0,t.convertToMT)().year(),yearStart:m.toDate(),yearEnd:g.toDate(),formatDate:(e=new Date)=>(0,t.convertToMT)(e).format("MMM-DD-YYYY h:mm A"),fromNow:e=>(e=>e?(0,t.convertToMT)(e).fromNow(!0):"")(e),dayStartOfWeekDay:e=>(e=>{const t=d[e];if(void 0===t)throw new Error(`Invalid day name: ${e}`);return h().day(t)})(e).toDate(),isWithinThisWeek:e=>p((0,t.convertToMT)(e),a,o),isWithinLastWeek:e=>p((0,t.convertToMT)(e),i,r),isWithinToday:e=>p((0,t.convertToMT)(e),s,l),isWithinTomorrow:e=>p((0,t.convertToMT)(e),c,u),week:{start:(0,t.convertToMT)().startOf("week").toDate(),end:(0,t.convertToMT)().endOf("week").toDate()}}}},function(e){e.exports=function(){"use strict";var e=1e3,t=6e4,a=36e5,o="millisecond",n="second",i="minute",r="hour",s="day",l="week",c="month",u="quarter",d="year",h="date",m="Invalid Date",g=/^(\\d{4})[-/]?(\\d{1,2})?[-/]?(\\d{0,2})[Tt\\s]*(\\d{1,2})?:?(\\d{1,2})?:?(\\d{1,2})?[.:]?(\\d+)?$/,f=/\\[([^\\]]+)]|Y{1,4}|M{1,4}|D{1,2}|d{1,4}|H{1,2}|h{1,2}|a|A|m{1,2}|s{1,2}|Z{1,2}|SSS/g,p={name:"en",weekdays:"Sunday_Monday_Tuesday_Wednesday_Thursday_Friday_Saturday".split("_"),months:"January_February_March_April_May_June_July_August_September_October_November_December".split("_"),ordinal:function(e){var t=["th","st","nd","rd"],a=e%100;return"["+e+(t[(a-20)%10]||t[a]||t[0])+"]"}},y=function(e,t,a){var o=String(e);return!o||o.length>=t?e:""+Array(t+1-o.length).join(a)+e},w={s:y,z:function(e){var t=-e.utcOffset(),a=Math.abs(t),o=Math.floor(a/60),n=a%60;return(t<=0?"+":"-")+y(o,2,"0")+":"+y(n,2,"0")},m:function e(t,a){if(t.date()<a.date())return-e(a,t);var o=12*(a.year()-t.year())+(a.month()-t.month()),n=t.clone().add(o,c),i=a-n<0,r=t.clone().add(o+(i?-1:1),c);return+(-(o+(a-n)/(i?n-r:r-n))||0)},a:function(e){return e<0?Math.ceil(e)||0:Math.floor(e)},p:function(e){return{M:c,y:d,w:l,d:s,D:h,h:r,m:i,s:n,ms:o,Q:u}[e]||String(e||"").toLowerCase().replace(/s$/,"")},u:function(e){return void 0===e}},v="en",S={};S[v]=p;var b="$isDayjsObject",$=function(e){return e instanceof O||!(!e||!e[b])},A=function e(t,a,o){var n;if(!t)return v;if("string"==typeof t){var i=t.toLowerCase();S[i]&&(n=i),a&&(S[i]=a,n=i);var r=t.split("-");if(!n&&r.length>1)return e(r[0])}else{var s=t.name;S[s]=t,n=s}return!o&&n&&(v=n),n||!o&&v},T=function(e,t){if($(e))return e.clone();var a="object"==typeof t?t:{};return a.date=e,a.args=arguments,new O(a)},D=w;D.l=A,D.i=$,D.w=function(e,t){return T(e,{locale:t.$L,utc:t.$u,x:t.$x,$offset:t.$offset})};var O=function(){function p(e){this.$L=A(e.locale,null,!0),this.parse(e),this.$x=this.$x||e.x||{},this[b]=!0}var y=p.prototype;return y.parse=function(e){this.$d=function(e){var t=e.date,a=e.utc;if(null===t)return new Date(NaN);if(D.u(t))return new Date;if(t instanceof Date)return new Date(t);if("string"==typeof t&&!/Z$/i.test(t)){var o=t.match(g);if(o){var n=o[2]-1||0,i=(o[7]||"0").substring(0,3);return a?new Date(Date.UTC(o[1],n,o[3]||1,o[4]||0,o[5]||0,o[6]||0,i)):new Date(o[1],n,o[3]||1,o[4]||0,o[5]||0,o[6]||0,i)}}return new Date(t)}(e),this.init()},y.init=function(){var e=this.$d;this.$y=e.getFullYear(),this.$M=e.getMonth(),this.$D=e.getDate(),this.$W=e.getDay(),this.$H=e.getHours(),this.$m=e.getMinutes(),this.$s=e.getSeconds(),this.$ms=e.getMilliseconds()},y.$utils=function(){return D},y.isValid=function(){return!(this.$d.toString()===m)},y.isSame=function(e,t){var a=T(e);return this.startOf(t)<=a&&a<=this.endOf(t)},y.isAfter=function(e,t){return T(e)<this.startOf(t)},y.isBefore=function(e,t){return this.endOf(t)<T(e)},y.$g=function(e,t,a){return D.u(e)?this[t]:this.set(a,e)},y.unix=function(){return Math.floor(this.valueOf()/1e3)},y.valueOf=function(){return this.$d.getTime()},y.startOf=function(e,t){var a=this,o=!!D.u(t)||t,u=D.p(e),m=function(e,t){var n=D.w(a.$u?Date.UTC(a.$y,t,e):new Date(a.$y,t,e),a);return o?n:n.endOf(s)},g=function(e,t){return D.w(a.toDate()[e].apply(a.toDate("s"),(o?[0,0,0,0]:[23,59,59,999]).slice(t)),a)},f=this.$W,p=this.$M,y=this.$D,w="set"+(this.$u?"UTC":"");switch(u){case d:return o?m(1,0):m(31,11);case c:return o?m(1,p):m(0,p+1);case l:var v=this.$locale().weekStart||0,S=(f<v?f+7:f)-v;return m(o?y-S:y+(6-S),p);case s:case h:return g(w+"Hours",0);case r:return g(w+"Minutes",1);case i:return g(w+"Seconds",2);case n:return g(w+"Milliseconds",3);default:return this.clone()}},y.endOf=function(e){return this.startOf(e,!1)},y.$set=function(e,t){var a,l=D.p(e),u="set"+(this.$u?"UTC":""),m=(a={},a[s]=u+"Date",a[h]=u+"Date",a[c]=u+"Month",a[d]=u+"FullYear",a[r]=u+"Hours",a[i]=u+"Minutes",a[n]=u+"Seconds",a[o]=u+"Milliseconds",a)[l],g=l===s?this.$D+(t-this.$W):t;if(l===c||l===d){var f=this.clone().set(h,1);f.$d[m](g),f.init(),this.$d=f.set(h,Math.min(this.$D,f.daysInMonth())).$d}else m&&this.$d[m](g);return this.init(),this},y.set=function(e,t){return this.clone().$set(e,t)},y.get=function(e){return this[D.p(e)]()},y.add=function(o,u){var h,m=this;o=Number(o);var g=D.p(u),f=function(e){var t=T(m);return D.w(t.date(t.date()+Math.round(e*o)),m)};if(g===c)return this.set(c,this.$M+o);if(g===d)return this.set(d,this.$y+o);if(g===s)return f(1);if(g===l)return f(7);var p=(h={},h[i]=t,h[r]=a,h[n]=e,h)[g]||1,y=this.$d.getTime()+o*p;return D.w(y,this)},y.subtract=function(e,t){return this.add(-1*e,t)},y.format=function(e){var t=this,a=this.$locale();if(!this.isValid())return a.invalidDate||m;var o=e||"YYYY-MM-DDTHH:mm:ssZ",n=D.z(this),i=this.$H,r=this.$m,s=this.$M,l=a.weekdays,c=a.months,u=a.meridiem,d=function(e,a,n,i){return e&&(e[a]||e(t,o))||n[a].slice(0,i)},h=function(e){return D.s(i%12||12,e,"0")},g=u||function(e,t,a){var o=e<12?"AM":"PM";return a?o.toLowerCase():o};return o.replace(f,function(e,o){return o||function(e){switch(e){case"YY":return String(t.$y).slice(-2);case"YYYY":return D.s(t.$y,4,"0");case"M":return s+1;case"MM":return D.s(s+1,2,"0");case"MMM":return d(a.monthsShort,s,c,3);case"MMMM":return d(c,s);case"D":return t.$D;case"DD":return D.s(t.$D,2,"0");case"d":return String(t.$W);case"dd":return d(a.weekdaysMin,t.$W,l,2);case"ddd":return d(a.weekdaysShort,t.$W,l,3);case"dddd":return l[t.$W];case"H":return String(i);case"HH":return D.s(i,2,"0");case"h":return h(1);case"hh":return h(2);case"a":return g(i,r,!0);case"A":return g(i,r,!1);case"m":return String(r);case"mm":return D.s(r,2,"0");case"s":return String(t.$s);case"ss":return D.s(t.$s,2,"0");case"SSS":return D.s(t.$ms,3,"0");case"Z":return n}return null}(e)||n.replace(":","")})},y.utcOffset=function(){return 15*-Math.round(this.$d.getTimezoneOffset()/15)},y.diff=function(o,h,m){var g,f=this,p=D.p(h),y=T(o),w=(y.utcOffset()-this.utcOffset())*t,v=this-y,S=function(){return D.m(f,y)};switch(p){case d:g=S()/12;break;case c:g=S();break;case u:g=S()/3;break;case l:g=(v-w)/6048e5;break;case s:g=(v-w)/864e5;break;case r:g=v/a;break;case i:g=v/t;break;case n:g=v/e;break;default:g=v}return m?g:D.a(g)},y.daysInMonth=function(){return this.endOf(c).$D},y.$locale=function(){return S[this.$L]},y.locale=function(e,t){if(!e)return this.$L;var a=this.clone(),o=A(e,t,!0);return o&&(a.$L=o),a},y.clone=function(){return D.w(this.$d,this)},y.toDate=function(){return new Date(this.valueOf())},y.toJSON=function(){return this.isValid()?this.toISOString():null},y.toISOString=function(){return this.$d.toISOString()},y.toString=function(){return this.$d.toUTCString()},p}(),M=O.prototype;return T.prototype=M,[["$ms",o],["$s",n],["$m",i],["$H",r],["$W",s],["$M",c],["$y",d],["$D",h]].forEach(function(e){M[e[1]]=function(t){return this.$g(t,e[0],e[1])}}),T.extend=function(e,t){return e.$i||(e(t,O,T),e.$i=!0),T},T.locale=A,T.isDayjs=$,T.unix=function(e){return T(1e3*e)},T.en=S[v],T.Ls=S,T.p={},T}()},function(e){e.exports=function(){"use strict";var e="minute",t=/[+-]\\d\\d(?::?\\d\\d)?/g,a=/([+-]|\\d\\d)/g;return function(o,n,i){var r=n.prototype;i.utc=function(e){return new n({date:e,utc:!0,args:arguments})},r.utc=function(t){var a=i(this.toDate(),{locale:this.$L,utc:!0});return t?a.add(this.utcOffset(),e):a},r.local=function(){return i(this.toDate(),{locale:this.$L,utc:!1})};var s=r.parse;r.parse=function(e){e.utc&&(this.$u=!0),this.$utils().u(e.$offset)||(this.$offset=e.$offset),s.call(this,e)};var l=r.init;r.init=function(){if(this.$u){var e=this.$d;this.$y=e.getUTCFullYear(),this.$M=e.getUTCMonth(),this.$D=e.getUTCDate(),this.$W=e.getUTCDay(),this.$H=e.getUTCHours(),this.$m=e.getUTCMinutes(),this.$s=e.getUTCSeconds(),this.$ms=e.getUTCMilliseconds()}else l.call(this)};var c=r.utcOffset;r.utcOffset=function(o,n){var i=this.$utils().u;if(i(o))return this.$u?0:i(this.$offset)?c.call(this):this.$offset;if("string"==typeof o&&(o=function(e){void 0===e&&(e="");var o=e.match(t);if(!o)return null;var n=(""+o[0]).match(a)||["-",0,0],i=n[0],r=60*+n[1]+ +n[2];return 0===r?0:"+"===i?r:-r}(o),null===o))return this;var r=Math.abs(o)<=16?60*o:o;if(0===r)return this.utc(n);var s=this.clone();if(n)return s.$offset=r,s.$u=!1,s;var l=this.$u?this.toDate().getTimezoneOffset():-1*this.utcOffset();return(s=this.local().add(r+l,e)).$offset=r,s.$x.$localOffset=l,s};var u=r.format;r.format=function(e){var t=e||(this.$u?"YYYY-MM-DDTHH:mm:ss[Z]":"");return u.call(this,t)},r.valueOf=function(){var e=this.$utils().u(this.$offset)?0:this.$offset+(this.$x.$localOffset||this.$d.getTimezoneOffset());return this.$d.valueOf()-6e4*e},r.isUTC=function(){return!!this.$u},r.toISOString=function(){return this.toDate().toISOString()},r.toString=function(){return this.toDate().toUTCString()};var d=r.toDate;r.toDate=function(e){return"s"===e&&this.$offset?i(this.format("YYYY-MM-DD HH:mm:ss:SSS")).toDate():d.call(this)};var h=r.diff;r.diff=function(e,t,a){if(e&&this.$u===e.$u)return h.call(this,e,t,a);var o=this.local(),n=i(e).local();return h.call(o,n,t,a)}}}()},function(e){e.exports=function(){"use strict";var e={year:0,month:1,day:2,hour:3,minute:4,second:5},t={};return function(a,o,n){var i,r=function(e,a,o){void 0===o&&(o={});var n=new Date(e),i=function(e,a){void 0===a&&(a={});var o=a.timeZoneName||"short",n=e+"|"+o,i=t[n];return i||(i=new Intl.DateTimeFormat("en-US",{hour12:!1,timeZone:e,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",timeZoneName:o}),t[n]=i),i}(a,o);return i.formatToParts(n)},s=function(t,a){for(var o=r(t,a),i=[],s=0;s<o.length;s+=1){var l=o[s],c=l.type,u=l.value,d=e[c];d>=0&&(i[d]=parseInt(u,10))}var h=i[3],m=24===h?0:h,g=i[0]+"-"+i[1]+"-"+i[2]+" "+m+":"+i[4]+":"+i[5]+":000",f=+t;return(n.utc(g).valueOf()-(f-=f%1e3))/6e4},l=o.prototype;l.tz=function(e,t){void 0===e&&(e=i);var a,o=this.utcOffset(),r=this.toDate(),s=r.toLocaleString("en-US",{timeZone:e}),l=Math.round((r-new Date(s))/1e3/60),c=15*-Math.round(r.getTimezoneOffset()/15)-l;if(Number(c)){if(a=n(s,{locale:this.$L}).$set("millisecond",this.$ms).utcOffset(c,!0),t){var u=a.utcOffset();a=a.add(o-u,"minute")}}else a=this.utcOffset(0,t);return a.$x.$timezone=e,a},l.offsetName=function(e){var t=this.$x.$timezone||n.tz.guess(),a=r(this.valueOf(),t,{timeZoneName:e}).find(function(e){return"timezonename"===e.type.toLowerCase()});return a&&a.value};var c=l.startOf;l.startOf=function(e,t){if(!this.$x||!this.$x.$timezone)return c.call(this,e,t);var a=n(this.format("YYYY-MM-DD HH:mm:ss:SSS"),{locale:this.$L});return c.call(a,e,t).tz(this.$x.$timezone,!0)},n.tz=function(e,t,a){var o=a&&t,r=a||t||i,l=s(+n(),r);if("string"!=typeof e)return n(e).tz(r);var c=function(e,t,a){var o=e-60*t*1e3,n=s(o,a);if(t===n)return[o,t];var i=s(o-=60*(n-t)*1e3,a);return n===i?[o,n]:[e-60*Math.min(n,i)*1e3,Math.max(n,i)]}(n.utc(e,o).valueOf(),l,r),u=c[0],d=c[1],h=n(u).utcOffset(d);return h.$x.$timezone=r,h},n.tz.guess=function(){return Intl.DateTimeFormat().resolvedOptions().timeZone},n.tz.setDefault=function(e){i=e}}}()},function(e){e.exports=function(){"use strict";return function(e,t,a){e=e||{};var o=t.prototype,n={future:"in %s",past:"%s ago",s:"a few seconds",m:"a minute",mm:"%d minutes",h:"an hour",hh:"%d hours",d:"a day",dd:"%d days",M:"a month",MM:"%d months",y:"a year",yy:"%d years"};function i(e,t,a,n){return o.fromToBase(e,t,a,n)}a.en.relativeTime=n,o.fromToBase=function(t,o,i,r,s){for(var l,c,u,d=i.$locale().relativeTime||n,h=e.thresholds||[{l:"s",r:44,d:"second"},{l:"m",r:89},{l:"mm",r:44,d:"minute"},{l:"h",r:89},{l:"hh",r:21,d:"hour"},{l:"d",r:35},{l:"dd",r:25,d:"day"},{l:"M",r:45},{l:"MM",r:10,d:"month"},{l:"y",r:17},{l:"yy",d:"year"}],m=h.length,g=0;g<m;g+=1){var f=h[g];f.d&&(l=r?a(t).diff(i,f.d,!0):i.diff(t,f.d,!0));var p=(e.rounding||Math.round)(Math.abs(l));if(u=l>0,p<=f.r||!f.r){p<=1&&g>0&&(f=h[g-1]);var y=d[f.l];s&&(p=s(""+p)),c="string"==typeof y?y.replace("%d",p):y(p,o,f.l,u);break}}if(o)return c;var w=u?d.future:d.past;return"function"==typeof w?w(c):w.replace("%s",c)},o.to=function(e,t){return i(e,t,this,!0)},o.from=function(e,t){return i(e,t,this)};var r=function(e){return e.$u?a.utc():a()};o.toNow=function(e){return this.to(r(this),e)},o.fromNow=function(e){return this.from(r(this),e)}}}()},function(e){e.exports=function(){"use strict";return function(e,t,a){t.prototype.isBetween=function(e,t,o,n){var i=a(e),r=a(t),s="("===(n=n||"()")[0],l=")"===n[1];return(s?this.isAfter(i,o):!this.isBefore(i,o))&&(l?this.isBefore(r,o):!this.isAfter(r,o))||(s?this.isBefore(i,o):!this.isAfter(i,o))&&(l?this.isAfter(r,o):!this.isBefore(r,o))}}}()},function(e){e.exports=function(){"use strict";var e,t,a=1e3,o=6e4,n=36e5,i=864e5,r=/\\[([^\\]]+)]|Y{1,4}|M{1,4}|D{1,2}|d{1,4}|H{1,2}|h{1,2}|a|A|m{1,2}|s{1,2}|Z{1,2}|SSS/g,s=31536e6,l=2628e6,c=/^(-|\\+)?P(?:([-+]?[0-9,.]*)Y)?(?:([-+]?[0-9,.]*)M)?(?:([-+]?[0-9,.]*)W)?(?:([-+]?[0-9,.]*)D)?(?:T(?:([-+]?[0-9,.]*)H)?(?:([-+]?[0-9,.]*)M)?(?:([-+]?[0-9,.]*)S)?)?$/,u={years:s,months:l,days:i,hours:n,minutes:o,seconds:a,milliseconds:1,weeks:6048e5},d=function(e){return e instanceof w},h=function(e,t,a){return new w(e,a,t.$l)},m=function(e){return t.p(e)+"s"},g=function(e){return e<0},f=function(e){return g(e)?Math.ceil(e):Math.floor(e)},p=function(e){return Math.abs(e)},y=function(e,t){return e?g(e)?{negative:!0,format:""+p(e)+t}:{negative:!1,format:""+e+t}:{negative:!1,format:""}},w=function(){function g(e,t,a){var o=this;if(this.$d={},this.$l=a,void 0===e&&(this.$ms=0,this.parseFromMilliseconds()),t)return h(e*u[m(t)],this);if("number"==typeof e)return this.$ms=e,this.parseFromMilliseconds(),this;if("object"==typeof e)return Object.keys(e).forEach(function(t){o.$d[m(t)]=e[t]}),this.calMilliseconds(),this;if("string"==typeof e){var n=e.match(c);if(n){var i=n.slice(2).map(function(e){return null!=e?Number(e):0});return this.$d.years=i[0],this.$d.months=i[1],this.$d.weeks=i[2],this.$d.days=i[3],this.$d.hours=i[4],this.$d.minutes=i[5],this.$d.seconds=i[6],this.calMilliseconds(),this}}return this}var p=g.prototype;return p.calMilliseconds=function(){var e=this;this.$ms=Object.keys(this.$d).reduce(function(t,a){return t+(e.$d[a]||0)*u[a]},0)},p.parseFromMilliseconds=function(){var e=this.$ms;this.$d.years=f(e/s),e%=s,this.$d.months=f(e/l),e%=l,this.$d.days=f(e/i),e%=i,this.$d.hours=f(e/n),e%=n,this.$d.minutes=f(e/o),e%=o,this.$d.seconds=f(e/a),e%=a,this.$d.milliseconds=e},p.toISOString=function(){var e=y(this.$d.years,"Y"),t=y(this.$d.months,"M"),a=+this.$d.days||0;this.$d.weeks&&(a+=7*this.$d.weeks);var o=y(a,"D"),n=y(this.$d.hours,"H"),i=y(this.$d.minutes,"M"),r=this.$d.seconds||0;this.$d.milliseconds&&(r+=this.$d.milliseconds/1e3,r=Math.round(1e3*r)/1e3);var s=y(r,"S"),l=e.negative||t.negative||o.negative||n.negative||i.negative||s.negative,c=n.format||i.format||s.format?"T":"",u=(l?"-":"")+"P"+e.format+t.format+o.format+c+n.format+i.format+s.format;return"P"===u||"-P"===u?"P0D":u},p.toJSON=function(){return this.toISOString()},p.format=function(e){var a=e||"YYYY-MM-DDTHH:mm:ss",o={Y:this.$d.years,YY:t.s(this.$d.years,2,"0"),YYYY:t.s(this.$d.years,4,"0"),M:this.$d.months,MM:t.s(this.$d.months,2,"0"),D:this.$d.days,DD:t.s(this.$d.days,2,"0"),H:this.$d.hours,HH:t.s(this.$d.hours,2,"0"),m:this.$d.minutes,mm:t.s(this.$d.minutes,2,"0"),s:this.$d.seconds,ss:t.s(this.$d.seconds,2,"0"),SSS:t.s(this.$d.milliseconds,3,"0")};return a.replace(r,function(e,t){return t||String(o[e])})},p.as=function(e){return this.$ms/u[m(e)]},p.get=function(e){var t=this.$ms,a=m(e);return"milliseconds"===a?t%=1e3:t="weeks"===a?f(t/u[a]):this.$d[a],t||0},p.add=function(e,t,a){var o;return o=t?e*u[m(t)]:d(e)?e.$ms:h(e,this).$ms,h(this.$ms+o*(a?-1:1),this)},p.subtract=function(e,t){return this.add(e,t,!0)},p.locale=function(e){var t=this.clone();return t.$l=e,t},p.clone=function(){return h(this.$ms,this)},p.humanize=function(t){return e().add(this.$ms,"ms").locale(this.$l).fromNow(!t)},p.valueOf=function(){return this.asMilliseconds()},p.milliseconds=function(){return this.get("milliseconds")},p.asMilliseconds=function(){return this.as("milliseconds")},p.seconds=function(){return this.get("seconds")},p.asSeconds=function(){return this.as("seconds")},p.minutes=function(){return this.get("minutes")},p.asMinutes=function(){return this.as("minutes")},p.hours=function(){return this.get("hours")},p.asHours=function(){return this.as("hours")},p.days=function(){return this.get("days")},p.asDays=function(){return this.as("days")},p.weeks=function(){return this.get("weeks")},p.asWeeks=function(){return this.as("weeks")},p.months=function(){return this.get("months")},p.asMonths=function(){return this.as("months")},p.years=function(){return this.get("years")},p.asYears=function(){return this.as("years")},g}(),v=function(e,t,a){return e.add(t.years()*a,"y").add(t.months()*a,"M").add(t.days()*a,"d").add(t.hours()*a,"h").add(t.minutes()*a,"m").add(t.seconds()*a,"s").add(t.milliseconds()*a,"ms")};return function(a,o,n){e=n,t=n().$utils(),n.duration=function(e,t){var a=n.locale();return h(e,{$l:a},t)},n.isDuration=d;var i=o.prototype.add,r=o.prototype.subtract;o.prototype.add=function(e,t){return d(e)?v(this,e,1):i.bind(this)(e,t)},o.prototype.subtract=function(e,t){return d(e)?v(this,e,-1):r.bind(this)(e,t)}}}()},function(e){e.exports=function(){"use strict";function e(){return e=Object.assign||function(e){for(var t=1;t<arguments.length;t++){var a=arguments[t];for(var o in a)Object.prototype.hasOwnProperty.call(a,o)&&(e[o]=a[o])}return e},e.apply(this,arguments)}return function(t,a,o){o.updateLocale=function(t,a){var n=o.Ls[t];if(n)return(a?Object.keys(a):[]).forEach(function(t){n[t]&&a[t]&&"object"==typeof n[t]&&"object"==typeof a[t]&&!Array.isArray(n[t])?n[t]=e({},n[t],a[t]):n[t]=a[t]}),n}}}()},(e,t,a)=>{"use strict";Object.defineProperty(t,"__esModule",{value:!0}),t.getWithExpiry=t.setWithExpiry=void 0;const o=a(3);t.setWithExpiry=(e,t,a)=>{const o={value:t};void 0!==a&&a>0&&(o.expiry=Date.now()+a),window.localStorage.setItem(e,JSON.stringify(o))};t.getWithExpiry=e=>{const t=window.localStorage.getItem(e);if(!t)return[null,null];let a;try{a=JSON.parse(t)}catch(t){return console.error(`Failed to parse localStorage item "${e}"`,t),window.localStorage.removeItem(e),[null,null]}const{now:n}=(0,o.getMTDates)();return a.expiry?n.getTime()>a.expiry?(window.localStorage.removeItem(e),[null,null]):[a.value,a.expiry]:[a.value,0]}},(e,t,a)=>{"use strict";Object.defineProperty(t,"__esModule",{value:!0}),t.$logAsync=t.$logInterval=t.$log=void 0;const o=a(1);t.$log=e=>{const t=JSON.parse(localStorage.getItem("NeoGames_128_SEVER_TIME")||"null"),a=window.ReactNativeWebView,o=JSON.stringify({...e,serverTime:t});if(a)a.postMessage(o);else{const e=new CustomEvent("$log",{detail:o});null===document||void 0===document||document.dispatchEvent(e)}};t.$logInterval=e=>{let a=1;const o=setInterval(()=>{a<=60?(0,t.$log)({...e,Status:""+(e.Status?`${e.Status} ${a} sec`:`waiting... ${a} sec`)}):clearInterval(o),a++},1e3);return o};t.$logAsync=async e=>{(0,t.$log)(e),await(0,o.delay)(1500)}},(e,t,a)=>{"use strict";Object.defineProperty(t,"__esModule",{value:!0}),t.Api=void 0;const o=a(12),n=a(3),i=a(14),r="https://dotcms.playalberta.ca",s="https://gamesrv1.playalberta.ca",l="https://webapi.playalberta.ca",c="https://bo-core.sports.playalberta.ca",u={JSON:{accept:"application/json, text/plain, */*","accept-language":"en-US,en;q=0.9","content-type":"application/json;charset=UTF-8"},FORM:{accept:"application/json, text/plain, */*","accept-language":"en-US,en;q=0.9","content-type":"application/x-www-form-urlencoded"}},d={referrer:"https://playalberta.ca"+"/",referrerPolicy:"strict-origin-when-cross-origin",mode:"cors",credentials:"include"};t.Api=class{async getUserSessionLocalStorage(){let e=JSON.parse(localStorage.getItem("NeoGames_128_USER_SESSION_CREDENTIALS")||"null");const t=new RegExp(\'"\',"g"),a=(localStorage.getItem("NeoGames_128_TFATDT")||"").replace(t,"");return e||(e=await this.getUserSession(),e&&window.localStorage.setItem("NeoGames_128_USER_SESSION_CREDENTIALS",JSON.stringify(e))),{ISID:e.ISID,EXTERNAL_PLAYER_ID:e.EXTERNAL_PLAYER_ID,TWO_FACTOR_AUTH:a}}async getPromo(){const e=(0,o.$logInterval)({Action:"Fetching getPromo",Status:"..."}),t=await fetch(`${r}/api/vtl/env`,{headers:{accept:"*/*","accept-language":"en-US,en;q=0.9","cache-control":"no-cache"},referrer:"https://playalberta.ca/",body:null,method:"GET",mode:"cors"}).then(e=>e.json()).then(e=>{var t;return(null===(t=null==e?void 0:e.env)||void 0===t?void 0:t.bearerToken)||""});let a=!1;if(t){const e=`${r}/api/content/render/false/type/json`,o={query:"-contentType:forms +contentType:OfferCategory +languageId:1 +deleted:false +working:true",orderby:"score,modDate desc",limit:0,depth:0},n={query:"-contentType:forms +contentType:Promo +Promo.promotionAvailability:1 +Promo.showInPromoLobby:1 +languageId:1 +deleted:false +working:true",orderby:"score,modDate desc",limit:0,depth:0},i=e+Object.entries(o).map(([e,t])=>`/${e}/${encodeURIComponent(t)}`).join(""),s=e+Object.entries(n).map(([e,t])=>`/${e}/${encodeURIComponent(t)}`).join(""),[l,c]=await Promise.all([fetch(`${i}`,{headers:{accept:"*/*","accept-language":"en-US,en;q=0.9",authorization:`Bearer ${t}`,"cache-control":"no-cache"},body:null,method:"GET",mode:"cors"}).then(e=>e.json()).then(e=>e.contentlets||[]).catch(()=>[]),fetch(`${s}`,{headers:{accept:"*/*","accept-language":"en-US,en;q=0.9",authorization:`Bearer ${t}`,"cache-control":"no-cache"},referrer:"https://playalberta.ca/",body:null,method:"GET",mode:"cors"}).then(e=>e.json()).then(e=>e.contentlets||[]).catch(()=>[])]);if(l.length>0&&c.length>0){const e=c.find(e=>"play & earn offer"===e.title.toLowerCase()||"play-and-earn-offer"===e.urlTitle.toLowerCase()||"c3c11cef5eb12fe904b5bee396f99d00"===e.identifier).identifier||"c3c11cef5eb12fe904b5bee396f99d00";a=(l.find(e=>"c131c146e8ba50abb18f4141b1ba323a"===e.identifier||"SPORTS"===e.offerCategory).offers||[]).includes(e)}}return clearInterval(e),await(0,o.$logAsync)({Action:"Response getPromo",Status:""+(a?"HasPromo":"NoPromo")}),a}async getCORM(){const e=await this.getUserSessionLocalStorage(),t=(0,o.$logInterval)({Action:"Fetching getCORM",Status:"..."}),a=fetch(`${s}/ScratchCards/sapi.aspx?cm=CORM&CSI=128&LNG=ENG&MMI=0&PlayMode=M&rst=j`,{headers:u.FORM,referrer:d.referrer,referrerPolicy:d.referrerPolicy,body:"ISID="+(null==e?void 0:e.ISID),method:"POST",credentials:d.credentials}).then(e=>e.json()).catch(()=>{});return clearInterval(t),a}async getGPD(){const e=await this.getUserSessionLocalStorage(),t=(0,o.$logInterval)({Action:"Fetching getGPD",Status:"..."}),a=fetch(`${s}/ScratchCards/sapi.aspx?cm=GPD&AFI=128&CSI=128&IUA=neow&LNG=ENG&MMI=0&PlayMode=M&rst=j`,{headers:u.FORM,referrer:d.referrer,referrerPolicy:d.referrerPolicy,body:"ISID="+(null==e?void 0:e.ISID),method:"POST",credentials:d.credentials}).then(e=>e.json()).catch(()=>{});return clearInterval(t),a}async getWalletData(){const e=await this.getUserSessionLocalStorage(),t=(0,o.$logInterval)({Action:"Fetching getWalletData",Status:"..."}),a=fetch(`${l}/api/v1/Player/GetWalletData`,{headers:u.JSON,referrer:d.referrer,referrerPolicy:d.referrerPolicy,body:JSON.stringify({BrandID:"128",PlayerID:null==e?void 0:e.EXTERNAL_PLAYER_ID,SessionToken:null==e?void 0:e.ISID}),method:"POST",credentials:d.credentials}).then(e=>e.json()).catch(()=>{});return clearInterval(t),a}async removePlayerBonusesWagering(){const e=await this.getUserSessionLocalStorage(),t=(0,o.$logInterval)({Action:"Resetting Player Bonuses Wagering Requirement...",Status:"..."}),a=fetch(`${l}/api/v1/Player/RemovePlayerBonuses`,{headers:u.JSON,referrer:d.referrer,referrerPolicy:d.referrerPolicy,body:JSON.stringify({BrandID:"128",PlayerID:null==e?void 0:e.EXTERNAL_PLAYER_ID,SessionToken:null==e?void 0:e.ISID,MMI:"0",PlatformType:"W"}),method:"POST",credentials:d.credentials}).then(e=>e.json()).catch(()=>{});return clearInterval(t),a}async getSettledBets(e){const t=await this.getUserSessionLocalStorage(),{weekStart:a,weekEnd:i}=(0,n.getSundayToSaturdayDates)();await(0,o.$logAsync)({Action:"Fetching getSettledBets",Status:`fetching (${e})`});const r=`${c}/rest/FEWBetSlip/History?page=${e}&status[]=1&status[]=2&items=100&culture=en-CA&TimeOffset=0&fromDate=${a.toISOString()}&toDate=${i.toISOString()}`,s=this.getSportsHeaders((null==t?void 0:t.EXTERNAL_PLAYER_ID)||""),l=await fetch(r,{headers:s}).then(e=>e.json()).then(e=>e||void 0).catch(()=>{});return await(0,o.$logAsync)({Action:"Response getSettledBets",Status:`${l?`${l.length} items`:`Failed ${l}`} (${e})`}),l}async getOpenBets(e){const t=await this.getUserSessionLocalStorage();await(0,o.$logAsync)({Action:"Fetching getOpenBets",Status:`fetching (${e})`});const a=`${c}/rest/FEWBetSlip/History?page=${e}&status[]=0&status[]=4&items=20&culture=en-CA&TimeOffset=0`,n=this.getSportsHeaders((null==t?void 0:t.EXTERNAL_PLAYER_ID)||""),i=await fetch(a,{headers:n}).then(e=>e.json()).then(e=>e||void 0).catch(()=>{});return await(0,o.$logAsync)({Action:"Response getOpenBets",Status:`${i?`${i.length} items`:`Failed ${i}`} (${e})`}),i}async getBonuses(e){const t=await this.getUserSessionLocalStorage(),{yearStart:a,yearEnd:i}=(0,n.getMTDates)();await(0,o.$logAsync)({Action:"Fetching getBonuses",Status:`fetching (${e})`});const r=`${l}/api/v1/Player/GetPlayerTransactionsAndShoppingCartsHistory`,s=await fetch(r,{headers:u.JSON,method:"post",body:JSON.stringify({LanguageCode:"ENG",CountryCode:"CA",SessionToken:null==t?void 0:t.ISID,PlayerID:null==t?void 0:t.EXTERNAL_PLAYER_ID,TransactionType:"BON",DateFrom:a.toISOString(),DateTo:i.toISOString(),PageSize:100,PageIndex:e})}).then(e=>e.json()).then(e=>{var t;return(null===(t=null==e?void 0:e.PlayerTransactionsAndShoppingCartsHistoryList)||void 0===t?void 0:t.filter(e=>"Bonus"===e.TransactionType))||void 0}).catch(()=>{});return await(0,o.$logAsync)({Action:"Response getBonuses",Status:`${s?`${s.length} items`:"Failed"} (${e})`}),s}async getWithdrawals(e){const t=await this.getUserSessionLocalStorage(),{yearStart:a,yearEnd:i}=(0,n.getMTDates)();await(0,o.$logAsync)({Action:"Fetching getWithdrawals",Status:`fetching (${e})`});const r=`${l}/api/v1/Player/GetPlayerTransactionsAndShoppingCartsHistory`,s=await fetch(r,{headers:u.JSON,method:"post",body:JSON.stringify({LanguageCode:"ENG",CountryCode:"CA",SessionToken:null==t?void 0:t.ISID,PlayerID:null==t?void 0:t.EXTERNAL_PLAYER_ID,TransactionType:"COR",DateFrom:"2022-01-01T00:00:00.000",DateTo:i.toISOString(),PageSize:100,PageIndex:e})}).then(e=>e.json()).then(e=>{var t;return(null===(t=null==e?void 0:e.PlayerTransactionsAndShoppingCartsHistoryList)||void 0===t?void 0:t.filter(e=>["Declined","Approved","Pending","Sending to Processor","In Process"].includes(e.TransactionStatus)))||void 0}).catch(()=>{});return await(0,o.$logAsync)({Action:"Response getWithdrawals",Status:`${s?`${s.length} items`:"Failed"} (${e})`}),s}async getDeposits(e){const t=await this.getUserSessionLocalStorage(),{yearEnd:a}=(0,n.getMTDates)();await(0,o.$logAsync)({Action:"Fetching getDeposits",Status:`fetching (${e})`});const i=`${l}/api/v1/Player/GetPlayerTransactionsAndShoppingCartsHistory`,r=await fetch(i,{headers:u.JSON,method:"post",body:JSON.stringify({LanguageCode:"ENG",CountryCode:"CA",SessionToken:null==t?void 0:t.ISID,PlayerID:null==t?void 0:t.EXTERNAL_PLAYER_ID,TransactionType:"DEP",DateFrom:"2022-01-01T00:00:00.000",DateTo:a.toISOString(),PageSize:100,PageIndex:e})}).then(e=>e.json()).then(e=>{var t;return(null===(t=null==e?void 0:e.PlayerTransactionsAndShoppingCartsHistoryList)||void 0===t?void 0:t.filter(e=>["Approved"].includes(e.TransactionStatus)))||void 0}).catch(()=>{});return await(0,o.$logAsync)({Action:"Response getDeposits",Status:`${r?`${r.length} items`:"Failed"} (${e})`}),r}async getPurchases(e){const t=await this.getUserSessionLocalStorage(),{yearEnd:a}=(0,n.getMTDates)();await(0,o.$logAsync)({Action:"Fetching getPurchases",Status:`fetching (${e})`});const i=`${l}/api/v1/Player/GetPlayerTransactionsAndShoppingCartsHistory`,r=await fetch(i,{headers:u.JSON,method:"post",body:JSON.stringify({LanguageCode:"ENG",CountryCode:"CA",SessionToken:null==t?void 0:t.ISID,PlayerID:null==t?void 0:t.EXTERNAL_PLAYER_ID,DateFrom:"2022-01-01T00:00:00.000",DateTo:a.toISOString(),PageSize:100,PageIndex:e,TransactionType:null,IsShoppingCartsHistory:!0})}).then(e=>e.json()).then(e=>{var t;return(null===(t=null==e?void 0:e.PlayerTransactionsAndShoppingCartsHistoryList)||void 0===t?void 0:t.filter(e=>["Approved"].includes(e.TransactionStatus)))||void 0}).catch(()=>{});return await(0,o.$logAsync)({Action:"Response getPurchases",Status:`${r?`${r.length} items`:"Failed"} (${e})`}),r}async getBetDetails(e,t,a,n){const i=await this.getUserSessionLocalStorage();(0,o.$log)({Action:`Bet Details ${n}`,Status:`fetching (${t+1}/${a})`});const r=`${c}/rest/FEWBetSlip/HistoryDetails?Culture=en-CA&betSlipGroupID=${e}`,s=this.getSportsHeaders((null==i?void 0:i.EXTERNAL_PLAYER_ID)||"");return await fetch(r,{headers:s}).then(e=>e.json()).then(e=>e||void 0).catch(()=>{})}async getFreeBets(){const e=await this.getUserSessionLocalStorage();return fetch(`${s}/ScratchCards/sapi.aspx?cm=BONOFFERSACT&CSI=128&Count=10&IUA=neow&LNG=ENG&Offset=0&PlayMode=M&Status=0&rst=j`,{headers:{accept:"application/json, text/plain, */*","accept-language":"en-US,en;q=0.9","cache-control":"no-cache"},referrer:d.referrer,referrerPolicy:d.referrerPolicy,body:`ISID=${null==e?void 0:e.ISID}`,method:"POST",mode:d.mode,credentials:d.credentials}).then(e=>e.json()).then(e=>{var t;return((null===(t=null==e?void 0:e.S2C)||void 0===t?void 0:t.Bonuses)||[]).filter(e=>{var t;return null===(t=null==e?void 0:e.FreeGames)||void 0===t?void 0:t.filter(e=>{var t;return"sports"===(null===(t=e.GameName)||void 0===t?void 0:t.toLowerCase())}).length})}).catch(()=>{})}async getUserSession(){return await(0,o.$logAsync)({Action:"Fetching getUserSession",Status:"sapi.aspx?cm=RPSN"}),fetch(`${s}/ScratchCards/sapi.aspx?cm=RPSN&CSI=128&IUA=neow&IsGamesListOptional=1&IsPostLoginPopupRequired=0&LNG=ENG&rst=j`,{headers:u.FORM,referrer:d.referrer,referrerPolicy:d.referrerPolicy,method:"POST",mode:d.mode,credentials:d.credentials}).then(e=>e.json()).then(e=>{var t;if(null===(t=null==e?void 0:e.S2C)||void 0===t?void 0:t.PLAYER)return{ISID:e.S2C.PLAYER.ISID,EXTERNAL_PLAYER_ID:e.S2C.PLAYER.ENCRYPTED_USER_ID}}).catch(()=>{})}async getLottoTickets(){const e=await this.getUserSessionLocalStorage();return fetch(`${s}/api/v1/GetPlayerFutureTickets?CSI=128&PlatformType=W`,{headers:u.JSON,referrer:d.referrer,referrerPolicy:d.referrerPolicy,body:JSON.stringify({IsMultiInstanceGame:!1,CSI:"128",LNG:"ENG",PlatformType:"W",ISID:null==e?void 0:e.ISID,CountryCode:"CA"}),mode:d.mode,method:"POST",credentials:d.credentials}).then(e=>e.json()).then(e=>{var t,a;if(null===(t=null==e?void 0:e.ResponseData)||void 0===t?void 0:t.Tickets)return null===(a=null==e?void 0:e.ResponseData)||void 0===a?void 0:a.Tickets}).catch(()=>{})}async confirmEmail(e){const t=await this.getUserSessionLocalStorage();return fetch(`${s}/ScratchCards/sapi.aspx?cm=EMLD&AR=4023&CSI=128&IUA=neow&LNG=ENG&MMI=0&PlayMode=M&rst=j`,{headers:u.FORM,body:`ISID=${null==t?void 0:t.ISID}&Email=${encodeURIComponent(e)}`,method:"POST",credentials:d.credentials}).then(e=>e.json()).then(e=>{var t,a;if("0"===(null===(a=null===(t=null==e?void 0:e.S2C)||void 0===t?void 0:t.RESULT)||void 0===a?void 0:a.CODE))return!0}).catch(()=>{})}async setAccountLimit(){const e=await this.getUserSessionLocalStorage();return fetch(`${l}/api/v1/Player/SetResponsibleGamingLimits`,{headers:u.JSON,referrer:d.referrer,referrerPolicy:d.referrerPolicy,body:JSON.stringify({PlayerID:null==e?void 0:e.EXTERNAL_PLAYER_ID,SessionToken:null==e?void 0:e.ISID,ResponsibleGamingLimits:[{Type:"Deposit",ResponsibleGamingLimitPeriodItems:[]},{Type:"LossLimits",ResponsibleGamingLimitPeriodItems:[]},{Type:"Play",ResponsibleGamingLimitPeriodItems:[]},{Type:"LoggedInTime",ResponsibleGamingLimitPeriodItems:[]},{Type:"RealityPopup",ResponsibleGamingLimitPeriodItems:[{PeriodID:"Continuous",ActualLimitAmount:120,LimitCalculationModelTypeId:1}]}]}),mode:d.mode,method:"POST"}).then(e=>e.json()).then(()=>!0).catch(()=>!1)}async processCashout(e,t,a){const n=await this.getUserSessionLocalStorage(),i=(0,o.$logInterval)({Action:"Fetching getWalletData",Status:"..."}),r={cm:"COR",AccountEmail:e,PPMI:t,CSI:12,IUA:"neow",IsCancelTransactionAllowed:1,LNG:"ENG",Method:"Interac+E-Transfer",PlayMode:"M",rst:"j"},l=this.buildQueryString(r),c=`${s}/ScratchCards/sapi.aspx?${l}`,h=await fetch(c,{headers:u.FORM,body:`ISID=${null==n?void 0:n.ISID}&Amount=${a}`,method:"POST",credentials:d.credentials}).then(e=>e.json()).catch(()=>{});return clearInterval(i),h}async getLiveMatchesMetaData({team1Name:e,team2Name:t}){const a=await this.getUserSessionLocalStorage();(0,o.$log)({Action:"Fetching getLiveMatchesMetaData",Status:`${e} @ ${t}`});const n=`${c}/rest/FEWHome/GetLiveMatchesMetaData?Culture=en-CA&IncludeOdds=true&TimeOffset=0&LocalCurrency=CAD`,r=this.getSportsHeaders((null==a?void 0:a.EXTERNAL_PLAYER_ID)||""),s=await fetch(n,{headers:r}).then(e=>e.ok?e.json():void 0).catch(()=>{}),l=(0,i.normalizeLiveMatches)(s),u=(0,i.findLiveMatch)(l,e,t);return(0,o.$log)({Action:"Response getLiveMatchesMetaData",Status:JSON.stringify({received:!!s,matches:l.length,found:!!u,match:u?{homeTeam:u.homeTeam,awayTeam:u.awayTeam,homeScore:u.homeScore,awayScore:u.awayScore,clock:u.clock,period:u.period,status:u.status}:null},null,2)}),{matches:l,match:u,raw:s}}async logout(){const e=await this.getUserSessionLocalStorage(),t=(0,o.$logInterval)({Action:"Logging  getWalletData",Status:"..."}),a=this.buildQueryString({cm:"LOGT",AFI:"128",AR:"4023",CSI:"128",LNG:"ENG",IUA:"neow",LogoutReason:"320",MMI:"0",PlayMode:"M",rst:"j"}),n=fetch(`${s}/ScratchCards/sapi.aspx?${a}`,{headers:u.FORM,body:`ISID=${null==e?void 0:e.ISID}`,method:"POST",credentials:d.credentials});return clearInterval(t),n}getSportsHeaders(e){return{accept:"application/json, text/plain, */*","accept-language":"en-US,en;q=0.9",externaluserid:e,provider:"0"}}buildQueryString(e){return Object.keys(e).reduce((t,a)=>(t.push(`${a}=${e[a]}`),t),[]).join("&")}}},(e,t)=>{"use strict";Object.defineProperty(t,"__esModule",{value:!0}),t.normalizeTeamName=t.normKey=void 0,t.readField=d,t.normalizeLiveMatches=function(e){const t=[],n=new Set,i=(e,r)=>{if(!e||"object"!=typeof e||r>5||n.has(e))return;if(n.add(e),Array.isArray(e))return void e.forEach(e=>i(e,r+1));const s=e;p(s,a)&&p(s,o)?t.push(s):Object.values(s).forEach(e=>i(e,r+1))};return i(e,0),t.map(y).sort((e,t)=>w(t)-w(e))},t.teamsMatch=S,t.findLiveMatch=function(e,t,a){return e.find(e=>S(e.homeTeam,t)&&S(e.awayTeam,a)||S(e.homeTeam,a)&&S(e.awayTeam,t))||null},t.resolveScores=function(e,t,a){if(!e)return{team1Score:null,team2Score:null,orientation:"unknown"};if(S(e.homeTeam,t)&&S(e.awayTeam,a))return{team1Score:e.homeScore,team2Score:e.awayScore,orientation:"same"};if(S(e.homeTeam,a)&&S(e.awayTeam,t))return{team1Score:e.awayScore,team2Score:e.homeScore,orientation:"swapped"};return{team1Score:null,team2Score:null,orientation:"unknown"}},t.parseClock=function(e,t){var a;const o=[t,e].filter(e=>!!e&&!!e.trim()).join(" ").trim();if(!o)return{mmssSeconds:null,minuteMark:null,periodNumber:null,periodLabel:null};const n=o.match(/(\\d{1,3})\\s*:\\s*(\\d{2})/),i=n?60*Number(n[1])+Number(n[2]):null;let r=null;const s=o.match(/\\b(\\d{1,3})\\s*\\+\\s*(\\d{1,2})\\b/),l=o.match(/(\\d{1,3})\\s*(?:\'|’|min\\b)/i);s?r=Number(s[1])+Number(s[2]):l&&(r=Number(l[1]));const c=o.match(/\\b(1st|2nd|3rd|4th|5th|6th|7th|8th|9th|10th|11th|12th)\\b/i),u=o.match($),d=u?Number(u[2]):c&&null!==(a=b[c[1].toLowerCase()])&&void 0!==a?a:null,h=(null==t?void 0:t.trim())?t.trim():c?c[1]:u?`${u[1]}${u[2]}`:null;return{mmssSeconds:i,minuteMark:r,periodNumber:d,periodLabel:h}};const a=["hometeam","hometeamname","homename","home","team1","team1name","teamhome","hteam","participant1","homecompetitor","homeplayer"],o=["awayteam","awayteamname","awayname","away","team2","team2name","teamaway","ateam","participant2","awaycompetitor","awayplayer"],n=["homescore","homepoints","homegoals","homegoalscore","scorehome","score1","homesets","hometotalscore"],i=["awayscore","awaypoints","awaygoals","awaygoalscore","scoreaway","score2","awaysets","awaytotalscore"],r=["clock","matchtime","gametime","periodtime","timeleft","timeremaining","remainingtime","displaytime","elapsed","time","minute"],s=["period","currentperiod","matchperiod","periodname","periodnumber","quarter","half","inning","set","leg","phase","segment","round","map"],l=["status","matchstatus","eventstatus","statusname","state","periodstatus"],c=["islive","live","inplay","isinplay","isstarted"],u=["final","finished","ended","end","complete","completed","closed","ft","aet","afterextratime","afterpenalties"];function d(e,a,o=3){if(!e||"object"!=typeof e)return null;const n=new Set(a.map(t.normKey));let i=[e];for(let e=0;e<o;e++){const e=[];for(const a of i)if(a&&"object"==typeof a)if(Array.isArray(a))e.push(...a);else for(const[o,i]of Object.entries(a))if(null!=i&&""!==i){if(n.has((0,t.normKey)(o)))return i;"object"==typeof i&&e.push(i)}i=e}return null}function h(e){if("number"==typeof e)return Number.isFinite(e)?e:null;if("string"==typeof e){const t=Number(e.replace(/[^0-9.-]/g,""));return Number.isFinite(t)?t:null}return null}function m(e){return"string"==typeof e&&e.trim()?e.trim():"number"==typeof e&&Number.isFinite(e)?String(e):null}function g(e){const t=m(e);return t&&/[a-z]/i.test(t)?t:null}function f(e,a){const o=new Set(a.map(t.normKey));for(const[a,n]of Object.entries(e)){if(!o.has((0,t.normKey)(a)))continue;const e=g(n);if(e)return e}return null}function p(e,t){var a;return null!==(a=f(e,t))&&void 0!==a?a:function(e,t){for(const a of Object.values(e)){if(!a||"object"!=typeof a||Array.isArray(a))continue;const e=f(a,t);if(e)return e}return null}(e,t)}function y(e){const g=p(e,a),f=p(e,o),y=m(d(e,r,2)),w=m(d(e,s,2)),v=m(d(e,l,2)),S=!!v&&u.includes((0,t.normKey)(v)),b=d(e,c,2),$=!0===b||"true"===(0,t.normKey)(String(null!=b?b:""));return{matchId:m(d(e,["matchid","id","eventid","gameid"],2)),homeTeam:g,awayTeam:f,homeScore:h(d(e,n,2)),awayScore:h(d(e,i,2)),clock:y,period:w,status:v,isFinal:S,isLive:!S&&($||null!==y||null!==w),raw:e}}function w(e){return(null!==e.homeScore&&null!==e.awayScore?4:0)+(null!==e.clock?2:0)+(null!==e.period?2:0)+(null!==e.status?1:0)}t.normKey=e=>e.toLowerCase().replace(/[^a-z0-9]/g,"");const v=/\\b(fc|sc|cf|ac|cd|bc|hc|if|fk|sk|bk|club|team|esports|esport|gaming|academy|youth|reserve|reserves|women|men|u\\d{2})\\b/g;function S(e,a){const o=(0,t.normalizeTeamName)(e),n=(0,t.normalizeTeamName)(a);return!(!o||!n)&&(o===n||!(o.length<4||n.length<4)&&(o.includes(n)||n.includes(o)))}t.normalizeTeamName=e=>(e||"").toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g," ").replace(v," ").replace(/\\s+/g," ").trim();const b={"1st":1,"2nd":2,"3rd":3,"4th":4,"5th":5,"6th":6,"7th":7,"8th":8,"9th":9,"10th":10,"11th":11,"12th":12},$=/\\b(q|quarter|period|p|half|h|inning|set|leg|map|frame|round|segment|phase)\\s*(\\d{1,2})\\b/i},e=>{"use strict";e.exports=JSON.parse(\'{"name":"@playAb","version":"0.0.745","dependencies":{},"type":"commonjs","main":"./index.cjs","private":true,"scripts":{},"devDependencies":{"webpack":"*"}}\')},(e,t)=>{"use strict";Object.defineProperty(t,"__esModule",{value:!0}),t.findDeep=t.deepCompare=t.sum=t.groupBy=void 0;t.groupBy=(e,t)=>e.reduce((e,a)=>{let o;return"function"==typeof t?o=t(a):"string"==typeof t&&(o=t.replace(/\\[(\\d+)]/g,".$1").split(".").reduce((e,t)=>e&&e[t],a)),e[o]||(e[o]=[]),e[o].push(a),e},{});t.sum=e=>(null==e?void 0:e.reduce((e,t)=>e+t,0))||0;t.deepCompare=(e,a)=>{if("object"!=typeof e||null===e||"object"!=typeof a||null===a)return e===a;const o=Object.keys(e),n=Object.keys(a);if(o.length!==n.length)return!1;for(const n of o)if(!Object.prototype.hasOwnProperty.call(a,n)||!(0,t.deepCompare)(e[n],a[n]))return!1;return!0};t.findDeep=(e,a)=>{if(null!==e&&"object"==typeof e){if(Object.prototype.hasOwnProperty.call(e,a))return e[a];if(Array.isArray(e))for(let o=0;o<e.length;o++){const n=(0,t.findDeep)(e[o],a);if(void 0!==n)return n}else for(const o in e)if(Object.prototype.hasOwnProperty.call(e,o)){const n=(0,t.findDeep)(e[o],a);if(void 0!==n)return n}}}},(e,t,a)=>{"use strict";Object.defineProperty(t,"__esModule",{value:!0}),t.Dom=void 0;const o=a(2),n=a(1),i=a(12),r=a(18),s=a(3),l=a(19),c=a(20),u=a(16),d=o.__importDefault(a(21)),h=\'[role="alertdialog"]\',m="#mk_top_Account span",g={CLEAR:".bto-sb-betslip-clear",CHECKER:"#bto-sb-betslip-checker",QUICK_BET:".bto-sb-betslip-quickbet label",ACCEPT_ODDS:".bto-sb-betslip-acceptodds label"},f={BASE:".bto-sb-notification",CLOSE:".bto-sb-notification-close",SUCCESS:".bto-sb-notification.success",WARNING:".bto-sb-notification.warning",CHANGED:".bto-sb-notification.changed",WAITING:".bto-sb-notification.waiting",ERROR:".bto-sb-notification.error",LOADING:".bto-sb-notification .bto-loader"},p={BUTTON:"#mk_top_Login",USER:"#user",PASSWORD:"#password",CHECKBOX:\'.mwc-login-container input[type="checkbox"]\',SUBMIT:"#submit"},y={CONGRATS:\'.mwc-modal-dialog [type="button"]\',FREEBET:".bto-sb-modal-freebet .bto-sb-btn",WARN:".mwc-popup-warn",EMAIL_UPDATE:\'.mwc-modal-dialog input[type="submit"]\'},w=".bto-app-freebet",v=".mwc-form-error-message-text",S=".text-danger",b=".bto-sb-events",$=\'[title*="recaptcha"]\',A=36e5,T=18e6,D=3e5,O=6e4,M=864e5,E={PLACED:"Placed",WON:"Won",LOST:"Lost"};t.Dom=class{constructor(){this.stakeLimit=1015,this.loopLimit=500,this.winningsStop=50,this.totalSettledBets=1e3,this.customTeamClassRegex=new RegExp(/[ ?<>="\';:+&/,.*|^()!@#$%_-]+/g),this.rangeBet=[]}async allowLocation(){if(await(0,n.waitForFunction)(()=>{var e;return(null===(e=document.querySelector(h))||void 0===e?void 0:e.innerText.toLowerCase().includes("location validation"))||!1},{timeout:3e3})){const e=await(0,n.waitForSelector)(`${h} button[type="button"]`,{timeout:1e4});e&&await(0,n.waitClick)(e)}}async betConfirm(e,t,a,o){this.setBetCoolDown(o);const r=await this.getMyCash();await this.allowLocation();let l=!1,c=!1,u=r.fBal,d=!1,h=!1,m=!1,g=!1;await(0,n.waitForFunction)(async({timer:o,timeout:n})=>{(0,i.$log)({Action:`Checking for Notification Bet(${t}/${a})`,Status:`${e} - ${o}/${n}`});return document.querySelectorAll(f.WAITING).length>=1},{timeout:5e3}),await(0,n.waitForFunction)(async({timer:o,timeout:n})=>{(0,i.$log)({Action:`Checking loading Notification Bet(${t}/${a})`,Status:`${e} - ${o}/${n}`});return 0===document.querySelectorAll(f.LOADING).length},{timeout:3e4});const p=await(0,n.waitForFunction)(async({timer:o})=>{const{fBal:n}=await this.getMyCash(),r=document.querySelectorAll(f.SUCCESS),s=document.querySelectorAll(f.WARNING),p=document.querySelectorAll(f.CHANGED),y=document.querySelectorAll(f.WAITING),w=document.querySelectorAll(f.ERROR);w&&w.length&&(l=0!==Array.from(w).filter(e=>{var t,a,o,n,i,r,s,l;const c=(null===(t=e.innerText)||void 0===t?void 0:t.toLowerCase().includes("you have allowed"))||(null===(a=e.innerText)||void 0===a?void 0:a.toLowerCase().includes("cad of wager amount on this combination"));c&&(d=0===parseInt((null===(n=null===(o=e.innerText)||void 0===o?void 0:o.match(/\\d+/))||void 0===n?void 0:n[0])||"0",10));(null===(i=e.innerText)||void 0===i?void 0:i.toLowerCase().includes("betslip rejected"))&&(h=!0);(null===(r=e.innerText)||void 0===r?void 0:r.toLowerCase().includes("been rejected"))&&(m=!0);return((null===(s=e.innerText)||void 0===s?void 0:s.toLowerCase().includes("minimum"))||(null===(l=e.innerText)||void 0===l?void 0:l.toLowerCase().includes("not allowed")))&&(g=!0),c}).length),u<n&&(u=n),c=(null==r?void 0:r.length)>=1||n<u,(0,i.$log)({Action:`Waiting for Notification Bet(${t}/${a})`,Status:`${e} - ${u}/${n} ${o}`});const v=!!((null==w?void 0:w.length)||(null==y?void 0:y.length)||(null==s?void 0:s.length)||(null==p?void 0:p.length));return await this.notificationsStatus(c,v,e,"MainBet"),c||v},{timeout:6e4});await this.notificationsClose(),await(0,i.$logAsync)({Action:"Checking Notification",Status:`Has Notification ${!!p}`});const{now:y}=(0,s.getMTDates)();return l&&this.setWithExpiry("hasWagerLimit",!0,y.getTime()+A),h&&this.setWithExpiry("hasBetRestriction",!0,y.getTime()+T),m&&this.setWithExpiry("betRejectedTryLower",!0,y.getTime()+D),g&&this.setWithExpiry("hasMinimumBetRestriction",!0,y.getTime()+(O+10)),[c,d]}async loading(){return await(0,n.waitForFunction)(({timer:e,timeout:t})=>{(0,i.$log)({Action:"Loading",Status:"waiting... "+e+" / "+t});return!Array.from(document.querySelectorAll("p")).filter(e=>{var t;return null===(t=e.textContent)||void 0===t?void 0:t.includes("Loading...")}).length},{timeout:6e4})}async canLogin(){const e=this.globalObject.user;let t={};return(null==e?void 0:e.updatedAt)?t=(0,n.getTimeAgo)(e.updatedAt):(null==e?void 0:e.createdAt)&&(t=(0,n.getTimeAgo)(e.createdAt)),await(0,i.$logAsync)({Action:"Check User Can login",Status:`timeAgo.inMinutes >= 27 (${t.inMinutes})`}),t.inMinutes>=27}async closeCongratsModal(){const e=await(0,n.waitForSelector)(y.CONGRATS,{timeout:3e3});e&&await(0,n.waitClick)(e)}async clearBetSlip(){const e=await(0,n.waitForSelector)(g.CLEAR,{timeout:1e3});e&&await(0,n.waitClick)(e)}async callNodeApi(e,t){const a=(0,i.$logInterval)({Action:`CallNodeApi ${e}`,Status:"fetching..."});r.callNodeApi.trigger({API:e,data:t});const o=await r.callNodeApi.response();clearInterval(a);let n=0;return o&&(n=Object.prototype.hasOwnProperty.call(o,"length")?o.length:"IsObject"),await(0,i.$logAsync)({Action:`CallNodeApi ${e}`,Status:"response "+(o?`OK ${n}`:"NotOK")}),o}async checkAccountIfStillAccessible(){var e,t;const a=(0,i.$logInterval)({Action:"Checking account if accessible",Status:"waiting... "}),o=await(0,n.waitForSelector)(v,{timeout:1e4});return clearInterval(a),!(o&&(null===(t=null===(e=o.innerText)||void 0===e?void 0:e.toLowerCase())||void 0===t?void 0:t.includes("not accessible")))}async clickFreeBets(){var e,t;await(0,i.$logAsync)({Action:"Clicking Free bets",Status:`waiting... ${null===(e=this.freeBets)||void 0===e?void 0:e.length}`});const a=JSON.parse(localStorage.getItem("sb-betslip")||"null");if(!0===(null==a?void 0:a.quickBetActive)){const e=document.querySelector(g.QUICK_BET);e&&(null==e||e.click())}if(a&&(!1===a.acceptOddChange||4===a.acceptOddChange)){const e=document.querySelector(g.ACCEPT_ODDS);e&&(null==e||e.click())}const o=await(0,n.waitForSelector)(w);if(o){await(0,i.$logAsync)({Action:"Confirming Free bets",Status:"waiting..."}),null===(t=o.parentElement)||void 0===t||t.click();const e=await(0,n.waitForSelector)(y.FREEBET);null==e||e.click()}}async confirmEmail(e){const t=(0,i.$logInterval)({Action:"Force confirmEmail",Status:"waiting... "}),a=await this.$API.confirmEmail(e);clearInterval(t),await(0,i.$logAsync)({Action:"Force confirmEmail",Status:"response "+(a?"OK":"NotOK")})}async deletePreviousYearData(){const{year:e}=(0,s.getMTDates)();await(0,i.$logAsync)({Action:`Deleting Year (${[e-1]}) data`,Status:"waiting..."});const t=e-1,a=this.callNodeApi("deleteBonuses",t),o=this.callNodeApi("deleteWithdrawals",t),n=await this.callNodeApi("deleteWeeklySummary",t),r=await Promise.all([a,o,n]);await(0,i.$logAsync)({Action:"Response from Delete",Status:JSON.stringify(r)})}async findAbetAndClick(){var e,t;const a=null===(e=this.predictions)||void 0===e?void 0:e.reduce((e,t)=>(e[t._id]=t,e),{});let o=(0,l.getGameListDom)();await(0,i.$logAsync)({Action:"Game List Raw",Status:`${o.length}`}),o=o.filter(e=>{const{isSuspended:t,justBet:a,badBet:o,gameId:n}=(0,l.getGameDetails)(e),[i]=this.getWithExpiry("betCoolDown");return!t&&!a&&!o&&n&&!(null==i?void 0:i[n])}),await(0,i.$logAsync)({Action:"Game List Filtered",Status:`${o.length}`});const r=new Map;(this.predictions||[]).forEach(e=>{const t=Date.parse(e.updatedAt||e.createdAt||"");Number.isFinite(t)&&r.set(e._id,t)});const u=o.map(e=>{var t;return{item:e,freshness:null!==(t=r.get((0,l.getGameDetails)(e).gameId))&&void 0!==t?t:Number.NEGATIVE_INFINITY}});u.sort((e,t)=>e.freshness>t.freshness?-1:e.freshness<t.freshness?1:this.sortActiveGames(e.item,t.item)),o=u.map(e=>e.item),(0,i.$log)({Action:"Game List Ordered",Status:o.slice(0,3).map(e=>{const{gameId:t}=(0,l.getGameDetails)(e);return`${t}${(null==a?void 0:a[t])?"+p":""}`}).join(" ")});const d=o.find(e=>{const t=(0,l.getGameDetails)(e),{foundGame:o}=this.getBetMode(t),n=null==a?void 0:a[t.gameId];return o&&n}),h=!!d,m=!!this.openBets,f=m?(this.openBets||[]).length:0,p=f<15;await(0,i.$logAsync)({Action:"Game List Check",Status:JSON.stringify({theIfCheck:h&&m&&p,foundItem:h,hasOpenBets:m,openBetsCount:f,isUnderLimit:p,predictions:null===(t=this.predictions)||void 0===t?void 0:t.length},null,2)}),h&&m&&p?(await(0,i.$logAsync)({Action:"This should start processing foundItem",Status:"..."}),await[d].reduce(async e=>{var t,o,r,u,h,m;await e;const f=(0,l.getGameDetails)(d),p=null==a?void 0:a[f.gameId],{isHighOddsBet:y,isLowOddsBet:w,isFreeBet:v}=this.getBetMode(f),{team1Name:S,team2Name:b,bet1Rate:$,bet2Rate:A,gameId:T,isBet1Suspended:D,isBet2Suspended:O}=f,{weekEnd:k}=(0,s.getSundayToSaturdayDates)();let[C]=this.getWithExpiry("activeGames");C||(C={}),C[T]={[S]:$,[b]:A},this.setWithExpiry("activeGames",C,k.getTime()),d.classList.add("justBet"),d.classList.add(`custom_${S.replace(this.customTeamClassRegex,"-")}`);const I=d.querySelector(".bto-sb-sport-right"),P=null==I?void 0:I.querySelector(".bto-sb-markets:nth-child(1) button"),L=null==I?void 0:I.querySelector(".bto-sb-markets:nth-child(2) button"),_=S+" @ "+b,B=JSON.parse(localStorage.getItem("sb-betslip")||"null");if(!1===(null==B?void 0:B.quickBetActive)){const e=document.querySelector(g.QUICK_BET);e&&(null==e||e.click())}if(B&&(!1===B.acceptOddChange||4===B.acceptOddChange)){const e=document.querySelector(g.ACCEPT_ODDS);e&&(null==e||e.click())}const{isDone:x}=this.getBetsInfo(),{fBal:N}=await this.getMyCash(),R=v,j=!x,F=w&&!x,W=N>0,U=!!p,G=j,Y=F,q=G||R||Y;let[H]=this.getWithExpiry("localOpenBets");if(H||(H={}),await(0,i.$logAsync)({Action:"Processing Check: foundItem",Status:JSON.stringify({fBal:N,sbSportsRight:!!I,hasBalance:W,foundPrediction:U,normalMode:G,hasFreeBets:R,lowOddsBetByPass:Y,meetsModeCondition:q,gameId:f.gameId,prediction:null===(t=this.predictions)||void 0===t?void 0:t.length,team1Name:S,team2Name:b,localOpenBets:H[T],predictionNames:null===(o=this.predictions)||void 0===o?void 0:o.map(e=>e.data.prediction)},null,2)}),N>0&&p&&!H[T]&&(j||R||F)){let e=0,t="",a=null;const o=p.data.prediction,g=S===o,C=b===o,I=$>A&&g,B=I||A>$&&C,x=$<A&&g||A<$&&C;let N=null,R=!0;if(B){const e=(0,l.getLiveScore)(d),t=await this.$API.getLiveMatchesMetaData({team1Name:S,team2Name:b});N=(0,c.isUnderdogStillWorthBetting)({liveGameMatch:t,activeGame:f,dogSide:I?"team1":"team2",score1:e.team1Score,score2:e.team2Score}),(0,i.$log)({Action:"Underdog Time & Score Check",Status:JSON.stringify({team:_,prediction:o,domClock:e.time,domScore:e.hasScore?`${e.team1Score}-${e.team2Score}`:`no scoreboard (${null!==(r=e.team1Text)&&void 0!==r?r:"?"}/${null!==(u=e.team2Text)&&void 0!==u?u:"?"})`,...N},null,2)}),R=!0===(null==N?void 0:N.isWorthBetting)}const j=await this.setQuickBet({team:_,isLowOddsBet:w,isHighOddsBet:y,isPredictionUnderdog:B});v&&await this.clickFreeBets();let F=!1;p.data.bet1Rate,p.data.bet2Rate;if(await this.notificationsClose(),await(0,i.$logAsync)({Action:"Last Gate for Clicking",Status:JSON.stringify({isWorthBetting:R,betRate:`${$} @ ${A}`,team:`${S} @ ${b}`,prediction:p.data.prediction,isBet1Suspended:D,isPredictionUnderdog:B},null,2)}),$&&A&&S===p.data.prediction&&R&&!D?(null==P||P.scrollIntoView({behavior:"instant",block:"center"}),null==P||P.click(),F=!0,e=$*j.bet-j.bet,a=L,t=b,await(0,i.$logAsync)({Action:"Clicked Team 1",Status:`Team: ${S}/${$}`})):$&&A&&b===p.data.prediction&&R&&!O?(null==L||L.scrollIntoView({behavior:"instant",block:"center"}),null==L||L.click(),F=!0,e=A*j.bet-j.bet,a=P,t=S,await(0,i.$logAsync)({Action:"Clicked Team 2",Status:`Team: ${b}/${A}`})):d.classList.add("badBet"),v){const e=await(0,n.waitForSelectorByTxt)("span","Place free Bet");await(0,i.$logAsync)({Action:"Clicking Free Bet Button",Status:`Found: ${!!e}`}),e&&(null===(h=e.parentElement)||void 0===h||h.click())}if(!F){const e=S===o?"team1":b===o?"team2":null,t="team2"===e?O:D,a="team2"===e?A:$;let n;if($&&A)if(e)if(N&&!0!==N.isWorthBetting){n=`Underdog time check (${"open"===N.mode?"open clock":null===N.deficit?"no score":"clock"===N.mode?null===N.secondsRemaining?"unknown clock":"out of time":null===N.unitsRemaining?"unknown count":"out of time"}) - ${N.reason}`}else n=R?t?`Suspended - ${e} @ ${a}`:`Unknown - all gates passed, no click (${e} @ ${a})`:B?"Underdog time check - no verdict returned":`Time gate skipped non-underdog prediction (${x?"favorite":"pick\'em"}) - no verdict was computed`;else n=`Prediction "${o}" not on this row (${S}/${b})`;else n=`No odds on the row (${$}/${A})`;await(0,i.$logAsync)({Action:"Bet Not Clicked",Status:JSON.stringify({team:_,bet1Rate:$,bet2Rate:A,reason:n})})}if(F){const[e,t]=await this.betConfirm(_,$,A,T);if(await(0,i.$logAsync)({Action:"Bet Confirmed",Status:`IsBetSuccess ${e}`}),e){const{totalEarnings:e,isDone:t}=this.getBetsInfo(),a=25;await(0,i.$logAsync)({Action:"Checking Other team click",Status:`totalEarnings: ${e} <= -${a} - ${e<=-a}`});let[o]=this.getWithExpiry("lastBet");(null==o?void 0:o.length)>=this.rangeBet.length&&(o=[]),(null==o?void 0:o.length)||(o=[]),o.push(j.bet.toFixed(2));const{now:r}=(0,s.getMTDates)();this.setWithExpiry("lastBet",o,r.getTime()+M);let[l]=this.getWithExpiry("localOpenBets");l||(l={}),l[T]="success",this.setWithExpiry("localOpenBets",l,k.getTime()),await(0,n.waitForCountdown)(e=>((0,i.$log)({Action:"Done Betting",Status:`waiting ${e} sec`}),!1),{countdown:10});const c=await this.loopGetOpenBets(1,[]);if(c&&c.length){const{isWithinTomorrow:e}=(0,s.getMTDates)();this.openBets=null==c?void 0:c.filter(t=>{var a,o;return!t.bty.includes("FreeBet")&&(null===(o=null===(a=t.details)||void 0===a?void 0:a.i)||void 0===o?void 0:o[0].s)===E.PLACED&&e(t.c)}),this.settledBets=await this.loopGetSettledBets(1,[]),this.settledBets=null===(m=this.settledBets)||void 0===m?void 0:m.filter(e=>{var t,a;const o=null===(a=null===(t=e.details)||void 0===t?void 0:t.i)||void 0===a?void 0:a[0].s;return!e.bty.includes("FreeBet")&&[E.WON,E.LOST].includes(o)})}this.setHighestTotalStaked(),this.removeJustBetClass(_)}}}},Promise.resolve())):this.openBets&&this.openBets.length>=15&&(await(0,i.$logAsync)({Action:"Change User",Status:""}),await this.reload())}async loopOtherTeamBet({otherBet:e,otherTeamClick:t,otherTeamName:a,team:o,bet1Rate:n,bet2Rate:i,gameId:r},s){const l=await this.otherTeamBet(e,t,a,{team:o,bet1Rate:n,bet2Rate:i,gameId:r});s--;const c=l&&l.length&&l[0];return!l||!c&&0!==s?await this.loopOtherTeamBet({otherBet:e,otherTeamClick:t,otherTeamName:a,team:o,bet1Rate:n,bet2Rate:i,gameId:r},s):s<=0?[!1,!1]:l}toFixedDown(e,t){const a=Math.pow(10,t);return(Math.floor(e*a)/a).toFixed(t)}async otherTeamBet(e,t,a,{team:o,bet1Rate:n,bet2Rate:r,gameId:s}){if(await(0,i.$logAsync)({Action:"Betting otherTeamBet ini",Status:`Bet ${e} on ${a}`}),e&&a){const l=parseFloat(this.toFixedDown(e,1));if(l>0)return await(0,i.$logAsync)({Action:"Betting on the other team",Status:`Bet ${l} on ${a}`}),await this.setQuickBet({team:a,forceBet:l}),t.click(),await this.betConfirm(o,n,r,s)}return null}getBetMode(e){var t,a;const{bet1Rate:o,bet2Rate:n,team1Name:i,team2Name:r,suspendedCount:s,isSuspended:l,isBet1Suspended:c,isBet2Suspended:u,gameId:d,game:h}=e;let[m]=this.getWithExpiry("localOpenBets");m||(m={});const g=(this.openBets||[]).filter(e=>{var t,a,o;const n=(null===(o=null===(a=null===(t=e.details)||void 0===t?void 0:t.i)||void 0===a?void 0:a[0])||void 0===o?void 0:o.mt)||"";return n.toLowerCase().includes((null==i?void 0:i.toLowerCase())||"")||n.toLowerCase().includes((null==r?void 0:r.toLowerCase())||"")}),f=g.filter(e=>e.o<1.1),p=g&&0===g.length&&!m[d],[y]=(m[d],this.getWithExpiry("hasMinimumBetRestriction")),w=!l&&!c&&!u&&0===s&&o>1&&n>1,v=null!==(t={boxing:1.11,mma:1.11}["string"==typeof h?h.trim().toLowerCase():""])&&void 0!==t?t:1.07,S=w&&(w?1/o+1/n:1/0)<=v,b=w?Math.min(o,n):1/0,$=S&&b>=1.5&&b<=1.69&&Boolean(null===(a=this.freeBets)||void 0===a?void 0:a.length),A=S&&b>=1.7&&b<=1.9&&p,T=S&&b>=1.5&&b<=1.69&&p,D=S&&b>=1.4&&b<=1.49&&p,O=S&&b>=1.3&&b<=1.39&&p;return{foundGame:p&&w||$,isLowOddsBet:w&&(o<=2&&n>=11||n<=2&&o>=11)&&!y&&0===f.length&&p,isHighOddsBet:A||T||D||O,isFreeBet:$}}async getMyCash(){const e=await(0,n.waitForSelector)(m,{timeout:2e3});if(e){const t=(null==e?void 0:e.innerText)||"$0";return{sBal:t,fBal:parseFloat(t.replace("$",""))}}return{sBal:"-$1",fBal:-1}}getRangeBet(e){const[t]=this.getWithExpiry("lastBet");this.rangeBet=e;const a=this.rangeBet.filter(e=>!(t||[]).includes(e.toFixed(2))),o=a[Math.floor(Math.random()*a.length)];if(o)return o;const{now:n}=(0,s.getMTDates)();return this.setWithExpiry("lastBet",[],n.getTime()+M),1}getBetsInfo(){var e,t,a,o;const{weekStart:i}=(0,s.getSundayToSaturdayDates)(),r=[],l=[],c=[],d=[],h=[],m=[],[g]=this.getWithExpiry("highestTotalStaked"),f=null===(e=this.globalObject.user.data.weeklySummary)||void 0===e?void 0:e.find(e=>e.data.weekStart===i.toISOString()),p=Math.max(g,(null==f?void 0:f.data.totalStaked)||0);null===(t=this.settledBets)||void 0===t||t.forEach(e=>{r.push(e.w),l.push(e.s),(0,s.isWithin1stCycle)(e.c)&&d.push(e.s),(0,s.isWithin2ndCycle)(e.c)&&h.push(e.s),c.push(e.s)}),null===(a=this.openBets)||void 0===a||a.forEach(e=>{l.push(e.s),m.push(e.s)});const y=(0,n.sumArray)(l);let w=Math.max(p,y),v=(0,n.sumArray)(c);const S=(0,n.sumArray)(d),b=(0,n.sumArray)(h);if(b>0){v=100*Math.floor(S/100)+b}const $=(0,n.sumArray)(r),A=(0,n.sumArray)(m);let D=10*Math.floor(w/100);D=D>50?50:D;let O=(0,n.toFixed2)($-v),M=(0,n.toFixed2)(D+O);const k=(0,u.groupBy)([...this.openBets||[],...this.settledBets||[]],"details.i[0].mid"),C=Object.keys(k).map(e=>{var t,a,o,i,r,s,l,c,d,h,m,g,f,p,y,w,v,S,b,$,A,T,D,O;const M=k[e],{lowest:C,highest:I}=this.getBetHighLowOdds(M),P=(null==C?void 0:C.s)||0,L=(null==I?void 0:I.s)||0,_=(null===(o=null===(a=null===(t=null==C?void 0:C.details)||void 0===t?void 0:t.i)||void 0===a?void 0:a[0])||void 0===o?void 0:o.o)||0,B=(null===(s=null===(r=null===(i=null==I?void 0:I.details)||void 0===i?void 0:i.i)||void 0===r?void 0:r[0])||void 0===s?void 0:s.o)||0,x=(null===(d=null===(c=null===(l=null==C?void 0:C.details)||void 0===l?void 0:l.i)||void 0===c?void 0:c[0])||void 0===d?void 0:d.on.includes("AwayTeam"))?null===(g=null===(m=null===(h=null==C?void 0:C.details)||void 0===h?void 0:h.i)||void 0===m?void 0:m[0])||void 0===g?void 0:g.at:null===(y=null===(p=null===(f=null==C?void 0:C.details)||void 0===f?void 0:f.i)||void 0===p?void 0:p[0])||void 0===y?void 0:y.ht,N=(null===(S=null===(v=null===(w=null==I?void 0:I.details)||void 0===w?void 0:w.i)||void 0===v?void 0:v[0])||void 0===S?void 0:S.on.includes("AwayTeam"))?null===(A=null===($=null===(b=null==I?void 0:I.details)||void 0===b?void 0:b.i)||void 0===$?void 0:$[0])||void 0===A?void 0:A.at:null===(O=null===(D=null===(T=null==I?void 0:I.details)||void 0===T?void 0:T.i)||void 0===D?void 0:D[0])||void 0===O?void 0:O.ht,R=JSON.parse(JSON.stringify(C)),j=R.details.i[0].s===E.PLACED,F=(0,u.sum)(M.map(e=>e.s)),W=(0,u.sum)(M.map(e=>e.w)),U=W>F;return R.s=F,R.w=W-F,R.details.i[0].s=j?E.PLACED:U?E.WON:E.LOST,R.details.i[0].iden=M.length>1?`${(0,n.toMoney)(P)} | ${(0,n.toMoney)(L)}`:`${(0,n.toMoney)(P)}`,R.details.i[0].spec=M.length>1?`${_} | ${B}`:`${_}`,R.details.i[0].oon=M.length>1?`${x} | ${N}`:`${x}`,R}),I=C.map(e=>{const t=e.details.i[0].mid.toString(),a=e.details.i[0].s,o=e.details.i[0].iden,i=(0,n.toFixed2)(e.w);return{gameId:t,staked:o,odds:e.details.i[0].spec,status:a,winnings:i,teams:e.details.i[0].oon,build:this.globalObject.account,today:(0,s.convertToMT)(e.c).format()}});let P=w>=this.stakeLimit||v>=this.totalSettledBets;const{now:L}=(0,s.getMTDates)();return M>=this.winningsStop&&Math.abs(w%100-100)>15&&(P=!0,0===(null===(o=this.openBets)||void 0===o?void 0:o.length)&&(w=v,this.setWithExpiry("highestTotalStaked",0,L.getTime()+T))),f||(P=!1,O=0,M=0,D=0,w=0,this.setWithExpiry("highestTotalStaked",0,L.getTime()+T)),{betsInfo:I,totalStaked:w,totalOpenBets:A,totalSettledBets:v,totalWinnings:$,potentialBonus:D,totalEarnings:O,winnings:M,isDone:P}}getWeeklySummary({withdrawals:e,bonuses:t,freeBets:a}){var o,i;const{year:r}=(0,s.getMTDates)(),{weekStart:l,weekEnd:c}=(0,s.getSundayToSaturdayDates)(),[,u]=this.getWithExpiry("hasBetRestriction"),[,d]=this.getWithExpiry("hasMinimumBetRestriction"),{betsInfo:h,totalStaked:m,winnings:g,totalOpenBets:f,totalSettledBets:p,totalWinnings:y,potentialBonus:w,totalEarnings:v,isDone:S}=this.getBetsInfo();return{_id:`${this.globalObject.account}_${l.toISOString()}_${c.toISOString()}`,data:{year:r,weekStart:l.toISOString(),weekEnd:c.toISOString(),email:this.globalObject.email,totalStaked:m,totalOpenBets:f,totalSettledBets:p,totalWinnings:y,potentialBonus:w,totalEarnings:v,winnings:g,openBets:(null===(o=this.openBets)||void 0===o?void 0:o.length)||0,settledBets:(null===(i=this.settledBets)||void 0===i?void 0:i.length)||0,betsInfo:(0,n.uniqBy)(h,"gameId"),done:S,bonuses:t,withdrawals:e,freeBets:(null==a?void 0:a.map(e=>({PlayerBonusID:e.PlayerBonusID,FreeGameUsageExpirationDateTime:e.FreeGameUsageExpirationDateTime,BonusAmount:e.BonusAmount})))||[],metadata:{hasMinimumBetRestriction:d,hasBetRestriction:u}}}}getUserAccount(){return(this.globalObject.accounts||d.default)[this.globalObject.account]}getEmail(e){return(null==e?void 0:e.Email.toLowerCase())||this.globalObject.email.toLowerCase()}async getUserSession(){var e,t;const a=await this.$API.getUserSessionLocalStorage(),o=this.$API.getCORM(),n=this.$API.getGPD(),r=this.$API.getWalletData();await(0,i.$logAsync)({Action:"Fetching [CORM, GPD, WalletData]",Status:"Waiting..."});const[s,l,c]=await Promise.all([o,n,r]);if(l&&l.S2C&&l.S2C.PLAYER&&l.S2C.PLAYER.USERNAME){await(0,i.$logAsync)({Action:"Response [CORM, GPD, WalletData]",Status:`Success [${!!s}, ${!!l}, ${!!c}]`});const o=this.getUserAccount()[2];let n={...o,CORM:void 0};if(o&&s){const t=null===(e=s.S2C.CORS.TRN)||void 0===e?void 0:e.find(e=>{var t;return(null===(t=e.PaymentAccountEmail)||void 0===t?void 0:t.toLowerCase())===(null==o?void 0:o.cashoutEmail.toLowerCase())});t&&(n={...o,CORM:t})}return{cash:parseFloat(l.S2C.PLAYER.BALANCE||"0.00"),cashout:parseFloat(l.S2C.PLAYER.ACA||"0.00"),walletData:c,autoCashout:n,GPD:{lifetimeWinAndLoss:(null===(t=l.S2C.PLAYER.PlayerWinAndLoss)||void 0===t?void 0:t.LifetimeWinAndLoss)||"0",lastLogin:l.S2C.PLAYER.LOGINDATE||"",PlayerIDVerificationRequired:!1},Email:l.S2C.PLAYER.USERNAME,...a}}return await(0,i.$logAsync)({Action:"Response [CORM, GPD, WalletData]",Status:`Failed [${!!s}, ${!!l}, ${!!c}]`}),await(0,i.$logAsync)({Action:"Response [CORM, GPD, WalletData]",Status:JSON.stringify({resCORM:s,resGPD:l,resWalletData:c})}),null}async getReCaptchaToken(e){return await this.callNodeApi("getReCaptchaToken",{key:e})}async getReCaptchaInit({siteKey:e}){return await this.callNodeApi("getReCaptchaInit",{siteKey:e})}getWithExpiry(e){const t=window.localStorage.getItem(e);if(!t)return[null,null];const a=JSON.parse(t),{now:o}=(0,s.getMTDates)();return o.getTime()>a.expiry?(window.localStorage.removeItem(e),[null,null]):[a.value,a.expiry]}async getLottoTickets(){await(0,i.$logAsync)({Action:"Lotto Tickets",Status:"fetching"});const e=await this.$API.getLottoTickets();return await(0,i.$logAsync)({Action:"Lotto Tickets",Status:`done ${e?e.length:"no tickets"} `}),e}getTopWinPercentage(e){const t=e.length,a={};e.forEach(e=>{const t=e.winningTeam;a[t]=(a[t]||0)+1});const o={};Object.keys(a).forEach(e=>{o[e]=Math.ceil(a[e]/t*100)});const n=Object.keys(o).reduce((e,t)=>o[e]>o[t]?e:t,void 0);return{topTeam:n,winPercentage:(null==o?void 0:o[n])||0}}getBetHighLowOdds(e){const{lowest:t,highest:a}=e.reduce((e,t)=>{const a=t.s;return(null===e.lowest||a>e.lowest.s)&&(e.lowest=t),(null===e.highest||a<e.highest.s)&&(e.highest=t),e},{lowest:null,highest:null});return{lowest:t,highest:a}}hasError(){const e=document.querySelector(S);return!!document.querySelector(y.WARN)||!!e&&"Something went wrong, please try again soon"===e.innerText}async inputValueSetter(e,t){(0,n.inputValueSetter)(e,t),await(0,n.delay)(500)}async isLoggedIn(e){const t=await(0,n.waitForFunction)(({timer:e,timeout:t})=>((0,i.$log)({Action:"Checking Session",Status:"waiting... "+e+" / "+t}),!!document.querySelector(m)),{timeout:e||5e3});return await(0,i.$logAsync)({Action:"Checking Session",Status:""+(t?"LoggedIn":"NotLoggedIn")}),t}async initializeGameBot(){var e;const t=(0,c.getUncoveredGames)();await(0,i.$logAsync)({Action:"Initializing Game Loop",Status:t.length?`waiting... | MISSING clock rules for: ${t.join(", ")}`:`waiting... | clock rules cover all ${c.MONITORED_GAMES.length} monitored games`}),await this.clearBetSlip(),this.loopLimit=parseInt((null===(e=this.globalObject.user.data.settings)||void 0===e?void 0:e.loopLimit)||"0")||this.loopLimit,await(0,l.scrollUntilVisible)(),await this.loopGameBot(0)}getUserTFA(e){var t,a;const o=null===(a=null===(t=this.globalObject.user.data)||void 0===t?void 0:t.userSession)||void 0===a?void 0:a.TWO_FACTOR_AUTH;return"string"==typeof o&&o||e}async login(){const e=await(0,n.waitForSelector)(p.BUTTON);if(e){await(0,n.waitClick)(e),await this.loading(),await(0,n.delay)(1e3);const t=await(0,n.waitForSelector)(p.USER);if(t){const e=this.getUserAccount(),a=e[0],o=e[1],i=this.getUserTFA(e[3]);window.localStorage.setItem("NeoGames_128_TFATDT",i);const r=await(0,n.waitForSelector)(p.PASSWORD);let s;await this.inputValueSetter(t,a),await this.inputValueSetter(r,o),s=await(0,n.waitForSelectorAll)(p.CHECKBOX);for(const e of Array.from(s))e.checked||await(0,n.waitClick)(e);let l=await(0,n.waitForSelector)(p.SUBMIT);l&&(await(0,n.waitClick)(l),await this.loading()),s=await(0,n.waitForSelectorAll)(p.CHECKBOX);for(const e of Array.from(s))e.checked||await(0,n.waitClick)(e);return l=await(0,n.waitForSelector)(p.SUBMIT),l&&(await(0,n.waitClick)(l),await this.loading()),!0}}return!1}async loopGetSettledBets(e,t){const{weekEnd:a}=(0,s.getSundayToSaturdayDates)(),o=await this.$API.getSettledBets(e);if(o&&(await o.reduce(async(e,t,r)=>{await e;let[s]=this.getWithExpiry("savedSettledBets");const l=null==s?void 0:s.find(e=>e.id.toString()===t.id.toString());l&&l.details?((0,i.$log)({Action:"Bet Details SettledBets",Status:`fetching (${r+1}/${o.length})`}),await(0,n.delay)(100),t.details=l.details):(await(0,n.delay)(750),t.details=await this.$API.getBetDetails(t.id.toString(),r,o.length,"SettledBets")),t.details&&(s||(s=[]),s.push(t),this.setWithExpiry("savedSettledBets",(0,n.uniqBy)(s,"id"),a.getTime()))},Promise.resolve()),o.length!==o.filter(e=>{var t,a;return 0!==(null===(a=null===(t=e.details)||void 0===t?void 0:t.i)||void 0===a?void 0:a.length)}).length))return null;if(null==o?void 0:o.length)return t=[...t,...o],(null==o?void 0:o.length)<100?t:(e++,await(0,n.delay)(1500),await this.loopGetSettledBets(e,t));if(!o)return null;if(t){const[e]=this.getWithExpiry("savedSettledBets"),o=(0,n.uniqBy)([...t,...e||[]],"id");this.setWithExpiry("savedSettledBets",o,a.getTime())}return t}async loopGetOpenBets(e,t){const{weekEnd:a}=(0,s.getSundayToSaturdayDates)(),o=await this.$API.getOpenBets(e);if(o&&(await o.reduce(async(e,t,r)=>{await e;let[s]=this.getWithExpiry("openBets");const l=null==s?void 0:s.find(e=>e.id.toString()===t.id.toString());l&&l.details?((0,i.$log)({Action:"Bet Details OpenBets",Status:`fetching (${r+1}/${o.length})`}),await(0,n.delay)(100),t.details=l.details):(await(0,n.delay)(750),t.details=await this.$API.getBetDetails(t.id.toString(),r,o.length,"OpenBets")),t.details&&(s||(s=[]),s.push(t),this.setWithExpiry("openBets",(0,n.uniqBy)(s,"id"),a.getTime()))},Promise.resolve()),o.length!==o.filter(e=>{var t,a;return 0!==(null===(a=null===(t=e.details)||void 0===t?void 0:t.i)||void 0===a?void 0:a.length)}).length))return null;if(null==o?void 0:o.length)return t=[...t,...o],(null==o?void 0:o.length)<100?t:(e++,await(0,n.delay)(1500),await this.loopGetOpenBets(e,t));if(!o)return null;if(t&&t.length){const[e]=this.getWithExpiry("openBets"),o=(0,n.uniqBy)([...t,...e||[]],"id");this.setWithExpiry("openBets",o,a.getTime())}return t}async loopGetBonuses(e,t){const a=await this.$API.getBonuses(e);return(null==a?void 0:a.length)?(t=[...t,...a],(null==a?void 0:a.length)<100?t:(e++,await(0,n.delay)(1500),await this.loopGetBonuses(e,t))):null===a?null:t}async loopGetWithdrawals(e,t){const a=await this.$API.getWithdrawals(e);return(null==a?void 0:a.length)?(t=[...t,...a],(null==a?void 0:a.length)<100?t:(e++,await(0,n.delay)(1500),await this.loopGetWithdrawals(e,t))):null===a?null:t}async loopGetDeposits(e,t){const a=await this.$API.getDeposits(e);return(null==a?void 0:a.length)?(t=[...t,...a],(null==a?void 0:a.length)<100?t:(e++,await(0,n.delay)(1500),await this.loopGetDeposits(e,t))):null===a?null:t}async loopGetPurchases(e,t){const a=await this.$API.getPurchases(e);return(null==a?void 0:a.length)?(t=[...t,...a],(null==a?void 0:a.length)<100?t:(e++,await(0,n.delay)(1500),await this.loopGetPurchases(e,t))):null===a?null:t}async loopGameBot(e){var t;if(await(0,n.waitForSelector)(b,{timeout:6e4}),(e=this.hasError()?this.loopLimit:e)%30==0){const e=await this.callNodeApi("getAvailablePredictions","");Array.isArray(null==e?void 0:e.data)&&(this.predictions=e.data)}e%10==0&&(0,i.$log)({Action:"Game Bot Loop with predictions",Status:`${e} / ${this.loopLimit} - ${null===(t=this.predictions)||void 0===t?void 0:t.length}`});const[a]=this.getWithExpiry("hasBetRestriction");if(a||await this.findAbetAndClick(),e>0&&e%10==0){const e=(Math.random()<.5?-1:1)*(50+Math.floor(11*Math.random()));window.scrollBy(0,e)}return!(e<this.loopLimit)||(await(0,n.delay)(100),await this.loopGameBot(e+1))}async notificationsStatus(e,t,a,o){e?await(0,i.$logAsync)({Action:`${o} Placed`,Status:`${a}`}):t&&await(0,i.$logAsync)({Action:`${o} Failed`,Status:`${a}`})}async notificationsClose(){const e=await(0,n.waitForSelectorAll)(f.CLOSE);(null==e?void 0:e.length)&&e.forEach(e=>{null==e||e.click()})}removeJustBetClass(e){const t=`.custom_${e.split(" @ ")[0].replace(this.customTeamClassRegex,"-")}`,a=document.querySelector(t);a&&a.classList.remove("justBet")}async reCaptcha(){var e,t;const a=await(0,n.waitForFunction)(async({timer:e,timeout:t})=>{var a,o;const r=window;if((0,i.$log)({Action:"ReCaptcha getting sitekey",Status:"waiting... "+e+" / "+t}),null===(o=null===(a=r.___grecaptcha_cfg)||void 0===a?void 0:a.clients)||void 0===o?void 0:o[0]){const a=(0,n.findByKey)(r.___grecaptcha_cfg.clients[0],"sitekey");return await(0,i.$logAsync)({Action:"ReCaptcha found sitekey",Status:"waiting... "+e+" / "+t}),null==a?void 0:a.sitekey}return""},{timeout:2e4});if(a){const o=null===(e=this.getReCaptchaInit)||void 0===e?void 0:e.bind(this),r=await async function e(t){if(await(0,i.$logAsync)({Action:"Fetching getReCaptchaInit",Status:"waiting... "+t+" try"}),"function"==typeof o){const e=(await o({siteKey:a})).split("|");if("OK"===e[0])return e[1];await(0,n.waitForCountdown)(a=>{(0,i.$log)({Action:"Response getReCaptchaInit",Status:t+" "+e[0]+" "+a+" sec"})},{countdown:5})}return t<=5?await e(t+1):""}(0);if(r){const e=await(0,n.waitForSelector)($);e&&e.parentElement&&e.parentElement.parentElement&&(e.parentElement.parentElement.style.opacity="0");const a=null===(t=this.getReCaptchaToken)||void 0===t?void 0:t.bind(this),o=await async function e(t){await(0,i.$logAsync)({Action:"Fetching getReCaptchaToken",Status:"waiting... "+t+" try"});const o=(await a(r)).split("|");return"OK"===o[0]?o[1]:(await(0,n.waitForCountdown)(e=>{(0,i.$log)({Action:"Response getReCaptchaToken",Status:t+" "+o[0]+" "+e+" sec"})},{countdown:5}),t<=20?await e(t+1):"")}(0);await(0,n.waitForFunction)(()=>{var e,t;const a=window;if(null===(t=null===(e=a.___grecaptcha_cfg)||void 0===e?void 0:e.clients)||void 0===t?void 0:t[0]){const e=(0,n.findByKey)(a.___grecaptcha_cfg.clients[0],"sitekey");return null==e||e.callback(o),!0}return!1},{timeout:1e4})}}}async updateEmail(e){const t=(0,i.$logInterval)({Action:"UpdateEmail check",Status:"waiting... "}),a=await(0,n.waitForSelector)(y.EMAIL_UPDATE,{timeout:3e3});if(a&&"UPDATE EMAIL"===a.value.toString().trim().toUpperCase()){const t=await(0,n.waitForSelector)("#newEmail");t&&await this.inputValueSetter(t,e||this.globalObject.email)}clearInterval(t)}setWithExpiry(e,t,a){const o={value:t,expiry:a};window.localStorage.setItem(e,JSON.stringify(o))}async processAutoCashout(e){var t,a,o;const{weekStart:r}=(0,s.getSundayToSaturdayDates)();await(0,i.$logAsync)({Action:"Auto Cashout",Status:"check - test"});const l=null===(a=null===(t=this.globalObject.user)||void 0===t?void 0:t.data.weeklySummary)||void 0===a?void 0:a.find(e=>e.data.weekStart===r.toISOString()),c=null===(o=null==l?void 0:l.data.withdrawals)||void 0===o?void 0:o[0];if("Declined"===(null==c?void 0:c.TransactionStatus))return await(0,i.$logAsync)({Action:"Prev Withdrawal was Declined",Status:"Check that first"}),!1;if(e.walletData.RemainingWageringBets>0)return await(0,i.$logAsync)({Action:"Resetting RemainingWageringBets",Status:"we dont need this"}),await this.$API.removePlayerBonusesWagering(),!1;if(!e.autoCashout)return await(0,i.$logAsync)({Action:"Auto Cashout",Status:"no config"}),!1;if(!e.autoCashout.CORM)return await(0,i.$logAsync)({Action:"Auto Cashout",Status:"no CORM"}),!1;const u=e.cashout-e.autoCashout.maintainCash;if(!(u>=e.autoCashout.fixedAmount))return await(0,i.$logAsync)({Action:"Auto Cashout",Status:`low balance ${(0,n.toMoney)(u.toFixed(1))} / ${e.autoCashout.fixedAmount}`}),!1;await(0,i.$logAsync)({Action:"Auto Cashout",Status:"processing "+(0,n.toMoney)(u.toFixed(1))});const d=encodeURIComponent(e.autoCashout.cashoutEmail.toLowerCase()),h=e.autoCashout.CORM.PPMI,m=e.autoCashout.fixedAmount;return await this.$API.processCashout(d,h,m.toString()),!0}async processFreeBetsAndPredictionForWeeklySummary(){await(0,i.$logAsync)({Action:"Fetching FreeBets and Predictions",Status:"..."});const e=this.callNodeApi("getAvailablePredictions",""),t=this.$API.getFreeBets(),[a,o]=await Promise.all([e,t]);return this.predictions=a.data,this.freeBets=o,{predictions:a.data||[],freeBets:o||[]}}async processBonusAndWithdrawalsAndReturnLatest(){var e;const{year:t}=(0,s.getMTDates)(),{weekStart:a,weekEnd:o}=(0,s.getSundayToSaturdayDates)();await(0,i.$logAsync)({Action:"Fetching Bonus and Withdrawals",Status:"..."});const r=this.loopGetBonuses(1,[]),l=this.loopGetWithdrawals(1,[]),[c,u]=await Promise.all([r,l]);let[d]=this.getWithExpiry("bonuses"),[h]=this.getWithExpiry("withdrawals");d||(d=[]),h||(h=[]);const m=e=>(e||[]).map(e=>`${e.TransactionID}::${e.TransactionStatus}`).sort().join("|"),g=(!!c&&(m(c),m(d)),!!u&&(m(u),m(h)),[]);{this.setWithExpiry("bonuses",(0,n.uniqBy)(c,"TransactionID"),o.getTime());const e=this.callNodeApi("upsertBonuses",(c||[]).map(e=>({_id:e.TransactionID,data:{...e,year:t,email:this.globalObject.email}})));g.push(e)}{this.setWithExpiry("withdrawals",(0,n.uniqBy)(u,"TransactionID"),o.getTime());const e=this.callNodeApi("upsertWithdrawals",(u||[]).map(e=>{var t,a,o;return{_id:e.TransactionID,data:{...e,year:new Date(e.TransactionDateTime).getFullYear(),email:this.globalObject.email,build:null===(o=null===(a=null===(t=this.globalObject)||void 0===t?void 0:t.user)||void 0===a?void 0:a.data)||void 0===o?void 0:o.build}}}));g.push(e)}g.length&&await Promise.all(g);const f=null==u?void 0:u.filter(e=>(0,n.isDateWithin)(e.TransactionDateTime,{starDate:a.toISOString(),endDate:o.toISOString()})),p=null==c?void 0:c.filter(e=>(0,n.isDateWithin)(e.TransactionDateTime,{starDate:a.toISOString(),endDate:o.toISOString()})),y=null===(e=this.globalObject.user.data.weeklySummary)||void 0===e?void 0:e.find(e=>e.data.weekStart===a.toISOString());await(0,i.$logAsync)({Action:"Response Bonus and Withdrawals",Status:`withdrawal ${!!f} bonus ${!!p}`});let w=[],v=[];return(null==f?void 0:f.length)?w=f:(null==y?void 0:y.data.withdrawals.length)&&(w=y.data.withdrawals),(null==p?void 0:p.length)?v=p:(null==y?void 0:y.data.bonuses.length)&&(v=y.data.bonuses),{withdrawals:w,bonuses:v,allWithdrawals:u}}async updateUserData(e,t){await(0,i.$logAsync)({Action:"Patching updateUserData with",Status:`${t}`});await this.callNodeApi("upsertUserData",e)}async updatePredictions(e,t){await(0,i.$logAsync)({Action:"Patching Predictions with",Status:`Bets #${e.length} from ${t}`});const a=(0,u.groupBy)(e,"details.i[0].mid"),o=(e=Object.keys(a).map(e=>{const t=a[e],o=(0,u.sum)(t.map(e=>e.s)),n=(0,u.sum)(t.map(e=>e.w)),i=t.map(e=>e.details.i[0].s),r=n>o,{lowest:s}=this.getBetHighLowOdds(t),l=JSON.parse(JSON.stringify(s));return l.s=(0,u.sum)(t.map(e=>e.s)),l.details.i[0].s=i.includes(E.PLACED)?E.PLACED:r?E.WON:E.LOST,l})).map(e=>({_id:e.details.i[0].mid.toString(),status:e.details.i[0].s})),n=o.filter(e=>e.status===E.WON),r=o.filter(e=>e.status===E.LOST),l=o.filter(e=>e.status===E.PLACED);let[c]=this.getWithExpiry("savedWins"),[d]=this.getWithExpiry("savedLosses"),[h]=this.getWithExpiry("savedOpenBets");c||(c=[]),d||(d=[]),h||(h=[]);const m=[],{weekEnd:g}=(0,s.getSundayToSaturdayDates)(),f=n.length!==c.length,p=r.length!==d.length,y=l.length!==h.length,w=[];f&&(this.setWithExpiry("savedWins",n,g.getTime()),w.push("Wins"),m.push(this.callNodeApi("updatePredictions",{filter:{_id:n.map(e=>e._id)},data:{data:{status:E.WON}}}))),p&&(w.push("Losses"),this.setWithExpiry("savedLosses",r,g.getTime()),m.push(this.callNodeApi("updatePredictions",{filter:{_id:r.map(e=>e._id)},data:{data:{status:E.LOST}}}))),y&&(w.push("OpenBets"),this.setWithExpiry("savedOpenBets",l,g.getTime()),m.push(this.callNodeApi("updatePredictions",{filter:{_id:l.map(e=>e._id)},data:{data:{status:E.PLACED}}}))),await(0,i.$logAsync)({Action:"Patching Predictions",Status:`With #${m.length} calls ${w.join(",")}`}),await Promise.all(m)}setBetCoolDown(e){let[t]=this.getWithExpiry("betCoolDown");t||(t={});const{now:a}=(0,s.getMTDates)();this.setWithExpiry("betCoolDown",{...t,[e]:!0},a.getTime()+D)}setHighestTotalStaked(){const[e]=this.getWithExpiry("highestTotalStaked");let t=0;if(this.settledBets&&(t=this.getBetsInfo().totalStaked),t>(e||0)){const{now:e}=(0,s.getMTDates)();this.setWithExpiry("highestTotalStaked",t,e.getTime()+T)}}async setQuickBet({team:e,forceBet:t,isLowOddsBet:a,isHighOddsBet:o,isPredictionUnderdog:r}){let s=[6,7,8,9,10];a&&(s=[11,13,15]),o&&(s=[5,4,3,2,1]),r&&(s=[3,2]);let l=this.getRangeBet(s);const{totalStaked:c,isDone:u,winnings:d}=this.getBetsInfo();c+l>=this.stakeLimit&&(u&&d<0||(l=this.stakeLimit-c));const{fBal:h}=await this.getMyCash();h<l&&(l=h),t&&(l=t),await(0,i.$logAsync)({Action:`Setting Quick Bet of ${l}`,Status:`${e}`});const m=await(0,n.waitForSelector)(g.CHECKER);if(m){await this.inputValueSetter(m,l.toFixed(2));const e=await(0,n.waitForSelector)(".bto-sb-data-inline button");e&&await(0,n.waitClick)(e)}return{bet:l}}async setAccountLimits(){await(0,i.$logAsync)({Action:"Setting Account Limits",Status:"fetching"});const e=await this.$API.setAccountLimit();return await(0,i.$logAsync)({Action:"Setting Account Limits",Status:`success ${e?"true":"false"} `}),e}sortActiveGames(e,t){const a=(0,l.getGameDetails)(e),o=(0,l.getGameDetails)(t),n=Math.abs(a.team1Score-a.team2Score),i=Math.abs(o.team1Score-o.team2Score);return n<i?1:n>i?-1:0}async reload(){return await(0,n.waitForCountdown)(e=>{(0,i.$log)({Action:"Reloading",Status:"waiting... "+e+" sec"})},{countdown:5}),(0,i.$log)({Action:"TriggerObservable",Status:"reload$",data:[1,2,3,4,5,6]}),!1}setStorageWithExpiry(e,t,a){const o={value:t,expiry:a};window.localStorage.setItem(e,JSON.stringify(o))}getStorageWithExpiry(e){const t=window.localStorage.getItem(e);if(!t)return[null,null];const a=JSON.parse(t),{now:o}=(0,s.getMTDates)();return o.getTime()>a.expiry?(window.localStorage.removeItem(e),[null,null]):[a.value,a.expiry]}}},(e,t)=>{"use strict";Object.defineProperty(t,"__esModule",{value:!0}),t.callNodeApi=void 0,t.callNodeApi={trigger:e=>{const t=window.ReactNativeWebView,a=JSON.stringify(e,(e,t)=>void 0===t?{}:t);t?t.postMessage(a):(console.log("gaga-------------------------------------callNodeApi with data",e,a),document.dispatchEvent(new CustomEvent("nodeApiTrigger",{detail:a})))},response:async()=>await new Promise(e=>{document.addEventListener("nodeApiResponse",t=>{e(t.detail.response)},!1)})}},(e,t)=>{"use strict";Object.defineProperty(t,"__esModule",{value:!0}),t.getLiveScore=t.getGameListLive=t.getGameDetails=t.getMoneyLines=t.getGameList=t.getGameListDom=t.scrollUntilVisible=t.normalizeGameName=t.getGameListVerified=t.verifyGameList=t.fetchLiveApi=void 0;const a=/money|winner/i,o=(e,...t)=>{for(const a of t){const t=null==e?void 0:e[a];if(null!=t&&""!==t)return String(t)}return""},n=e=>String(e||"").toLowerCase().replace(/[^a-z0-9]+/g,""),i=e=>e.outcomes||e.m||[],r=(e,t)=>{const a="home"===t?["home","player 1","p1"]:["away","player 2","p2"];return e.find(e=>a.includes(o(e,"name","n").trim().toLowerCase()))||null},s=e=>{var t;if(!e)return null;const a=null!==(t=e.odds)&&void 0!==t?t:e.o;if(null==a)return null;const o=parseFloat(String(a));return Number.isFinite(o)?o:null},l=(e,t)=>{var a;return null===e||null===t||Boolean(null!==(a=e.suspended)&&void 0!==a?a:e.su)},c=e=>{const t=o(e,"score","sc"),[a,n]=t.split(":");return[parseInt(a,10)||0,parseInt(n,10)||0]};t.fetchLiveApi=async()=>{try{const e=await fetch("https://bo-core.sports.playalberta.ca/rest/FEWHome/GetLiveMatchesMetaData?Culture=en-CA&IncludeOdds=true&TimeOffset=0&LocalCurrency=CAD",{credentials:"include",headers:{accept:"application/json"}});if(!e.ok)return[];const t=await e.json();return Array.isArray(t)?t:[]}catch(e){return[]}};t.verifyGameList=(e,t)=>{const u=new Map;for(const e of t)u.set(o(e,"matchId","mid"),e);const d=[];for(const t of e){const e=u.get(String(t.gameId));if(!e)continue;const h=(e.odds||[]).find(e=>a.test(o(e,"name","n")));if(!h)continue;const m=i(h),g=r(m,"home"),f=r(m,"away"),p=o(e,"homeTeam","ht"),y=o(e,"awayTeam","at");if(n(p)!==n(t.team1Name)||n(y)!==n(t.team2Name))continue;const w=s(g),v=s(f),[S,b]=c(e),$=l(g,w),A=l(f,v),T=Number($)+Number(A);d.push({...t,bet1Rate:null!=w?w:0,bet2Rate:null!=v?v:0,team1Score:S,team2Score:b,isBet1Suspended:$,isBet2Suspended:A,isSuspended:2===T,suspendedCount:T,spread:Math.abs(S-b)})}return d};t.getGameListVerified=async()=>{const e=await(0,t.getGameListLive)();if(!e.length)return e;const a=await(0,t.fetchLiveApi)();return a.length?(0,t.verifyGameList)(e,a):e};t.normalizeGameName=e=>e?e.replace(/<[^>]+>/g,"").replace(/\\s*\\([^)]*\\)\\s*/g,"").replace(/\\s+/g," ").trim().toLowerCase():"";const u=e=>new Promise(t=>setTimeout(t,e));t.scrollUntilVisible=async()=>new Promise(e=>{const t=()=>{window.innerHeight+window.scrollY>=document.body.offsetHeight-100?e(!0):(window.scrollBy(0,50),setTimeout(t,30))};t()});const d=e=>{e.forEach(e=>{const t=null==e?void 0:e.parentElement,o=null==t?void 0:t.querySelector(".bto-sb-event-label"),n=Array.from((null==o?void 0:o.querySelectorAll(".bto-sb-sport-right .bto-sb-market-labels .bto-sb-market-label"))||[]).map(e=>(e.textContent||"").trim()),i=e.querySelector(".bto-sb-event"),r=null==i?void 0:i.querySelector(".bto-sb-sport-right .bto-sb-markets:nth-child(1)"),s=null==i?void 0:i.querySelector(".bto-sb-sport-right .bto-sb-markets:nth-child(2)"),l=(e,t,a="money-line")=>{e<0||null==t||t.querySelectorAll(".bto-sb-odds").forEach((t,o)=>{o===e&&t.classList.add(a)})};if(!s)return;const c=n.findIndex(e=>a.test(e));l(c,r),l(c,s)})};t.getGameListDom=()=>{const e=Array.from(document.querySelectorAll(".bto-sb-events .bto-sb-event-item")).filter(e=>(0,t.getMoneyLines)(e));return d(e),e};t.getGameList=()=>{const e=Array.from(document.querySelectorAll(".bto-sb-events .bto-sb-event-item")).filter(e=>(0,t.getMoneyLines)(e));return d(e),e.map(e=>(0,t.getGameDetails)(e))};t.getMoneyLines=e=>{var t;const o=(null===(t=(null==e?void 0:e.parentElement).querySelector(".bto-sb-event-label"))||void 0===t?void 0:t.innerText)||"";return a.test(o)};t.getGameDetails=e=>{var t,a,o,n,i,r,s,l,c,u,d,h,m,g,f,p,y;const w=null===(t=null==e?void 0:e.parentElement)||void 0===t?void 0:t.parentElement,v=null===(a=null==w?void 0:w.querySelector(".bto-sb-teams a"))||void 0===a?void 0:a.href,S=null===(o=null==w?void 0:w.querySelector("h3"))||void 0===o?void 0:o.innerHTML,b=e.querySelector(".bto-sb-teams"),$=e.querySelector(".bto-sb-sport-right"),A=null==b?void 0:b.querySelector(".bto-sb-team-home"),T=null==b?void 0:b.querySelector(".bto-sb-team-away"),D=((null===(n=null==b?void 0:b.querySelector("a"))||void 0===n?void 0:n.href)||"").split("/"),O=D.pop(),M=D.pop();let E="";O?E=O.split("-")[1]:M&&(E=M.split("-")[1]);const k=e.classList.contains("justBet"),C=e.classList.contains("badBet"),I=null===(i=null==e?void 0:e.querySelector(".bto-sb-event-time"))||void 0===i?void 0:i.innerText,P=(null===(s=null===(r=null==A?void 0:A.querySelector(".bto-sb-team-name"))||void 0===r?void 0:r.innerText)||void 0===s?void 0:s.trim())||"",L=(null===(c=null===(l=null==T?void 0:T.querySelector(".bto-sb-team-name"))||void 0===l?void 0:l.innerText)||void 0===c?void 0:c.trim())||"",_=parseInt(((null===(d=null===(u=null==A?void 0:A.querySelector(".bto-sb-score"))||void 0===u?void 0:u.innerText)||void 0===d?void 0:d.trim())||"0").replace("\\n",""),10),B=parseInt(((null===(m=null===(h=null==T?void 0:T.querySelector(".bto-sb-score"))||void 0===h?void 0:h.innerText)||void 0===m?void 0:m.trim())||"0").replace("\\n",""),10),x=null==$?void 0:$.querySelector(".bto-sb-markets:nth-child(1) .money-line"),N=null==$?void 0:$.querySelector(".bto-sb-markets:nth-child(2) .money-line"),R=parseFloat(null==x?void 0:x.innerText)||0,j=parseFloat(null==N?void 0:N.innerText)||0,F=isNaN(parseFloat(null==x?void 0:x.innerText)),W=isNaN(parseFloat(null==N?void 0:N.innerText)),U=(null===(g=null==x?void 0:x.querySelector("button"))||void 0===g?void 0:g.classList.contains("bto-sb-odd-lock"))||"--"===(null===(f=null==x?void 0:x.innerText)||void 0===f?void 0:f.toString())||F,G=(null===(p=null==N?void 0:N.querySelector("button"))||void 0===p?void 0:p.classList.contains("bto-sb-odd-lock"))||"--"===(null===(y=null==N?void 0:N.innerText)||void 0===y?void 0:y.toString())||W,Y=[U,G].filter(Boolean),q=Y.length,H=2===(null==Y?void 0:Y.length);return{spread:Math.abs(_-B),game:S,bet1Rate:R,bet2Rate:j,team1Score:_,team2Score:B,team1Name:P,team2Name:L,homeTeam:P,awayTeam:L,isSuspended:H,justBet:k,badBet:C,suspendedCount:q,isBet1Suspended:U,isBet2Suspended:G,time:I,gameId:E,liveLink:v}};t.getGameListLive=async(e=1500)=>await(async(e=3e4)=>{const t=Date.now()+e;for(;Date.now()<t;){if(document.querySelectorAll(".bto-sb-event-item").length>0)return!0;await u(500)}return!1})()?(await(0,t.scrollUntilVisible)(),await u(e),(0,t.getGameList)()):[];t.getLiveScore=e=>{var t,a;const o=t=>{var a,o;const n=e.querySelector(`.bto-sb-teams ${t} .bto-sb-score`),i=null!==(o=null===(a=null==n?void 0:n.innerText)||void 0===a?void 0:a.replace(/\\s+/g,""))&&void 0!==o?o:"",r=parseInt(i,10);return{text:i||null,score:i&&Number.isFinite(r)?r:null}},n=o(".bto-sb-team-home"),i=o(".bto-sb-team-away");return{team1Score:n.score,team2Score:i.score,hasScore:null!==n.score&&null!==i.score,time:(null===(a=null===(t=null==e?void 0:e.querySelector(".bto-sb-event-time"))||void 0===t?void 0:t.innerText)||void 0===a?void 0:a.trim())||null,team1Text:n.text,team2Text:i.text}}},(e,t,a)=>{"use strict";Object.defineProperty(t,"__esModule",{value:!0}),t.DEFAULT_SAFETY_MARGIN=t.SPORT_CLOCK_RULES=t.MONITORED_GAMES=void 0,t.resolveSportRule=r,t.getUncoveredGames=function(){return t.MONITORED_GAMES.filter(e=>!r(e))},t.resolveRemainingTime=l,t.getRemainingTime=u,t.isUnderdogStillWorthBetting=function({activeGame:e,liveGameMatch:a,dogSide:o,score1:n,score2:i,safetyMargin:s=t.DEFAULT_SAFETY_MARGIN}){var l;const{team1Name:c,team2Name:d,game:h}=e,m="team1"===o?c:d,g="team1"===o?d:c,f=u({activeGame:e,liveGameMatch:a,score1:n,score2:i}),p=r(h),y="team1"===o?f.score1:f.score2,w="team1"===o?f.score2:f.score1,v=null!==y&&null!==w?y-w:null,S={isWorthBetting:null,reason:"",game:null!=h?h:null,mode:f.mode,dogName:m,favoriteName:g,dogScore:y,favoriteScore:w,deficit:v,clockSource:f.clockSource,scoreSource:f.scoreSource,clockLabel:f.clockLabel,periodNumber:f.periodNumber,secondsRemaining:f.secondsRemaining,confidence:f.confidence,requiredSeconds:null,unitsRemaining:f.unitsRemaining,requiredUnits:null,safetyMargin:s};if(!p)return{...S,reason:`No clock rule for sport "${null!=h?h:"unknown"}" — time check skipped`};if(null===v){const e=null===f.score1&&null===f.score2?"no scoreboard on the betslip or the feed":`only one side has a score (${f.score1}/${f.score2})`;return{...S,reason:`${e} — time check skipped`}}if(v>0)return{...S,isWorthBetting:!0,reason:`${m} leads by ${v} — comeback question does not apply`};if(0===v)return{...S,isWorthBetting:!0,reason:`Level score${f.clockLabel?` at ${f.clockLabel}`:""} — comeback question does not apply`};const b=Math.abs(v);if("clock"===p.mode){if(null===f.secondsRemaining)return{...S,reason:"Clock not readable from feed or DOM — time check skipped"};const e=b*p.secondsPerScoreUnit*s;return{...S,isWorthBetting:f.secondsRemaining>=e,requiredSeconds:Math.round(e),reason:f.secondsRemaining>=e?`${b} ${p.scoreUnit}(s) down, ${Math.round(f.secondsRemaining/60)} min left ≥ ${(e/60).toFixed(1)} min needed`:`${b} ${p.scoreUnit}(s) down, only ${Math.round(f.secondsRemaining/60)} min left < ${(e/60).toFixed(1)} min needed`}}if("open"===p.mode)return{...S,reason:`${null!=h?h:"this sport"} has an open-ended clock`+(null!==f.secondsRemaining?` (~${Math.round(f.secondsRemaining/60)} min estimated left)`:"")+" — deficit cannot be time-checked"};const $="innings"===p.mode?b:b+1;if(null===f.unitsRemaining)return{...S,requiredUnits:$,reason:`${p.scoreUnit} count not readable — time check skipped`};return{...S,isWorthBetting:f.unitsRemaining>=$,requiredUnits:$,reason:f.unitsRemaining>=$?`${b} ${p.scoreUnit}(s) down with ${f.unitsRemaining} ${p.scoreUnit}(s) left (~${Math.round((null!==(l=f.secondsRemaining)&&void 0!==l?l:0)/60)} min)`:`${b} ${p.scoreUnit}(s) down with only ${f.unitsRemaining} ${p.scoreUnit}(s) left (need ${$})`}};const o=a(19),n=a(14);t.MONITORED_GAMES=["eBasketball","Basketball","Beach Volleyball","Counter-Strike","Baseball","Hockey","Dota 2","Kings of Glory","League of Legends","Football","Valorant","Rainbow Six","Badminton","Ice Hockey","Cricket","Volleyball","Snooker","Darts","Tennis","Table Tennis","Table tennis"];const i={mode:"clock",periods:3,secondsPerPeriod:1200,direction:"down",secondsPerScoreUnit:400,scoreUnit:"goal"};function r(e){var a;const n=(0,o.normalizeGameName)(e);return n&&null!==(a=t.SPORT_CLOCK_RULES[n])&&void 0!==a?a:null}function s(e){return null!==e.minuteMark?60*e.minuteMark:null!==e.mmssSeconds?e.mmssSeconds:null}function l({game:e,clock:t,score1:a,score2:o}){var n;const i=r(e),l={secondsRemaining:null,unitsRemaining:null,source:"none",confidence:"unknown",clockLabel:null!==(n=t.periodLabel)&&void 0!==n?n:null,periodNumber:t.periodNumber};if(!i)return{...l,mode:"unknown",explanation:`No clock rule for "${null!=e?e:"unknown"}"`};if("clock"===i.mode){const e=function(e,t){var a;const o=t.periodNumber;if("down"===e.direction)return null===t.mmssSeconds&&null===o?null:(null!==(a=t.mmssSeconds)&&void 0!==a?a:e.secondsPerPeriod)+Math.max(0,e.periods-(null!=o?o:1))*e.secondsPerPeriod;const n=s(t);return null===n?null:Math.max(0,e.periods*e.secondsPerPeriod-n)}(i,t);return null===e?{...l,mode:i.mode,explanation:"Clock not readable from the feed or the DOM"}:{...l,secondsRemaining:Math.round(e),source:"clock",confidence:"derived",mode:i.mode,explanation:`${Math.round(e/60)} min left`+(t.periodLabel?` (${t.periodLabel})`:"")}}if("open"===i.mode){const e=s(t);if(null===e)return{...l,mode:i.mode,explanation:"Game clock not readable — remaining cannot be estimated"};const a=i.periods*i.secondsPerPeriod,o=Math.max(0,a-e);return{...l,secondsRemaining:Math.round(o),source:"estimate",confidence:"estimated",mode:i.mode,explanation:`${Math.round(e/60)} min played of ~${Math.round(a/60)} min expected, ~${Math.round(o/60)} min left`}}if("innings"===i.mode){if(null===t.periodNumber)return{...l,mode:i.mode,explanation:"Inning not readable from the feed or the DOM"};const e=Math.max(0,i.periods-(t.periodNumber-1));return{...l,unitsRemaining:e,secondsRemaining:Math.round(e*i.secondsPerPeriod),source:"units",confidence:"estimated",mode:i.mode,explanation:`${e} ${i.scoreUnit}(s) left (~${Math.round(e*i.secondsPerPeriod/60)} min)`}}const c=(null!=a?a:0)+(null!=o?o:0),u=Math.max(0,i.periods-c),d=u*i.secondsPerPeriod;return{...l,unitsRemaining:u,secondsRemaining:Math.round(d),source:"units",confidence:"estimated",mode:i.mode,explanation:`${u} ${i.scoreUnit}(s) left of ${i.periods} (~${Math.round(d/60)} min)`}}function c(e){return"number"==typeof e&&Number.isFinite(e)?e:null}function u({activeGame:e,liveGameMatch:t,score1:a,score2:o}){var i,r,s,u,d,h,m;const{team1Name:g,team2Name:f,team1Score:p,team2Score:y,time:w,game:v}=e,S=function(e){var t;return e&&"object"==typeof e?"matches"in e?null!==(t=e.match)&&void 0!==t?t:null:e:null}(t),b=(0,n.resolveScores)(S,g,f),$=null!==(i=c(b.team1Score))&&void 0!==i?i:c(void 0!==a?a:p),A=null!==(r=c(b.team2Score))&&void 0!==r?r:c(void 0!==o?o:y),T=null!==c(b.team1Score)&&null!==c(b.team2Score)?"feed":null!==$&&null!==A?"dom":"none",D=(0,n.parseClock)(null!==(s=null==S?void 0:S.clock)&&void 0!==s?s:null,null!==(u=null==S?void 0:S.period)&&void 0!==u?u:null),O=(0,n.parseClock)(null!=w?w:null,null),M=null!==D.mmssSeconds||null!==D.minuteMark,E=null!==O.mmssSeconds||null!==O.minuteMark,k=M?"feed":E?"dom":"none",C=l({game:v,clock:M?D:O,score1:$,score2:A});return{...C,clockLabel:null!==(d=C.clockLabel)&&void 0!==d?d:null!==(m=null!==(h=null==S?void 0:S.clock)&&void 0!==h?h:w)&&void 0!==m?m:null,clockSource:k,scoreSource:T,match:S,score1:$,score2:A}}t.SPORT_CLOCK_RULES={basketball:{mode:"clock",periods:4,secondsPerPeriod:720,direction:"down",secondsPerScoreUnit:27,scoreUnit:"point"},ebasketball:{mode:"clock",periods:4,secondsPerPeriod:300,direction:"down",secondsPerScoreUnit:27,scoreUnit:"point"},hockey:i,"ice hockey":i,football:{mode:"clock",periods:2,secondsPerPeriod:2700,direction:"up",secondsPerScoreUnit:1e3,scoreUnit:"goal"},baseball:{mode:"innings",periods:9,secondsPerPeriod:1200,direction:"up",secondsPerScoreUnit:0,scoreUnit:"run"},badminton:{mode:"sets",periods:3,secondsPerPeriod:1200,direction:"down",secondsPerScoreUnit:0,scoreUnit:"set"},"beach volleyball":{mode:"sets",periods:3,secondsPerPeriod:1320,direction:"down",secondsPerScoreUnit:0,scoreUnit:"set"},volleyball:{mode:"sets",periods:5,secondsPerPeriod:1560,direction:"down",secondsPerScoreUnit:0,scoreUnit:"set"},tennis:{mode:"sets",periods:3,secondsPerPeriod:2400,direction:"down",secondsPerScoreUnit:0,scoreUnit:"set"},"table tennis":{mode:"sets",periods:5,secondsPerPeriod:420,direction:"down",secondsPerScoreUnit:0,scoreUnit:"set"},snooker:{mode:"sets",periods:7,secondsPerPeriod:900,direction:"down",secondsPerScoreUnit:0,scoreUnit:"frame"},darts:{mode:"sets",periods:11,secondsPerPeriod:300,direction:"down",secondsPerScoreUnit:0,scoreUnit:"leg"},"counter-strike":{mode:"sets",periods:24,secondsPerPeriod:115,direction:"down",secondsPerScoreUnit:0,scoreUnit:"round"},valorant:{mode:"sets",periods:24,secondsPerPeriod:100,direction:"down",secondsPerScoreUnit:0,scoreUnit:"round"},"rainbow six":{mode:"sets",periods:12,secondsPerPeriod:180,direction:"down",secondsPerScoreUnit:0,scoreUnit:"round"},"league of legends":{mode:"open",periods:1,secondsPerPeriod:1920,direction:"up",secondsPerScoreUnit:0,scoreUnit:"objective"},"dota 2":{mode:"open",periods:1,secondsPerPeriod:2400,direction:"up",secondsPerScoreUnit:0,scoreUnit:"objective"},"kings of glory":{mode:"open",periods:1,secondsPerPeriod:1140,direction:"up",secondsPerScoreUnit:0,scoreUnit:"objective"},cricket:{mode:"open",periods:1,secondsPerPeriod:10800,direction:"up",secondsPerScoreUnit:0,scoreUnit:"run"}},t.DEFAULT_SAFETY_MARGIN=1.15},e=>{"use strict";e.exports=JSON.parse(\'{"JERO":["jeromeangeles4@yahoo.ca","Talpak123!",null,"3691dd8f-f06a-490b-a197-f1c18b0dbcc2",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-1","password":"gaga123123"}],{"latitude":53.5461,"longitude":-113.4938,"accuracy":50}],"ANNIE":["aarca@shaw.ca","Jc@ol1984",{"cashoutEmail":"aarca@shaw.ca","maintainCash":100,"fixedAmount":100},"31612fa1-edf5-4c03-87c1-7f1db70ef7b1",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-1","password":"gaga123123"}],{"latitude":53.5461,"longitude":-113.4938,"accuracy":50}],"MAKSE":["maksesguerra@gmail.com","Gaga123!@#",{"cashoutEmail":"maksesguerra@gmail.com","maintainCash":100,"fixedAmount":100},"33159f41-8327-45d4-a920-69f014b52080",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-1","password":"gaga123123"}],{"latitude":53.5461,"longitude":-113.4938,"accuracy":50}],"NNAS":["maksesguerra2021.nnas@gmail.com","Gaga123!@#",{"cashoutEmail":"makse@wealthsimple.me","maintainCash":100,"fixedAmount":100},"876245c7-85da-415c-9326-8a0aa24b7937",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-1","password":"gaga123123"}],{"latitude":53.5461,"longitude":-113.4938,"accuracy":50}],"BAJO":["von7.angeles@gmail.com","Talpak1!",null,"ccee5a9f-ed5b-46ee-88d4-59a93a9b1caf",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-1","password":"gaga123123"}],{"latitude":53.5461,"longitude":-113.4938,"accuracy":50}],"NORMS":["norm_candelaria@yahoo.com","Pacita1942!",{"cashoutEmail":"Norm_candelaria@yahoo.com","maintainCash":100,"fixedAmount":100},"bad7c4ca-de63-4989-a315-ee9165db94bc",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-2","password":"gaga123123"}],{"latitude":51.0447,"longitude":-114.0719,"accuracy":50}],"MORIS":["morris.candelaria.1964@gmail.com","Gaga123!@#",{"cashoutEmail":"morriscandelaria459@gmail.com","maintainCash":100,"fixedAmount":100},"1d87c778-ab69-4b65-975e-f8a0391e1eed",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-2","password":"gaga123123"}],{"latitude":51.0447,"longitude":-114.0719,"accuracy":50}],"LANNIE":["lanni.candelaria@yahoo.com","Admin123!@#",{"cashoutEmail":"janbee@wealthsimple.me","maintainCash":100,"fixedAmount":200},"20d146d3-dfcc-4d9e-8520-52ae7afbe5c8",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-2","password":"gaga123123"}],{"latitude":51.0447,"longitude":-114.0719,"accuracy":50}],"MERCI":["merci.esguerra@albertabet.online","Gaga123!@#",{"cashoutEmail":"janbee@wealthsimple.me","maintainCash":100,"fixedAmount":100},"423c7141-4215-4902-a43b-17fee1988736",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-2","password":"gaga123123"}],{"latitude":51.0447,"longitude":-114.0719,"accuracy":50}],"AMOS":["amos.salvatierra@yahoo.com","Admin123!@#",{"cashoutEmail":"janbee@wealthsimple.me","maintainCash":100,"fixedAmount":100},"29825914-7da3-4755-a694-7b27606873e6",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-2","password":"gaga123123"}],{"latitude":51.0447,"longitude":-114.0719,"accuracy":50}],"ILA":["ellatalpak1@gmail.com","Talpak1!",{"cashoutEmail":"von7.angeles@gmail.com","maintainCash":100,"fixedAmount":100},"33bd5f15-6aa5-4229-8225-db6d99dcb1c5",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-3","password":"gaga123123"}],{"latitude":53.5225,"longitude":-113.6244,"accuracy":55}],"JANBEE":["janbee.angeles@yahoo.com","Admin123!@#",null,"2bd769c9-cfd5-4502-9319-00c4e89c5cee",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-3","password":"gaga123123"}],{"latitude":53.5225,"longitude":-113.6244,"accuracy":55}],"SHIRLY":["shey1212@yahoo.com","Airieangeles12$",{"cashoutEmail":"shey1212@yahoo.com","maintainCash":100,"fixedAmount":200},"5f4424f8-b327-4788-af93-399351e90d78",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-3","password":"gaga123123"}],{"latitude":53.5225,"longitude":-113.6244,"accuracy":55}],"HINRICH":["richdor03@gmail.com","Heptane03///",{"cashoutEmail":"anawimyv@gmail.com","maintainCash":100,"fixedAmount":200},"0db77ae1-edce-4395-afde-67bf2ca5ee83",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-3","password":"gaga123123"}],{"latitude":53.5225,"longitude":-113.6244,"accuracy":55}],"KRISEL":["mkrisselle06@icloud.com","Krisselle2003",{"cashoutEmail":"mkrisselle08@gmail.com","maintainCash":100,"fixedAmount":200},"57a1544d-9d96-4b04-a9a4-60c174a50b00",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-3","password":"gaga123123"}],{"latitude":53.5225,"longitude":-113.6244,"accuracy":55}],"JEN":["jennifer_fecundo@hotmail.com","Woofwoof27.",null,"6819000d-b040-4937-9f81-e51d11f97e05",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-4","password":"gaga123123"}],{"latitude":51.0876,"longitude":-114.1297,"accuracy":55}],"PATRICE":["patrice.y28@hotmail.com","Zokozoye24@",{"cashoutEmail":"patrice.y28@hotmail.com","maintainCash":100,"fixedAmount":200},"ec63cc60-aaba-40f0-b2ae-30d814232e25",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-4","password":"gaga123123"}],{"latitude":51.0876,"longitude":-114.1297,"accuracy":55}],"JET":["mjvv032203@yahoo.com","waling2024",{"cashoutEmail":"mjvv032203@gmail.com","maintainCash":100,"fixedAmount":200},"8e773fee-6ba2-43fd-9fd2-22f168ba8c1a",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-5","password":"gaga123123"}],{"latitude":51.0876,"longitude":-114.1297,"accuracy":55}],"KRIS":["stephenkrisflora08@gmail.com","Admin123!@#",{"cashoutEmail":"stephenkrisflora08@gmail.com","maintainCash":100,"fixedAmount":200},"278500b2-3e54-4dd4-966b-5ff067a3b438",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-5","password":"gaga123123"}],{"latitude":51.0876,"longitude":-114.1297,"accuracy":55}],"DAREEN":["tuazondareen@gmail.com","tuazon03!",{"cashoutEmail":"dareentuazon@gmail.com","maintainCash":100,"fixedAmount":200},"d92c9ece-2d21-45f2-a118-35134797a5b3",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-5","password":"gaga123123"}],{"latitude":51.0876,"longitude":-114.1297,"accuracy":55}],"RON":["gavinoronald@outlook.com","Garry100699!",{"cashoutEmail":"gavinoronald@yahoo.com","maintainCash":100,"fixedAmount":200},"a5666cc2-6fbf-4048-a8d0-5b68bc8268b0",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-5","password":"gaga123123"}],{"latitude":53.4567,"longitude":-113.55,"accuracy":60}],"ALDRIN":["aldrin271985@gmail.com","Emmansophia$",null,"13e26d58-dd21-4c2f-ae31-c615f4d351fb",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-6","password":"gaga123123"}],{"latitude":53.4567,"longitude":-113.55,"accuracy":60}],"JOJO":["jojodantes@icloud.com","Nanayglo24",{"cashoutEmail":"dantes.reynaldo@ymail.com","maintainCash":100,"fixedAmount":200},"2b29d195-0e28-470e-9bf7-02420ee3d94b",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-6","password":"gaga123123"}],{"latitude":53.4567,"longitude":-113.55,"accuracy":60}],"PIA":["babypiatumaliuan@gmail.com","Massagetherapy",{"cashoutEmail":"babypiatumaliuan@gmail.com","maintainCash":100,"fixedAmount":200},"530808cb-c7a2-42b2-9d47-9b731f8bdba2",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-6","password":"gaga123123"}],{"latitude":53.4567,"longitude":-113.55,"accuracy":60}],"LEIZYL":["leizylpetilla23@gmail.com","Lumpia#1",{"cashoutEmail":"leizylpetilla23@gmail.com","maintainCash":100,"fixedAmount":200},"5eb95aa1-90f8-451b-8182-521f49ab2f4d",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-6","password":"gaga123123"}],{"latitude":53.4567,"longitude":-113.55,"accuracy":60}],"HANSEN":["do7please@gmail.com","Talpak123!",{"cashoutEmail":"von7.angeles@gmail.com","maintainCash":100,"fixedAmount":100},"2ae9ab67-514c-477d-ad94-505b264ea968",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-7","password":"gaga123123"}],{"latitude":50.9909,"longitude":-114.0731,"accuracy":60}],"MERS":["merciesguerra.gzz314@bumpmail.io","Admin123!@#",{"cashoutEmail":"mercyreyesesguerra@gmail.com","maintainCash":100,"fixedAmount":100},"88a4372f-324d-4e4a-ba18-da29ac2c101b",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-8","password":"gaga123123"}],{"latitude":50.9909,"longitude":-114.0731,"accuracy":60}],"TACIO":["ajanarcon3rd07@gmail.com","maLmon3rd07a",{"cashoutEmail":"ajanarcon3rd07@gmail.com","maintainCash":100,"fixedAmount":200},"20e9ca5b-4952-4101-9224-31b795e17c35",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-8","password":"gaga123123"}],{"latitude":50.9909,"longitude":-114.0731,"accuracy":60}],"LOURISSE":["lourissedeguzman@gmail.com","Lourissedg616",{"cashoutEmail":"lourissedeguzman@gmail.com","maintainCash":100,"fixedAmount":200},"8e31f956-1456-4353-a062-eee7d8643ff2",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-8","password":"gaga123123"}],{"latitude":50.9909,"longitude":-114.0731,"accuracy":60}],"TIN":["cmkristine03@gmail.com","October$03",{"cashoutEmail":"cmkristine03@gmail.com","maintainCash":100,"fixedAmount":200},"10ebfd05-f21a-4823-927b-f9bf6f16b31c",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-8","password":"gaga123123"}],{"latitude":50.9909,"longitude":-114.0731,"accuracy":60}],"LAN":["joji2211@yahoo.com","Admin123!@#",{"cashoutEmail":"joji2211@yahoo.com","maintainCash":100,"fixedAmount":100},"f3ac1cb4-2eda-4987-b27d-78e5f31ad1ef",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-9","password":"gaga123123"}],{"latitude":53.6026,"longitude":-113.3852,"accuracy":55}],"JOSHUA":["home321537@gmail.com","Admin123!@#",{"cashoutEmail":"aljo_7@yahoo.com","maintainCash":100,"fixedAmount":100},"01896c0b-5906-4c1a-a0ca-98ba860af165",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-9","password":"gaga123123"}],{"latitude":53.6026,"longitude":-113.3852,"accuracy":55}],"MARGA":["margapajanel@gmail.com","Cheesey19!",{"cashoutEmail":"nhickosinchongco@gmail.com","maintainCash":100,"fixedAmount":200},"cc0f77e2-fed7-421d-b954-c11614cd0024",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-9","password":"gaga123123"}],{"latitude":53.6026,"longitude":-113.3852,"accuracy":55}],"CJ":["cj.xns6ps@bumpmail.io","Admin123!@#",{"cashoutEmail":"ronkatsoris@yahoo.com","maintainCash":100,"fixedAmount":100},"bb35c80b-54fb-4eb5-b190-eb8664af8d53",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-9","password":"gaga123123"}],{"latitude":53.6026,"longitude":-113.3852,"accuracy":55}],"NORMITA":["normita@albertabet.online","Admin123!@#",{"cashoutEmail":"Norm_candelaria@yahoo.com","maintainCash":100,"fixedAmount":100},"2c5c9028-6771-48ad-af28-f13af10e0d20",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-10","password":"gaga123123"}],{"latitude":53.6026,"longitude":-113.3852,"accuracy":55}],"INGRID":["02ingridlopez@gmail.com","@02Lopez",{"cashoutEmail":"02ingridlopez@gmail.com","maintainCash":100,"fixedAmount":200},"3a213e98-18d4-45c7-b1db-dee0438ba10e",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-10","password":"gaga123123"}],{"latitude":51.0183,"longitude":-114.1264,"accuracy":55}],"GEM":["remma@albertabet.online","Admin123!@#",{"cashoutEmail":"gem1330@yahoo.com","maintainCash":100,"fixedAmount":200},"9a1874d0-bec5-4845-a10d-4ea5a68ff5f4",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-10","password":"gaga123123"}],{"latitude":51.0183,"longitude":-114.1264,"accuracy":55}],"LOU":["malou@albertabet.online","Admin123!@#",{"cashoutEmail":"loupingol@gmail.com","maintainCash":100,"fixedAmount":200},"ba8f017b-5b97-4700-9232-99cf532e9329",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-10","password":"gaga123123"}],{"latitude":51.0183,"longitude":-114.1264,"accuracy":55}],"ROMMI":["rommi@albertabet.online","Admin123!@#",{"cashoutEmail":"morriscandelaria459@gmail.com","maintainCash":100,"fixedAmount":100},"60d96e03-5ac8-41eb-909b-62a68f46ae09",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-10","password":"gaga123123"}],{"latitude":51.0183,"longitude":-114.1264,"accuracy":55}],"ELLA":["ella@albertabet.online","Admin123!@#",{"cashoutEmail":"ronkatsoris@yahoo.com","maintainCash":100,"fixedAmount":200},"37d9f3c8-e94e-46de-a533-4c1a4cbb8f4d",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-11","password":"gaga123123"}],{"latitude":51.0183,"longitude":-114.1264,"accuracy":55}],"KIM":["kim.villafloor@albertabet.online","Admin123!@#",{"cashoutEmail":"kimjay.villaflor@gmail.com","maintainCash":100,"fixedAmount":200},"eac08f70-e353-4878-9c1d-05932632c8ab",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-11","password":"gaga123123"}],{"latitude":53.4846,"longitude":-113.5164,"accuracy":65}],"MARY":["marydetecio@yahoo.com","RedPepper@24",{"cashoutEmail":"marydetecio@yahoo.com","maintainCash":100,"fixedAmount":200},"cd25a32e-27bb-4a70-ac95-5da390720fac",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-11","password":"gaga123123"}],{"latitude":53.4846,"longitude":-113.5164,"accuracy":65}],"MARILOU":["loupingol@gmail.com","Admin123!@#",{"cashoutEmail":"loupingol@gmail.com","maintainCash":100,"fixedAmount":200},"944a72c9-30b7-4fe3-a0ac-60c0ef39bbdf",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-11","password":"gaga123123"}],{"latitude":53.4846,"longitude":-113.5164,"accuracy":65}],"ELISA":["lisantiago74@yahoo.com","Libran1104",{"cashoutEmail":"lisantiago74@yahoo.com","maintainCash":100,"fixedAmount":200},"f1083951-a6a0-4c86-af53-d848e3288f86",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-9","password":"gaga123123"}],{"latitude":53.4846,"longitude":-113.5164,"accuracy":65}],"JAY":["jay.villafloor@albertabet.online","Admin123!@#",{"cashoutEmail":"mercyreyesesguerra@gmail.com","maintainCash":100,"fixedAmount":100},"fec0ab40-2a91-483f-8a52-2af7c383b37f",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-4","password":"gaga123123"}],{"latitude":51.1261,"longitude":-114.2101,"accuracy":65}],"CABDI":["cabdi.shakuur@janbeeangel.es","Admin123!@#",{"cashoutEmail":"thebetlogs@gmail.com","maintainCash":100,"fixedAmount":100},"fb08a0b1-cbd2-434a-98f3-73ee7269e345",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-4","password":"gaga123123"}],{"latitude":51.1261,"longitude":-114.2101,"accuracy":65}],"BROOKE":["brooke.girard@aol.com","Admin123!@#",{"cashoutEmail":"janbeeangeles@gmail.com","maintainCash":200,"fixedAmount":100},"4b63afc0-cebc-4c6f-b43d-53c6b7080934",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-4","password":"gaga123123"}],{"latitude":51.1261,"longitude":-114.2101,"accuracy":65}],"JUAN":["tuazondonjuan@gmail.com","tuaz0n1o!",{"cashoutEmail":"dareentuazon@gmail.com","maintainCash":100,"fixedAmount":200},"20159eea-03b6-4c92-9046-f776269711b4",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-5","password":"gaga123123"}],{"latitude":51.0876,"longitude":-114.1297,"accuracy":55}],"LITO":["carlito@albertabet.online","Admin123!@#",null,"f371666a-b0df-44a6-9832-2bd15bb089bb",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-6","password":"gaga123123"}],{"latitude":51.0876,"longitude":-114.1297,"accuracy":55}]}\')}],t={};function a(o){var n=t[o];if(void 0!==n)return n.exports;var i=t[o]={exports:{}};return e[o].call(i.exports,i,i.exports,a),i.exports}a.d=(e,t)=>{for(var o in t)a.o(t,o)&&!a.o(e,o)&&Object.defineProperty(e,o,{enumerable:!0,get:t[o]})},a.o=(e,t)=>Object.prototype.hasOwnProperty.call(e,t),a.r=e=>{"undefined"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(e,"__esModule",{value:!0})};var o={};(()=>{"use strict";var e=o;Object.defineProperty(e,"__esModule",{value:!0});const t=a(1),n=a(12),i=a(13),r=a(15),s=a(3),l=a(16),c=a(17);class u{constructor(){this.$API=new i.Api,this.$DOM=new c.Dom,console.log("version-------------------------------------",r.version),globalObject?this.globalObject=JSON.parse(globalObject.replace(/[\\x00-\\x1F\\x7F-\\x9F]/g,"")):this.$DOM.reload().then(),console.log("globalObject-------------------------------------",this.globalObject),this.$API.globalObject=this.globalObject,this.$DOM.globalObject=this.globalObject,this.$DOM.$API=this.$API,this.init().then(),(0,t.autoReloadEvery15Minutes)(async()=>{await this.$DOM.callNodeApi("upsertUserData",{_id:this.globalObject.user._id}),await this.$DOM.reload()});const e=setInterval(()=>{const t=document.querySelector(".bto-col-right"),a=document.querySelector(".bto-sb-betslip");t&&a&&(Object.assign(t.style,{zIndex:999,position:"fixed",display:"block",width:"400px"}),Object.assign(a.style,{zIndex:999,position:"fixed",display:"block",top:"115px",width:"400px",height:"auto",maxHeight:"400px",overflowY:"auto",boxShadow:"0 10px 30px rgba(0, 0, 0, 0.35)",borderRadius:"12px",backgroundColor:"#ffffff"}));const o=document.querySelector(".bto-col-left"),n=document.querySelector(".bto-sb-widget-betbuilder-list");o&&(o.style.display="none",clearInterval(e)),n&&(n.style.display="none",clearInterval(e))},3e3)}async init(){var e,a,o,i,r,c;await(0,t.waitForCountdown)(e=>{(0,n.$log)({Action:"Initializing PlayAb",Status:"waiting... "+e+" sec"})},{countdown:5}),window.localStorage.removeItem("NeoGames_128_USER_SESSION_CREDENTIALS");const{now:u}=(0,s.getMTDates)(),d=u.getDay(),h=u.getHours(),m=1===d&&h<7,g=0===d&&h>=19,f=!m&&!g;if((0,n.$log)({Action:"Is Ready to Talpak?",Status:f}),!f){const e=Math.floor(3*Math.random())+1;(0,n.$log)({Action:"Is NOT Ready to Talpak! ",Status:JSON.stringify({waiting:`WAITING ${e} mins`,isMondayOvernight:m,isSundayNight:g})})}const{isWithinTomorrow:p}=(0,s.getMTDates)(),{weekStart:y,weekEnd:w}=(0,s.getSundayToSaturdayDates)();await this.$DOM.loading();const v=await this.$API.getPromo();let S=await this.$DOM.isLoggedIn();if(!S){if(!await this.$DOM.canLogin()){const e=30,a=60,o=Math.floor(Math.random()*(a-e+1))+e;return await(0,t.waitForCountdown)(e=>{(0,n.$log)({Action:"There\'s currently an active session for this account",Status:"waiting... "+e+" sec"})},{countdown:o}),await(0,n.$logAsync)({Action:"Change User Go",Status:""}),await this.$DOM.reload()}if(await this.$DOM.login()){const e={_id:this.globalObject.email,data:{version:this.globalObject.version,codePushVersion:this.globalObject.codePushVersion}};await this.$DOM.updateUserData(e,"After Initial Login"),S=await this.$DOM.isLoggedIn(),S||(await this.$DOM.reCaptcha(),await this.$DOM.login())}if(await(0,t.waitForCountdown)(e=>{(0,n.$log)({Action:"Waiting",Status:e+" sec"})},{countdown:3}),S=await this.$DOM.isLoggedIn(3e4),this.$DOM.setWithExpiry("isLoggedIn",S,w.getTime()),S){const e=await this.$DOM.getUserSession();e&&(this.globalObject.email=this.$DOM.getEmail(e)),await this.$DOM.confirmEmail(this.globalObject.email);const t={_id:this.globalObject.email,data:{userSession:{...e||{}},version:this.globalObject.version,codePushVersion:this.globalObject.codePushVersion}};await this.$DOM.updateUserData(t,"After Fully Login")}if(!await this.$DOM.checkAccountIfStillAccessible())return await(0,n.$logAsync)({Action:"Change User",Status:""}),await this.$DOM.reload();await this.$DOM.deletePreviousYearData(),await(0,t.waitForCountdown)(e=>{(0,n.$log)({Action:"Waiting... After Fully Login",Status:e+" sec"})},{countdown:5})}if(S){await this.$DOM.closeCongratsModal();const s=await this.$DOM.callNodeApi("getUsersWithWeeklySummary",this.globalObject.email.toLowerCase());(null===(e=null==s?void 0:s.data)||void 0===e?void 0:e[0])&&(this.globalObject.user=s.data[0],this.$API.globalObject.user=s.data[0]);const u=await this.$DOM.getUserSession();if(u&&(this.globalObject.email=this.$DOM.getEmail(u),(0,n.$log)({Action:"TriggerObservable",Status:"userSession$",data:u}),await this.$DOM.processAutoCashout(u),await this.$DOM.updateEmail(u.Email),null===(a=u.GPD)||void 0===a?void 0:a.lastLogin)){const e=(Date.now()-new Date(u.GPD.lastLogin).getTime())/36e5;if(Number(e.toFixed(0))>=7)return await this.$API.logout(),await this.$DOM.reload()}const d=await this.$DOM.loopGetSettledBets(1,[]);this.$DOM.settledBets=null==d?void 0:d.filter(e=>{var t,a;const o=null===(a=null===(t=e.details)||void 0===t?void 0:t.i)||void 0===a?void 0:a[0].s;return!e.bty.includes("FreeBet")&&["Won","Lost"].includes(o)});const h=await this.$DOM.loopGetOpenBets(1,[]);if(this.$DOM.openBets=null==h?void 0:h.filter(e=>{var t,a;return!e.bty.includes("FreeBet")&&"Placed"===(null===(a=null===(t=e.details)||void 0===t?void 0:t.i)||void 0===a?void 0:a[0].s)&&p(e.c)}),!this.$DOM.settledBets||!this.$DOM.openBets)return await this.$DOM.reload();await this.$DOM.updatePredictions([...this.$DOM.settledBets,...this.$DOM.openBets],"Both Open and Settled Bets");const{withdrawals:m,bonuses:g,allWithdrawals:f}=await this.$DOM.processBonusAndWithdrawalsAndReturnLatest(),{predictions:S,freeBets:b}=await this.$DOM.processFreeBetsAndPredictionForWeeklySummary();await(0,n.$logAsync)({Action:"Setting WeeklySummary",Status:"waiting..."});const $=this.$DOM.getWeeklySummary({withdrawals:m,bonuses:g,freeBets:b});let[A]=this.$DOM.getWithExpiry("savedWeeklySummary");A||(A={});const T=(0,l.deepCompare)(A,$);await(0,n.$logAsync)({Action:"WeeklySummary DeepCompare",Status:`is same ${T}`}),T||(this.$DOM.setWithExpiry("savedWeeklySummary",$,w.getTime()),await this.$DOM.callNodeApi("upsertWeeklySummary",$)),(0,n.$log)({Action:"TriggerObservable",Status:"weeklySummary$",data:$});const D=await this.$DOM.getLottoTickets(),O=await this.$DOM.loopGetDeposits(1,[]),M=await this.$DOM.loopGetPurchases(1,[]),E=(0,l.sum)(null==O?void 0:O.map(e=>e.Amount)),k=(0,l.sum)(null==f?void 0:f.map(e=>Math.abs(e.Amount))),C=(0,l.sum)(null==M?void 0:M.map(e=>e.Amount)),I=[...O||[]].sort((e,t)=>new Date(t.TransactionDateTime).getTime()-new Date(e.TransactionDateTime).getTime()),P={_id:this.globalObject.email,data:{userSession:{...u||{},TWO_FACTOR_AUTH:null===(o=this.globalObject.user.data.userSession)||void 0===o?void 0:o.TWO_FACTOR_AUTH},lottoTickets:D,totalDeposits:E,deposits:I,totalWithdrawals:k,totalPurchases:C,version:this.globalObject.version,codePushVersion:this.globalObject.codePushVersion}};let[L]=this.$DOM.getWithExpiry("savedUserDataWeeklyStatus");L||(L={});const _=(0,l.deepCompare)(L,P);await(0,n.$logAsync)({Action:"UserDataWeeklyStatus DeepCompare",Status:`is same ${_}`}),_||(this.$DOM.setWithExpiry("savedUserDataWeeklyStatus",P,w.getTime()),await this.$DOM.updateUserData(P,"Weekly Status")),window.openBets=this.$DOM.openBets,window.settledBets=this.$DOM.settledBets,(0,n.$log)({Action:"TriggerObservable",Status:"settleBets$",data:this.$DOM.settledBets}),(0,n.$log)({Action:"TriggerObservable",Status:"openBets$",data:this.$DOM.openBets}),(0,n.$log)({Action:"Set Session Cookie",Status:"waiting..."}),this.$DOM.setHighestTotalStaked();const B=await this.$DOM.getMyCash(),x=null===(i=this.globalObject.user.data.weeklySummary)||void 0===i?void 0:i.find(e=>e.data.weekStart===y.toISOString());"JANBEE"===this.globalObject.account&&(null==x||x.data.totalStaked);if(!v)return await(0,t.waitForCountdown)(e=>{(0,n.$log)({Action:"NO PROMO cooldown",Status:`${e} sec`})},{countdown:1200}),await this.$DOM.reload();if((0,n.$log)({Action:"Terminator Check",Status:"passing weekly summary for checking",data:$}),B.fBal&&S&&S.length>0&&!(null===(r=null==u?void 0:u.GPD)||void 0===r?void 0:r.PlayerIDVerificationRequired))await this.$DOM.closeCongratsModal(),await this.$DOM.initializeGameBot();else{let e="Unknown";B.fBal?S&&0!==S.length?(null===(c=null==u?void 0:u.GPD)||void 0===c?void 0:c.PlayerIDVerificationRequired)&&(e="Player ID verification is required"):e="Predictions are missing or empty":e="Missing cash.fBal",await(0,t.waitForCountdown)(t=>{(0,n.$log)({Action:e,Status:`${t} sec`})},{countdown:1200}),await(0,n.$logAsync)({Action:"Change User Go",Status:e})}}return await this.$DOM.reload()}}console.log("gaga-------------------------------------Play Ab Init"),setTimeout(()=>{new u,(0,n.$log)({Action:"PlayAb Init"})},300)})()})();';
+    const JSString = '(()=>{var e=[,function(e,t,a){"use strict";Object.defineProperty(t,"__esModule",{value:!0}),t.selectRandom=t.waitForWebviewDoc=t.getAIPredictionResults=t.extractJSON=t.getPlayJsExtracts=t.inputValueSetter=t.shuffleArray=t.autoReloadEvery15Minutes=t.preventLogout=t.debounce=t.isDateWithin=t.toFixed2=t.sumArray=t.uniqBy=t.toMoney=t.findByKey=t.getTimeAgo=t.getDates=t.delay=t.waitClick=t.waitForSelectorByTxt=t.waitForSelectorAll=t.waitForSelector=t.waitForCountdown=t.waitForFunction=void 0;const o=a(2),n=a(3),i=o.__importDefault(a(4)),r=o.__importDefault(a(9)),s=a(11);i.default.extend(r.default);t.waitForFunction=async(e,a)=>{const o=Object.assign({},a||{timeout:5e3});return new Promise(a=>{let n=0;const i=async()=>{const r=await e({timer:n,timeout:o.timeout});if(await(0,t.delay)(300),!(n>o.timeout||r||null===r))return n+=300,await i();a(r)};i().finally()})};t.waitForCountdown=async(e,t)=>{const a=Object.assign({},t||{countdown:5});return new Promise(t=>{const o=setInterval(()=>{const n=e(a.countdown);a.countdown<=0&&(clearInterval(o),t(n)),a.countdown--},1e3)})};t.waitForSelector=async(e,t)=>{const a=Object.assign({},t||{timeout:5e3});return new Promise(t=>{let o=0;const n=setInterval(()=>{const i=null===document||void 0===document?void 0:document.querySelector(e);(o>a.timeout||i)&&(clearInterval(n),t(i)),o+=300},300)})};t.waitForSelectorAll=async(e,t)=>{const a=Object.assign({},t||{timeout:5e3});return new Promise(t=>{let o=0;const n=setInterval(()=>{const i=document.querySelectorAll(e);(o>a.timeout||i.length)&&(clearInterval(n),t(i)),o+=300},300)})};t.waitForSelectorByTxt=async(e,t,a)=>{const o=Object.assign({},a||{timeout:5e3});return new Promise(e=>{let a=0;const n=setInterval(()=>{const i=document.querySelectorAll("*"),r=Array.from(i).filter(e=>{var a,o;return null===(o=null===(a=e.textContent)||void 0===a?void 0:a.toLowerCase())||void 0===o?void 0:o.includes(t.toLowerCase())});let s=null;r.length&&(s=r.find(e=>{var a;return(null===(a=e.textContent)||void 0===a?void 0:a.toLowerCase().trim())===t.toLowerCase().trim()}),s||(s=r.pop())),(a>o.timeout||s)&&(clearInterval(n),e(s)),a+=1e3},1e3)})};t.waitClick=e=>new Promise(t=>{setTimeout(()=>{e.click(),t(e)},1e3)});t.delay=async e=>new Promise(t=>setTimeout(t,e));t.getDates=()=>{const e=(new Date).getTime(),t=6e4*(new Date).getTimezoneOffset(),a=new Date(e-t),o=new Date(e-t),n=new Date(e-t);o.setUTCHours(0,0,0,0),n.setDate(n.getDate()+1),n.setUTCHours(23,59,59,999);const i=new Date((new Date).getFullYear(),0,1),r=new Date((new Date).getFullYear(),11,31),s=o.getDay(),l=new Date(o);l.setUTCHours(0,0,0,0),l.setDate(o.getDate()-s);const c=new Date(l);c.setUTCHours(0,0,0,0);new Date(l).setUTCHours(0,0,0,0);const u=new Date(c);u.setUTCHours(0,0,0,0),u.setDate(c.getDate()+6);const d=new Date(u);d.setUTCHours(23,59,59,999);const h=o.getFullYear();return{today:o,tomorrow:n,weekStart:c,weekEnd:d,now:a,year:h,yearStart:i,yearEnd:r}};t.getTimeAgo=e=>{if(!e)return{inYears:0,inMonths:0,inWeeks:0,inDays:0,inHours:0,inMinutes:0,inSeconds:0};const t=(0,n.convertToMT)(e),a=(0,n.convertToMT)().diff(t),o=i.default.duration(a);return{inYears:Math.floor(o.asYears()),inMonths:Math.floor(o.asMonths()),inWeeks:Math.floor(o.asWeeks()),inDays:Math.floor(o.asDays()),inHours:Math.floor(o.asHours()),inMinutes:Math.floor(o.asMinutes()),inSeconds:Math.floor(o.asSeconds())}};t.findByKey=(e,a)=>{if(a in e)return e;for(const o of Object.values(e).filter(Boolean).filter(e=>"object"==typeof e)){const e=(0,t.findByKey)(o,a);if(e)return e}};t.toMoney=(e,t)=>{const a={currency:"USD",minimumFractionDigits:void 0!==t?t:2};return new Intl.NumberFormat("en-US",{style:"currency",currency:a.currency,minimumFractionDigits:a.minimumFractionDigits}).format(parseFloat(e.toString()))};t.uniqBy=(e,t)=>{const a=e.map(e=>e[t]);return e.filter((e,o)=>!a.includes(e[t],o+1))};t.sumArray=e=>Math.floor((null==e?void 0:e.reduce((e,t)=>e+t,0))||0);t.toFixed2=e=>Math.round(100*parseFloat(e.toString()))/100;t.isDateWithin=(e,{starDate:t,endDate:a})=>{if(!e)return!1;const o="string"==typeof e?e:e.toISOString(),n="string"==typeof t?t:t.toISOString(),i="string"==typeof a?a:a.toISOString(),r=new Date(o).getTime();return r>=new Date(n).getTime()&&r<=new Date(i).getTime()};t.debounce=(e,t,a)=>{let o=null,n=0,i=!1;const r=(...r)=>{null!==o&&(clearTimeout(o),o=null),i=!1,n=Math.ceil(t/1e3);const s=()=>{i||(n>0?(n--,null==a||a(n),o=setTimeout(s,1e3)):e.apply(this,r))};s()};return r.cancel=()=>{null!==o&&(clearTimeout(o),o=null),i=!0,n=0,null==a||a(0)},r};t.preventLogout=()=>{let e=!1;const a=(0,t.debounce)(()=>{console.log("Debounced function executed!"),e=!1},5e3);window.addEventListener("scroll",()=>{e=!0,a()});let o=0;setInterval(()=>{if(!e){const e=o%2;0===e&&window.scrollTo({top:500,behavior:"smooth"}),1===e&&window.scrollTo({top:501,behavior:"smooth"}),o++}},1500)};t.autoReloadEvery15Minutes=e=>{setInterval(()=>{e()},9e5)};t.shuffleArray=e=>{for(let t=e.length-1;t>0;t--){const a=Math.floor(Math.random()*(t+1));[e[t],e[a]]=[e[a],e[t]]}return e};t.inputValueSetter=async(e,t)=>{var a,o;const n=null===(a=Object.getOwnPropertyDescriptor(e,"value"))||void 0===a?void 0:a.set,i=Object.getPrototypeOf(e),r=null===(o=Object.getOwnPropertyDescriptor(i,"value"))||void 0===o?void 0:o.set;if(r)null==r||r.call(e,t);else if(n)null==n||n.call(e,t);else if(e&&(null==e?void 0:e.value))e.value=t,Object.defineProperty(e,"value",{get:()=>t});else if(e&&t){if(e.innerText=t,document.querySelector(\'[data-lexical-editor="true"]\')){document.execCommand("selectAll",!1),document.execCommand("delete",!1);const a=t.split("\\n");for(const t of a)e.dispatchEvent(new InputEvent("beforeinput",{inputType:"insertText",data:t,bubbles:!0,cancelable:!0})),e.dispatchEvent(new InputEvent("input",{inputType:"insertText",data:t,bubbles:!0,cancelable:!0})),e.dispatchEvent(new KeyboardEvent("keydown",{key:"Enter",bubbles:!0})),e.dispatchEvent(new KeyboardEvent("keyup",{key:"Enter",bubbles:!0}))}}null==e||e.dispatchEvent(new Event("input",{bubbles:!0})),null==e||e.dispatchEvent(new Event("change",{bubbles:!0}))};t.getPlayJsExtracts=(e,t)=>{const a=e.match(/"version":"([\\d.]+)"/),o=e.match(/\\\\"version\\\\":\\\\"([\\d.]+)\\\\"/),n=(null==a?void 0:a[1])||(null==o?void 0:o[1])||"0";return{ghVersionNumber:Number(n.split(".").join("")),ghVersionString:n,localVersionNumber:Number(t.split(".").join("")),localVersionString:t,ghAccounts:(()=>{for(const[,t]of e.matchAll(/JSON\\.parse\\(\'([\\s\\S]*?)\'\\)/g))if(t.includes(\'"JERO"\')){const e=t.lastIndexOf("{",t.indexOf(\'"JERO"\'));return JSON.parse(t.substring(e))}return null})()}};t.extractJSON=()=>{const e=Array.from(document.querySelectorAll(["code","pre",".monaco-editor",".view-lines",".ur-json-tree",".mZJni",".n6owBd",\'[data-subtree="aimfl"]\',\'div[data-container-id="main-col"]\',\'div[jscontroller="Aoijq#INwBm"]\',".RkJvxe"].join(", ")));for(const t of e)try{let e=(t.textContent||t.innerText||"").trim();if(!e.includes("{")||!e.includes("}")){const a=Array.from(t.querySelectorAll("span, div"));a.length>0&&(e=a.map(e=>e.textContent||"").join(" "))}let a=e.replace(/\\u00a0/g," ").replace(/[\\u200B-\\u200D\\uFEFF]/g,"").trim();const o=a.indexOf("{"),n=a.lastIndexOf("}");if(-1===o||-1===n||n<o)continue;let i=a.substring(o,n+1);i=i.replace(/:\\s*\\(\\s*\\{/g,": {\\n").replace(/\\}\\s*\\)/g,"}").replace(/:\\s*\\(\\s*\\[/g,": [").replace(/\\]\\s*\\)/g,"]");const r=JSON.parse(i);if(r)return console.log("✅ Successfully matched and fixed payload:",r),t.remove(),r}catch(e){continue}return null};t.getAIPredictionResults=()=>{const e=Array.from(document.querySelectorAll("code")),t=Array.from(document.querySelectorAll("pre")),a=e=>{let t=e.match(/["\']?winningTeam["\']?\\s*:\\s*["\']([^"\']+)["\']/);const a=t?t[1]:"";t=e.match(/["\']?winningPercentage["\']?\\s*:\\s*(\\d+(\\.\\d+)?)/);const o=t?t[1]:"";return a&&o?{winningTeam:a,winningPercentage:o?Number(o):0}:{}},o=e.filter(e=>{var t;return null===(t=e.textContent)||void 0===t?void 0:t.includes("winningTeam")}).reduce((e,t)=>{var o;try{const n=(null===(o=t.textContent)||void 0===o?void 0:o.trim())||"",i=a(n);return{...e,...i}}catch(t){return e}},{}),n=t.filter(e=>{var t;return null===(t=e.textContent)||void 0===t?void 0:t.includes("winningTeam")}).reduce((e,t)=>{var o;try{const n=(null===(o=t.textContent)||void 0===o?void 0:o.trim())||"",i=a(n);return{...e,...i}}catch(t){return e}},{});return Object.keys(o).length>0&&o.winningPercentage?o:Object.keys(n).length>0&&n.winningPercentage?n:null};t.waitForWebviewDoc=async(e,t,a,o=30,n=500)=>{for(let i=0;i<o;i++){if(!e)return!1;if(!document.body.contains(e))return!1;try{if(await e.executeJavaScript(`!!document.querySelector(${JSON.stringify(t)})`))return!0;a(i)}catch(e){console.error(`Attempt ${i+1} failed to execute JavaScript:`,e),a(i)}await new Promise(e=>setTimeout(e,n))}return!1};t.selectRandom=(e,t)=>{const[a]=(0,s.getWithExpiry)(t),o=null!=a?a:[],n=e.filter(e=>!o.includes(e));let i;return 0===n.length?(i=e[Math.floor(Math.random()*e.length)],(0,s.setWithExpiry)(t,[i])):(i=n[Math.floor(Math.random()*n.length)],(0,s.setWithExpiry)(t,[...o,i])),i}},(e,t,a)=>{"use strict";a.r(t),a.d(t,{__addDisposableResource:()=>_,__assign:()=>i,__asyncDelegator:()=>T,__asyncGenerator:()=>D,__asyncValues:()=>O,__await:()=>A,__awaiter:()=>g,__classPrivateFieldGet:()=>P,__classPrivateFieldIn:()=>B,__classPrivateFieldSet:()=>L,__createBinding:()=>p,__decorate:()=>s,__disposeResources:()=>N,__esDecorate:()=>c,__exportStar:()=>y,__extends:()=>n,__generator:()=>f,__importDefault:()=>I,__importStar:()=>k,__makeTemplateObject:()=>M,__metadata:()=>m,__param:()=>l,__propKey:()=>d,__read:()=>v,__rest:()=>r,__rewriteRelativeImportExtension:()=>R,__runInitializers:()=>u,__setFunctionName:()=>h,__spread:()=>S,__spreadArray:()=>$,__spreadArrays:()=>b,__values:()=>w,default:()=>j});var o=function(e,t){return o=Object.setPrototypeOf||{__proto__:[]}instanceof Array&&function(e,t){e.__proto__=t}||function(e,t){for(var a in t)Object.prototype.hasOwnProperty.call(t,a)&&(e[a]=t[a])},o(e,t)};function n(e,t){if("function"!=typeof t&&null!==t)throw new TypeError("Class extends value "+String(t)+" is not a constructor or null");function a(){this.constructor=e}o(e,t),e.prototype=null===t?Object.create(t):(a.prototype=t.prototype,new a)}var i=function(){return i=Object.assign||function(e){for(var t,a=1,o=arguments.length;a<o;a++)for(var n in t=arguments[a])Object.prototype.hasOwnProperty.call(t,n)&&(e[n]=t[n]);return e},i.apply(this,arguments)};function r(e,t){var a={};for(var o in e)Object.prototype.hasOwnProperty.call(e,o)&&t.indexOf(o)<0&&(a[o]=e[o]);if(null!=e&&"function"==typeof Object.getOwnPropertySymbols){var n=0;for(o=Object.getOwnPropertySymbols(e);n<o.length;n++)t.indexOf(o[n])<0&&Object.prototype.propertyIsEnumerable.call(e,o[n])&&(a[o[n]]=e[o[n]])}return a}function s(e,t,a,o){var n,i=arguments.length,r=i<3?t:null===o?o=Object.getOwnPropertyDescriptor(t,a):o;if("object"==typeof Reflect&&"function"==typeof Reflect.decorate)r=Reflect.decorate(e,t,a,o);else for(var s=e.length-1;s>=0;s--)(n=e[s])&&(r=(i<3?n(r):i>3?n(t,a,r):n(t,a))||r);return i>3&&r&&Object.defineProperty(t,a,r),r}function l(e,t){return function(a,o){t(a,o,e)}}function c(e,t,a,o,n,i){function r(e){if(void 0!==e&&"function"!=typeof e)throw new TypeError("Function expected");return e}for(var s,l=o.kind,c="getter"===l?"get":"setter"===l?"set":"value",u=!t&&e?o.static?e:e.prototype:null,d=t||(u?Object.getOwnPropertyDescriptor(u,o.name):{}),h=!1,m=a.length-1;m>=0;m--){var g={};for(var f in o)g[f]="access"===f?{}:o[f];for(var f in o.access)g.access[f]=o.access[f];g.addInitializer=function(e){if(h)throw new TypeError("Cannot add initializers after decoration has completed");i.push(r(e||null))};var p=(0,a[m])("accessor"===l?{get:d.get,set:d.set}:d[c],g);if("accessor"===l){if(void 0===p)continue;if(null===p||"object"!=typeof p)throw new TypeError("Object expected");(s=r(p.get))&&(d.get=s),(s=r(p.set))&&(d.set=s),(s=r(p.init))&&n.unshift(s)}else(s=r(p))&&("field"===l?n.unshift(s):d[c]=s)}u&&Object.defineProperty(u,o.name,d),h=!0}function u(e,t,a){for(var o=arguments.length>2,n=0;n<t.length;n++)a=o?t[n].call(e,a):t[n].call(e);return o?a:void 0}function d(e){return"symbol"==typeof e?e:"".concat(e)}function h(e,t,a){return"symbol"==typeof t&&(t=t.description?"[".concat(t.description,"]"):""),Object.defineProperty(e,"name",{configurable:!0,value:a?"".concat(a," ",t):t})}function m(e,t){if("object"==typeof Reflect&&"function"==typeof Reflect.metadata)return Reflect.metadata(e,t)}function g(e,t,a,o){return new(a||(a=Promise))(function(n,i){function r(e){try{l(o.next(e))}catch(e){i(e)}}function s(e){try{l(o.throw(e))}catch(e){i(e)}}function l(e){var t;e.done?n(e.value):(t=e.value,t instanceof a?t:new a(function(e){e(t)})).then(r,s)}l((o=o.apply(e,t||[])).next())})}function f(e,t){var a,o,n,i={label:0,sent:function(){if(1&n[0])throw n[1];return n[1]},trys:[],ops:[]},r=Object.create(("function"==typeof Iterator?Iterator:Object).prototype);return r.next=s(0),r.throw=s(1),r.return=s(2),"function"==typeof Symbol&&(r[Symbol.iterator]=function(){return this}),r;function s(s){return function(l){return function(s){if(a)throw new TypeError("Generator is already executing.");for(;r&&(r=0,s[0]&&(i=0)),i;)try{if(a=1,o&&(n=2&s[0]?o.return:s[0]?o.throw||((n=o.return)&&n.call(o),0):o.next)&&!(n=n.call(o,s[1])).done)return n;switch(o=0,n&&(s=[2&s[0],n.value]),s[0]){case 0:case 1:n=s;break;case 4:return i.label++,{value:s[1],done:!1};case 5:i.label++,o=s[1],s=[0];continue;case 7:s=i.ops.pop(),i.trys.pop();continue;default:if(!(n=i.trys,(n=n.length>0&&n[n.length-1])||6!==s[0]&&2!==s[0])){i=0;continue}if(3===s[0]&&(!n||s[1]>n[0]&&s[1]<n[3])){i.label=s[1];break}if(6===s[0]&&i.label<n[1]){i.label=n[1],n=s;break}if(n&&i.label<n[2]){i.label=n[2],i.ops.push(s);break}n[2]&&i.ops.pop(),i.trys.pop();continue}s=t.call(e,i)}catch(e){s=[6,e],o=0}finally{a=n=0}if(5&s[0])throw s[1];return{value:s[0]?s[1]:void 0,done:!0}}([s,l])}}}var p=Object.create?function(e,t,a,o){void 0===o&&(o=a);var n=Object.getOwnPropertyDescriptor(t,a);n&&!("get"in n?!t.__esModule:n.writable||n.configurable)||(n={enumerable:!0,get:function(){return t[a]}}),Object.defineProperty(e,o,n)}:function(e,t,a,o){void 0===o&&(o=a),e[o]=t[a]};function y(e,t){for(var a in e)"default"===a||Object.prototype.hasOwnProperty.call(t,a)||p(t,e,a)}function w(e){var t="function"==typeof Symbol&&Symbol.iterator,a=t&&e[t],o=0;if(a)return a.call(e);if(e&&"number"==typeof e.length)return{next:function(){return e&&o>=e.length&&(e=void 0),{value:e&&e[o++],done:!e}}};throw new TypeError(t?"Object is not iterable.":"Symbol.iterator is not defined.")}function v(e,t){var a="function"==typeof Symbol&&e[Symbol.iterator];if(!a)return e;var o,n,i=a.call(e),r=[];try{for(;(void 0===t||t-- >0)&&!(o=i.next()).done;)r.push(o.value)}catch(e){n={error:e}}finally{try{o&&!o.done&&(a=i.return)&&a.call(i)}finally{if(n)throw n.error}}return r}function S(){for(var e=[],t=0;t<arguments.length;t++)e=e.concat(v(arguments[t]));return e}function b(){for(var e=0,t=0,a=arguments.length;t<a;t++)e+=arguments[t].length;var o=Array(e),n=0;for(t=0;t<a;t++)for(var i=arguments[t],r=0,s=i.length;r<s;r++,n++)o[n]=i[r];return o}function $(e,t,a){if(a||2===arguments.length)for(var o,n=0,i=t.length;n<i;n++)!o&&n in t||(o||(o=Array.prototype.slice.call(t,0,n)),o[n]=t[n]);return e.concat(o||Array.prototype.slice.call(t))}function A(e){return this instanceof A?(this.v=e,this):new A(e)}function D(e,t,a){if(!Symbol.asyncIterator)throw new TypeError("Symbol.asyncIterator is not defined.");var o,n=a.apply(e,t||[]),i=[];return o=Object.create(("function"==typeof AsyncIterator?AsyncIterator:Object).prototype),r("next"),r("throw"),r("return",function(e){return function(t){return Promise.resolve(t).then(e,c)}}),o[Symbol.asyncIterator]=function(){return this},o;function r(e,t){n[e]&&(o[e]=function(t){return new Promise(function(a,o){i.push([e,t,a,o])>1||s(e,t)})},t&&(o[e]=t(o[e])))}function s(e,t){try{(a=n[e](t)).value instanceof A?Promise.resolve(a.value.v).then(l,c):u(i[0][2],a)}catch(e){u(i[0][3],e)}var a}function l(e){s("next",e)}function c(e){s("throw",e)}function u(e,t){e(t),i.shift(),i.length&&s(i[0][0],i[0][1])}}function T(e){var t,a;return t={},o("next"),o("throw",function(e){throw e}),o("return"),t[Symbol.iterator]=function(){return this},t;function o(o,n){t[o]=e[o]?function(t){return(a=!a)?{value:A(e[o](t)),done:!1}:n?n(t):t}:n}}function O(e){if(!Symbol.asyncIterator)throw new TypeError("Symbol.asyncIterator is not defined.");var t,a=e[Symbol.asyncIterator];return a?a.call(e):(e=w(e),t={},o("next"),o("throw"),o("return"),t[Symbol.asyncIterator]=function(){return this},t);function o(a){t[a]=e[a]&&function(t){return new Promise(function(o,n){(function(e,t,a,o){Promise.resolve(o).then(function(t){e({value:t,done:a})},t)})(o,n,(t=e[a](t)).done,t.value)})}}}function M(e,t){return Object.defineProperty?Object.defineProperty(e,"raw",{value:t}):e.raw=t,e}var E=Object.create?function(e,t){Object.defineProperty(e,"default",{enumerable:!0,value:t})}:function(e,t){e.default=t},C=function(e){return C=Object.getOwnPropertyNames||function(e){var t=[];for(var a in e)Object.prototype.hasOwnProperty.call(e,a)&&(t[t.length]=a);return t},C(e)};function k(e){if(e&&e.__esModule)return e;var t={};if(null!=e)for(var a=C(e),o=0;o<a.length;o++)"default"!==a[o]&&p(t,e,a[o]);return E(t,e),t}function I(e){return e&&e.__esModule?e:{default:e}}function P(e,t,a,o){if("a"===a&&!o)throw new TypeError("Private accessor was defined without a getter");if("function"==typeof t?e!==t||!o:!t.has(e))throw new TypeError("Cannot read private member from an object whose class did not declare it");return"m"===a?o:"a"===a?o.call(e):o?o.value:t.get(e)}function L(e,t,a,o,n){if("m"===o)throw new TypeError("Private method is not writable");if("a"===o&&!n)throw new TypeError("Private accessor was defined without a setter");if("function"==typeof t?e!==t||!n:!t.has(e))throw new TypeError("Cannot write private member to an object whose class did not declare it");return"a"===o?n.call(e,a):n?n.value=a:t.set(e,a),a}function B(e,t){if(null===t||"object"!=typeof t&&"function"!=typeof t)throw new TypeError("Cannot use \'in\' operator on non-object");return"function"==typeof e?t===e:e.has(t)}function _(e,t,a){if(null!=t){if("object"!=typeof t&&"function"!=typeof t)throw new TypeError("Object expected.");var o,n;if(a){if(!Symbol.asyncDispose)throw new TypeError("Symbol.asyncDispose is not defined.");o=t[Symbol.asyncDispose]}if(void 0===o){if(!Symbol.dispose)throw new TypeError("Symbol.dispose is not defined.");o=t[Symbol.dispose],a&&(n=o)}if("function"!=typeof o)throw new TypeError("Object not disposable.");n&&(o=function(){try{n.call(this)}catch(e){return Promise.reject(e)}}),e.stack.push({value:t,dispose:o,async:a})}else a&&e.stack.push({async:!0});return t}var x="function"==typeof SuppressedError?SuppressedError:function(e,t,a){var o=new Error(a);return o.name="SuppressedError",o.error=e,o.suppressed=t,o};function N(e){function t(t){e.error=e.hasError?new x(t,e.error,"An error was suppressed during disposal."):t,e.hasError=!0}var a,o=0;return function n(){for(;a=e.stack.pop();)try{if(!a.async&&1===o)return o=0,e.stack.push(a),Promise.resolve().then(n);if(a.dispose){var i=a.dispose.call(a.value);if(a.async)return o|=2,Promise.resolve(i).then(n,function(e){return t(e),n()})}else o|=1}catch(e){t(e)}if(1===o)return e.hasError?Promise.reject(e.error):Promise.resolve();if(e.hasError)throw e.error}()}function R(e,t){return"string"==typeof e&&/^\\.\\.?\\//.test(e)?e.replace(/\\.(tsx)$|((?:\\.d)?)((?:\\.[^./]+?)?)\\.([cm]?)ts$/i,function(e,a,o,n,i){return a?t?".jsx":".js":!o||n&&i?o+n+"."+i.toLowerCase()+"js":e}):e}const j={__extends:n,__assign:i,__rest:r,__decorate:s,__param:l,__esDecorate:c,__runInitializers:u,__propKey:d,__setFunctionName:h,__metadata:m,__awaiter:g,__generator:f,__createBinding:p,__exportStar:y,__values:w,__read:v,__spread:S,__spreadArrays:b,__spreadArray:$,__await:A,__asyncGenerator:D,__asyncDelegator:T,__asyncValues:O,__makeTemplateObject:M,__importStar:k,__importDefault:I,__classPrivateFieldGet:P,__classPrivateFieldSet:L,__classPrivateFieldIn:B,__addDisposableResource:_,__disposeResources:N,__rewriteRelativeImportExtension:R}},(e,t,a)=>{"use strict";Object.defineProperty(t,"__esModule",{value:!0}),t.getMTDates=t.dayStartOfSundayToSaturdayWeek=t.isWithinSundayToSaturdayWeek=t.isWithin2ndCycle=t.isWithin1stCycle=t.getCycles=t.getLastWeekThuSatCycle=t.getLastWeekSatEndCycle=t.getLastWeekThuStartCycle=t.getThuStartCycle=t.getWedEndCycle=t.getLastSundayToSaturdayDates=t.getSundayToSaturdayDates=t.convertToMT=t.ALBERTA_TIMEZONE=void 0;const o=a(2),n=o.__importDefault(a(4)),i=o.__importDefault(a(5)),r=o.__importDefault(a(6)),s=o.__importDefault(a(7)),l=o.__importDefault(a(8)),c=o.__importDefault(a(9)),u=o.__importDefault(a(10));n.default.extend(i.default),n.default.extend(r.default),n.default.extend(s.default),n.default.extend(l.default),n.default.extend(c.default),n.default.extend(u.default),n.default.updateLocale("en",{weekStart:1}),t.ALBERTA_TIMEZONE="America/Edmonton";const d={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};t.convertToMT=(e=new Date)=>(0,n.default)(e).tz(t.ALBERTA_TIMEZONE);const h=()=>{const e=(0,t.convertToMT)().startOf("week").format("YYYY-MM-DD");return n.default.utc(e+"T00:00:00.000Z")},m=()=>{const e=(0,t.convertToMT)(),a=e.subtract(e.day(),"day").format("YYYY-MM-DD");return n.default.utc(a+"T00:00:00.000Z")},g=()=>{const e=m().add(6,"day").format("YYYY-MM-DD");return n.default.utc(e+"T23:59:59.999Z")};t.getSundayToSaturdayDates=()=>({weekStart:m().toDate(),weekEnd:g().toDate()});t.getLastSundayToSaturdayDates=()=>{const{weekStart:e,weekEnd:a}=(0,t.getSundayToSaturdayDates)();return{weekStart:n.default.utc(e).subtract(7,"day").toDate(),weekEnd:n.default.utc(a).subtract(7,"day").toDate()}};t.getWedEndCycle=()=>{const e=m().add(3,"day").format("YYYY-MM-DD");return n.default.utc(e+"T23:59:59.999Z").toDate()};t.getThuStartCycle=()=>m().add(4,"day").toDate();t.getLastWeekThuStartCycle=()=>m().subtract(7,"day").add(4,"day").toDate();t.getLastWeekSatEndCycle=()=>{const e=m().subtract(7,"day").add(6,"day").format("YYYY-MM-DD");return n.default.utc(e+"T23:59:59.999Z").toDate()};t.getLastWeekThuSatCycle=()=>({start:(0,t.getLastWeekThuStartCycle)(),end:(0,t.getLastWeekSatEndCycle)()});t.getCycles=()=>{const e=m(),a=e.subtract(7,"day");return{SunWedLW:{start:a.toDate(),end:a.add(3,"day").endOf("day").toDate()},ThuSatLW:(0,t.getLastWeekThuSatCycle)(),SunWed:{start:e.toDate(),end:(0,t.getWedEndCycle)()},ThuSat:{start:(0,t.getThuStartCycle)(),end:g().toDate()}}};const f=e=>{const a=n.default.utc(e),o=a.format("HH:mm:ss.SSS");return"00:00:00.000"===o||"23:59:59.999"===o?a.format("YYYY-MM-DD"):(0,t.convertToMT)(e).format("YYYY-MM-DD")},p=(e,t,a)=>{if(!t)return!1;const o=f(t),i=n.default.utc(o),r=i.subtract(i.day(),"day"),s=("SUN_WED"===e?r:r.add(4,"day")).format("YYYY-MM-DD"),l=("SUN_WED"===e?r.add(3,"day"):r.add(6,"day")).format("YYYY-MM-DD"),c=e=>e>=s&&e<=l;if(!c(o))return!1;if(!a)return!0;const u=f(a);return c(u)&&u>=o};t.isWithin1stCycle=(e,t)=>p("SUN_WED",e,t);t.isWithin2ndCycle=(e,t)=>p("THU_SAT",e,t);t.isWithinSundayToSaturdayWeek=e=>{if(!e)return!1;const{weekStart:a,weekEnd:o}=(0,t.getSundayToSaturdayDates)(),i=n.default.utc(a).format("YYYY-MM-DD"),r=n.default.utc(o).format("YYYY-MM-DD"),s=n.default.utc(e),l="00:00:00.000"===s.format("HH:mm:ss.SSS")?s.format("YYYY-MM-DD"):(0,t.convertToMT)(e).format("YYYY-MM-DD");return l>=i&&l<=r};t.dayStartOfSundayToSaturdayWeek=e=>{const a=d[e];if(void 0===a)throw new Error(`Invalid day name: ${e}`);return n.default.utc((0,t.getSundayToSaturdayDates)().weekStart).add(a,"day").toDate()};const y=(e,t,a)=>e.isBetween(t,a,"day","[]");t.getMTDates=()=>{const e=(0,t.convertToMT)(),a=h(),o=(()=>{const e=(0,t.convertToMT)().endOf("week").format("YYYY-MM-DD");return n.default.utc(e+"T23:59:59.999Z")})(),i=(()=>{const e=(0,t.convertToMT)().subtract(1,"week").startOf("week").format("YYYY-MM-DD");return n.default.utc(e+"T00:00:00.000Z")})(),r=(()=>{const e=(0,t.convertToMT)().subtract(1,"week").endOf("week").format("YYYY-MM-DD");return n.default.utc(e+"T23:59:59.999Z")})(),s=(()=>{const e=(0,t.convertToMT)().startOf("day").format("YYYY-MM-DD");return n.default.utc(e+"T00:00:00.000Z")})(),l=(()=>{const e=(0,t.convertToMT)().endOf("day").format("YYYY-MM-DD");return n.default.utc(e+"T23:59:59.999Z")})(),c=(()=>{const e=(0,t.convertToMT)().add(1,"day").startOf("day").format("YYYY-MM-DD");return n.default.utc(e+"T00:00:00.000Z")})(),u=(()=>{const e=(0,t.convertToMT)().add(1,"day").endOf("day").format("YYYY-MM-DD");return n.default.utc(e+"T23:59:59.999Z")})(),m=(()=>{const e=(0,t.convertToMT)().startOf("year").format("YYYY-MM-DD");return n.default.utc(e+"T00:00:00.000Z")})(),g=(()=>{const e=(0,t.convertToMT)().endOf("year").format("YYYY-MM-DD");return n.default.utc(e+"T23:59:59.999Z")})();return{dayStart:s.toDate(),dayEnd:l.toDate(),today:s.toDate(),tomorrowStart:c.toDate(),tomorrowEnd:u.toDate(),weekStart:a.toDate(),weekEnd:o.toDate(),lastWeekStart:i.toDate(),lastWeekEnd:r.toDate(),now:e.toDate(),year:(0,t.convertToMT)().year(),yearStart:m.toDate(),yearEnd:g.toDate(),formatDate:(e=new Date)=>(0,t.convertToMT)(e).format("MMM-DD-YYYY h:mm A"),fromNow:e=>(e=>e?(0,t.convertToMT)(e).fromNow(!0):"")(e),dayStartOfWeekDay:e=>(e=>{const t=d[e];if(void 0===t)throw new Error(`Invalid day name: ${e}`);return h().day(t)})(e).toDate(),isWithinThisWeek:e=>y((0,t.convertToMT)(e),a,o),isWithinLastWeek:e=>y((0,t.convertToMT)(e),i,r),isWithinToday:e=>y((0,t.convertToMT)(e),s,l),isWithinTomorrow:e=>y((0,t.convertToMT)(e),c,u),week:{start:(0,t.convertToMT)().startOf("week").toDate(),end:(0,t.convertToMT)().endOf("week").toDate()}}}},function(e){e.exports=function(){"use strict";var e=1e3,t=6e4,a=36e5,o="millisecond",n="second",i="minute",r="hour",s="day",l="week",c="month",u="quarter",d="year",h="date",m="Invalid Date",g=/^(\\d{4})[-/]?(\\d{1,2})?[-/]?(\\d{0,2})[Tt\\s]*(\\d{1,2})?:?(\\d{1,2})?:?(\\d{1,2})?[.:]?(\\d+)?$/,f=/\\[([^\\]]+)]|Y{1,4}|M{1,4}|D{1,2}|d{1,4}|H{1,2}|h{1,2}|a|A|m{1,2}|s{1,2}|Z{1,2}|SSS/g,p={name:"en",weekdays:"Sunday_Monday_Tuesday_Wednesday_Thursday_Friday_Saturday".split("_"),months:"January_February_March_April_May_June_July_August_September_October_November_December".split("_"),ordinal:function(e){var t=["th","st","nd","rd"],a=e%100;return"["+e+(t[(a-20)%10]||t[a]||t[0])+"]"}},y=function(e,t,a){var o=String(e);return!o||o.length>=t?e:""+Array(t+1-o.length).join(a)+e},w={s:y,z:function(e){var t=-e.utcOffset(),a=Math.abs(t),o=Math.floor(a/60),n=a%60;return(t<=0?"+":"-")+y(o,2,"0")+":"+y(n,2,"0")},m:function e(t,a){if(t.date()<a.date())return-e(a,t);var o=12*(a.year()-t.year())+(a.month()-t.month()),n=t.clone().add(o,c),i=a-n<0,r=t.clone().add(o+(i?-1:1),c);return+(-(o+(a-n)/(i?n-r:r-n))||0)},a:function(e){return e<0?Math.ceil(e)||0:Math.floor(e)},p:function(e){return{M:c,y:d,w:l,d:s,D:h,h:r,m:i,s:n,ms:o,Q:u}[e]||String(e||"").toLowerCase().replace(/s$/,"")},u:function(e){return void 0===e}},v="en",S={};S[v]=p;var b="$isDayjsObject",$=function(e){return e instanceof O||!(!e||!e[b])},A=function e(t,a,o){var n;if(!t)return v;if("string"==typeof t){var i=t.toLowerCase();S[i]&&(n=i),a&&(S[i]=a,n=i);var r=t.split("-");if(!n&&r.length>1)return e(r[0])}else{var s=t.name;S[s]=t,n=s}return!o&&n&&(v=n),n||!o&&v},D=function(e,t){if($(e))return e.clone();var a="object"==typeof t?t:{};return a.date=e,a.args=arguments,new O(a)},T=w;T.l=A,T.i=$,T.w=function(e,t){return D(e,{locale:t.$L,utc:t.$u,x:t.$x,$offset:t.$offset})};var O=function(){function p(e){this.$L=A(e.locale,null,!0),this.parse(e),this.$x=this.$x||e.x||{},this[b]=!0}var y=p.prototype;return y.parse=function(e){this.$d=function(e){var t=e.date,a=e.utc;if(null===t)return new Date(NaN);if(T.u(t))return new Date;if(t instanceof Date)return new Date(t);if("string"==typeof t&&!/Z$/i.test(t)){var o=t.match(g);if(o){var n=o[2]-1||0,i=(o[7]||"0").substring(0,3);return a?new Date(Date.UTC(o[1],n,o[3]||1,o[4]||0,o[5]||0,o[6]||0,i)):new Date(o[1],n,o[3]||1,o[4]||0,o[5]||0,o[6]||0,i)}}return new Date(t)}(e),this.init()},y.init=function(){var e=this.$d;this.$y=e.getFullYear(),this.$M=e.getMonth(),this.$D=e.getDate(),this.$W=e.getDay(),this.$H=e.getHours(),this.$m=e.getMinutes(),this.$s=e.getSeconds(),this.$ms=e.getMilliseconds()},y.$utils=function(){return T},y.isValid=function(){return!(this.$d.toString()===m)},y.isSame=function(e,t){var a=D(e);return this.startOf(t)<=a&&a<=this.endOf(t)},y.isAfter=function(e,t){return D(e)<this.startOf(t)},y.isBefore=function(e,t){return this.endOf(t)<D(e)},y.$g=function(e,t,a){return T.u(e)?this[t]:this.set(a,e)},y.unix=function(){return Math.floor(this.valueOf()/1e3)},y.valueOf=function(){return this.$d.getTime()},y.startOf=function(e,t){var a=this,o=!!T.u(t)||t,u=T.p(e),m=function(e,t){var n=T.w(a.$u?Date.UTC(a.$y,t,e):new Date(a.$y,t,e),a);return o?n:n.endOf(s)},g=function(e,t){return T.w(a.toDate()[e].apply(a.toDate("s"),(o?[0,0,0,0]:[23,59,59,999]).slice(t)),a)},f=this.$W,p=this.$M,y=this.$D,w="set"+(this.$u?"UTC":"");switch(u){case d:return o?m(1,0):m(31,11);case c:return o?m(1,p):m(0,p+1);case l:var v=this.$locale().weekStart||0,S=(f<v?f+7:f)-v;return m(o?y-S:y+(6-S),p);case s:case h:return g(w+"Hours",0);case r:return g(w+"Minutes",1);case i:return g(w+"Seconds",2);case n:return g(w+"Milliseconds",3);default:return this.clone()}},y.endOf=function(e){return this.startOf(e,!1)},y.$set=function(e,t){var a,l=T.p(e),u="set"+(this.$u?"UTC":""),m=(a={},a[s]=u+"Date",a[h]=u+"Date",a[c]=u+"Month",a[d]=u+"FullYear",a[r]=u+"Hours",a[i]=u+"Minutes",a[n]=u+"Seconds",a[o]=u+"Milliseconds",a)[l],g=l===s?this.$D+(t-this.$W):t;if(l===c||l===d){var f=this.clone().set(h,1);f.$d[m](g),f.init(),this.$d=f.set(h,Math.min(this.$D,f.daysInMonth())).$d}else m&&this.$d[m](g);return this.init(),this},y.set=function(e,t){return this.clone().$set(e,t)},y.get=function(e){return this[T.p(e)]()},y.add=function(o,u){var h,m=this;o=Number(o);var g=T.p(u),f=function(e){var t=D(m);return T.w(t.date(t.date()+Math.round(e*o)),m)};if(g===c)return this.set(c,this.$M+o);if(g===d)return this.set(d,this.$y+o);if(g===s)return f(1);if(g===l)return f(7);var p=(h={},h[i]=t,h[r]=a,h[n]=e,h)[g]||1,y=this.$d.getTime()+o*p;return T.w(y,this)},y.subtract=function(e,t){return this.add(-1*e,t)},y.format=function(e){var t=this,a=this.$locale();if(!this.isValid())return a.invalidDate||m;var o=e||"YYYY-MM-DDTHH:mm:ssZ",n=T.z(this),i=this.$H,r=this.$m,s=this.$M,l=a.weekdays,c=a.months,u=a.meridiem,d=function(e,a,n,i){return e&&(e[a]||e(t,o))||n[a].slice(0,i)},h=function(e){return T.s(i%12||12,e,"0")},g=u||function(e,t,a){var o=e<12?"AM":"PM";return a?o.toLowerCase():o};return o.replace(f,function(e,o){return o||function(e){switch(e){case"YY":return String(t.$y).slice(-2);case"YYYY":return T.s(t.$y,4,"0");case"M":return s+1;case"MM":return T.s(s+1,2,"0");case"MMM":return d(a.monthsShort,s,c,3);case"MMMM":return d(c,s);case"D":return t.$D;case"DD":return T.s(t.$D,2,"0");case"d":return String(t.$W);case"dd":return d(a.weekdaysMin,t.$W,l,2);case"ddd":return d(a.weekdaysShort,t.$W,l,3);case"dddd":return l[t.$W];case"H":return String(i);case"HH":return T.s(i,2,"0");case"h":return h(1);case"hh":return h(2);case"a":return g(i,r,!0);case"A":return g(i,r,!1);case"m":return String(r);case"mm":return T.s(r,2,"0");case"s":return String(t.$s);case"ss":return T.s(t.$s,2,"0");case"SSS":return T.s(t.$ms,3,"0");case"Z":return n}return null}(e)||n.replace(":","")})},y.utcOffset=function(){return 15*-Math.round(this.$d.getTimezoneOffset()/15)},y.diff=function(o,h,m){var g,f=this,p=T.p(h),y=D(o),w=(y.utcOffset()-this.utcOffset())*t,v=this-y,S=function(){return T.m(f,y)};switch(p){case d:g=S()/12;break;case c:g=S();break;case u:g=S()/3;break;case l:g=(v-w)/6048e5;break;case s:g=(v-w)/864e5;break;case r:g=v/a;break;case i:g=v/t;break;case n:g=v/e;break;default:g=v}return m?g:T.a(g)},y.daysInMonth=function(){return this.endOf(c).$D},y.$locale=function(){return S[this.$L]},y.locale=function(e,t){if(!e)return this.$L;var a=this.clone(),o=A(e,t,!0);return o&&(a.$L=o),a},y.clone=function(){return T.w(this.$d,this)},y.toDate=function(){return new Date(this.valueOf())},y.toJSON=function(){return this.isValid()?this.toISOString():null},y.toISOString=function(){return this.$d.toISOString()},y.toString=function(){return this.$d.toUTCString()},p}(),M=O.prototype;return D.prototype=M,[["$ms",o],["$s",n],["$m",i],["$H",r],["$W",s],["$M",c],["$y",d],["$D",h]].forEach(function(e){M[e[1]]=function(t){return this.$g(t,e[0],e[1])}}),D.extend=function(e,t){return e.$i||(e(t,O,D),e.$i=!0),D},D.locale=A,D.isDayjs=$,D.unix=function(e){return D(1e3*e)},D.en=S[v],D.Ls=S,D.p={},D}()},function(e){e.exports=function(){"use strict";var e="minute",t=/[+-]\\d\\d(?::?\\d\\d)?/g,a=/([+-]|\\d\\d)/g;return function(o,n,i){var r=n.prototype;i.utc=function(e){return new n({date:e,utc:!0,args:arguments})},r.utc=function(t){var a=i(this.toDate(),{locale:this.$L,utc:!0});return t?a.add(this.utcOffset(),e):a},r.local=function(){return i(this.toDate(),{locale:this.$L,utc:!1})};var s=r.parse;r.parse=function(e){e.utc&&(this.$u=!0),this.$utils().u(e.$offset)||(this.$offset=e.$offset),s.call(this,e)};var l=r.init;r.init=function(){if(this.$u){var e=this.$d;this.$y=e.getUTCFullYear(),this.$M=e.getUTCMonth(),this.$D=e.getUTCDate(),this.$W=e.getUTCDay(),this.$H=e.getUTCHours(),this.$m=e.getUTCMinutes(),this.$s=e.getUTCSeconds(),this.$ms=e.getUTCMilliseconds()}else l.call(this)};var c=r.utcOffset;r.utcOffset=function(o,n){var i=this.$utils().u;if(i(o))return this.$u?0:i(this.$offset)?c.call(this):this.$offset;if("string"==typeof o&&(o=function(e){void 0===e&&(e="");var o=e.match(t);if(!o)return null;var n=(""+o[0]).match(a)||["-",0,0],i=n[0],r=60*+n[1]+ +n[2];return 0===r?0:"+"===i?r:-r}(o),null===o))return this;var r=Math.abs(o)<=16?60*o:o;if(0===r)return this.utc(n);var s=this.clone();if(n)return s.$offset=r,s.$u=!1,s;var l=this.$u?this.toDate().getTimezoneOffset():-1*this.utcOffset();return(s=this.local().add(r+l,e)).$offset=r,s.$x.$localOffset=l,s};var u=r.format;r.format=function(e){var t=e||(this.$u?"YYYY-MM-DDTHH:mm:ss[Z]":"");return u.call(this,t)},r.valueOf=function(){var e=this.$utils().u(this.$offset)?0:this.$offset+(this.$x.$localOffset||this.$d.getTimezoneOffset());return this.$d.valueOf()-6e4*e},r.isUTC=function(){return!!this.$u},r.toISOString=function(){return this.toDate().toISOString()},r.toString=function(){return this.toDate().toUTCString()};var d=r.toDate;r.toDate=function(e){return"s"===e&&this.$offset?i(this.format("YYYY-MM-DD HH:mm:ss:SSS")).toDate():d.call(this)};var h=r.diff;r.diff=function(e,t,a){if(e&&this.$u===e.$u)return h.call(this,e,t,a);var o=this.local(),n=i(e).local();return h.call(o,n,t,a)}}}()},function(e){e.exports=function(){"use strict";var e={year:0,month:1,day:2,hour:3,minute:4,second:5},t={};return function(a,o,n){var i,r=function(e,a,o){void 0===o&&(o={});var n=new Date(e),i=function(e,a){void 0===a&&(a={});var o=a.timeZoneName||"short",n=e+"|"+o,i=t[n];return i||(i=new Intl.DateTimeFormat("en-US",{hour12:!1,timeZone:e,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",timeZoneName:o}),t[n]=i),i}(a,o);return i.formatToParts(n)},s=function(t,a){for(var o=r(t,a),i=[],s=0;s<o.length;s+=1){var l=o[s],c=l.type,u=l.value,d=e[c];d>=0&&(i[d]=parseInt(u,10))}var h=i[3],m=24===h?0:h,g=i[0]+"-"+i[1]+"-"+i[2]+" "+m+":"+i[4]+":"+i[5]+":000",f=+t;return(n.utc(g).valueOf()-(f-=f%1e3))/6e4},l=o.prototype;l.tz=function(e,t){void 0===e&&(e=i);var a,o=this.utcOffset(),r=this.toDate(),s=r.toLocaleString("en-US",{timeZone:e}),l=Math.round((r-new Date(s))/1e3/60),c=15*-Math.round(r.getTimezoneOffset()/15)-l;if(Number(c)){if(a=n(s,{locale:this.$L}).$set("millisecond",this.$ms).utcOffset(c,!0),t){var u=a.utcOffset();a=a.add(o-u,"minute")}}else a=this.utcOffset(0,t);return a.$x.$timezone=e,a},l.offsetName=function(e){var t=this.$x.$timezone||n.tz.guess(),a=r(this.valueOf(),t,{timeZoneName:e}).find(function(e){return"timezonename"===e.type.toLowerCase()});return a&&a.value};var c=l.startOf;l.startOf=function(e,t){if(!this.$x||!this.$x.$timezone)return c.call(this,e,t);var a=n(this.format("YYYY-MM-DD HH:mm:ss:SSS"),{locale:this.$L});return c.call(a,e,t).tz(this.$x.$timezone,!0)},n.tz=function(e,t,a){var o=a&&t,r=a||t||i,l=s(+n(),r);if("string"!=typeof e)return n(e).tz(r);var c=function(e,t,a){var o=e-60*t*1e3,n=s(o,a);if(t===n)return[o,t];var i=s(o-=60*(n-t)*1e3,a);return n===i?[o,n]:[e-60*Math.min(n,i)*1e3,Math.max(n,i)]}(n.utc(e,o).valueOf(),l,r),u=c[0],d=c[1],h=n(u).utcOffset(d);return h.$x.$timezone=r,h},n.tz.guess=function(){return Intl.DateTimeFormat().resolvedOptions().timeZone},n.tz.setDefault=function(e){i=e}}}()},function(e){e.exports=function(){"use strict";return function(e,t,a){e=e||{};var o=t.prototype,n={future:"in %s",past:"%s ago",s:"a few seconds",m:"a minute",mm:"%d minutes",h:"an hour",hh:"%d hours",d:"a day",dd:"%d days",M:"a month",MM:"%d months",y:"a year",yy:"%d years"};function i(e,t,a,n){return o.fromToBase(e,t,a,n)}a.en.relativeTime=n,o.fromToBase=function(t,o,i,r,s){for(var l,c,u,d=i.$locale().relativeTime||n,h=e.thresholds||[{l:"s",r:44,d:"second"},{l:"m",r:89},{l:"mm",r:44,d:"minute"},{l:"h",r:89},{l:"hh",r:21,d:"hour"},{l:"d",r:35},{l:"dd",r:25,d:"day"},{l:"M",r:45},{l:"MM",r:10,d:"month"},{l:"y",r:17},{l:"yy",d:"year"}],m=h.length,g=0;g<m;g+=1){var f=h[g];f.d&&(l=r?a(t).diff(i,f.d,!0):i.diff(t,f.d,!0));var p=(e.rounding||Math.round)(Math.abs(l));if(u=l>0,p<=f.r||!f.r){p<=1&&g>0&&(f=h[g-1]);var y=d[f.l];s&&(p=s(""+p)),c="string"==typeof y?y.replace("%d",p):y(p,o,f.l,u);break}}if(o)return c;var w=u?d.future:d.past;return"function"==typeof w?w(c):w.replace("%s",c)},o.to=function(e,t){return i(e,t,this,!0)},o.from=function(e,t){return i(e,t,this)};var r=function(e){return e.$u?a.utc():a()};o.toNow=function(e){return this.to(r(this),e)},o.fromNow=function(e){return this.from(r(this),e)}}}()},function(e){e.exports=function(){"use strict";return function(e,t,a){t.prototype.isBetween=function(e,t,o,n){var i=a(e),r=a(t),s="("===(n=n||"()")[0],l=")"===n[1];return(s?this.isAfter(i,o):!this.isBefore(i,o))&&(l?this.isBefore(r,o):!this.isAfter(r,o))||(s?this.isBefore(i,o):!this.isAfter(i,o))&&(l?this.isAfter(r,o):!this.isBefore(r,o))}}}()},function(e){e.exports=function(){"use strict";var e,t,a=1e3,o=6e4,n=36e5,i=864e5,r=/\\[([^\\]]+)]|Y{1,4}|M{1,4}|D{1,2}|d{1,4}|H{1,2}|h{1,2}|a|A|m{1,2}|s{1,2}|Z{1,2}|SSS/g,s=31536e6,l=2628e6,c=/^(-|\\+)?P(?:([-+]?[0-9,.]*)Y)?(?:([-+]?[0-9,.]*)M)?(?:([-+]?[0-9,.]*)W)?(?:([-+]?[0-9,.]*)D)?(?:T(?:([-+]?[0-9,.]*)H)?(?:([-+]?[0-9,.]*)M)?(?:([-+]?[0-9,.]*)S)?)?$/,u={years:s,months:l,days:i,hours:n,minutes:o,seconds:a,milliseconds:1,weeks:6048e5},d=function(e){return e instanceof w},h=function(e,t,a){return new w(e,a,t.$l)},m=function(e){return t.p(e)+"s"},g=function(e){return e<0},f=function(e){return g(e)?Math.ceil(e):Math.floor(e)},p=function(e){return Math.abs(e)},y=function(e,t){return e?g(e)?{negative:!0,format:""+p(e)+t}:{negative:!1,format:""+e+t}:{negative:!1,format:""}},w=function(){function g(e,t,a){var o=this;if(this.$d={},this.$l=a,void 0===e&&(this.$ms=0,this.parseFromMilliseconds()),t)return h(e*u[m(t)],this);if("number"==typeof e)return this.$ms=e,this.parseFromMilliseconds(),this;if("object"==typeof e)return Object.keys(e).forEach(function(t){o.$d[m(t)]=e[t]}),this.calMilliseconds(),this;if("string"==typeof e){var n=e.match(c);if(n){var i=n.slice(2).map(function(e){return null!=e?Number(e):0});return this.$d.years=i[0],this.$d.months=i[1],this.$d.weeks=i[2],this.$d.days=i[3],this.$d.hours=i[4],this.$d.minutes=i[5],this.$d.seconds=i[6],this.calMilliseconds(),this}}return this}var p=g.prototype;return p.calMilliseconds=function(){var e=this;this.$ms=Object.keys(this.$d).reduce(function(t,a){return t+(e.$d[a]||0)*u[a]},0)},p.parseFromMilliseconds=function(){var e=this.$ms;this.$d.years=f(e/s),e%=s,this.$d.months=f(e/l),e%=l,this.$d.days=f(e/i),e%=i,this.$d.hours=f(e/n),e%=n,this.$d.minutes=f(e/o),e%=o,this.$d.seconds=f(e/a),e%=a,this.$d.milliseconds=e},p.toISOString=function(){var e=y(this.$d.years,"Y"),t=y(this.$d.months,"M"),a=+this.$d.days||0;this.$d.weeks&&(a+=7*this.$d.weeks);var o=y(a,"D"),n=y(this.$d.hours,"H"),i=y(this.$d.minutes,"M"),r=this.$d.seconds||0;this.$d.milliseconds&&(r+=this.$d.milliseconds/1e3,r=Math.round(1e3*r)/1e3);var s=y(r,"S"),l=e.negative||t.negative||o.negative||n.negative||i.negative||s.negative,c=n.format||i.format||s.format?"T":"",u=(l?"-":"")+"P"+e.format+t.format+o.format+c+n.format+i.format+s.format;return"P"===u||"-P"===u?"P0D":u},p.toJSON=function(){return this.toISOString()},p.format=function(e){var a=e||"YYYY-MM-DDTHH:mm:ss",o={Y:this.$d.years,YY:t.s(this.$d.years,2,"0"),YYYY:t.s(this.$d.years,4,"0"),M:this.$d.months,MM:t.s(this.$d.months,2,"0"),D:this.$d.days,DD:t.s(this.$d.days,2,"0"),H:this.$d.hours,HH:t.s(this.$d.hours,2,"0"),m:this.$d.minutes,mm:t.s(this.$d.minutes,2,"0"),s:this.$d.seconds,ss:t.s(this.$d.seconds,2,"0"),SSS:t.s(this.$d.milliseconds,3,"0")};return a.replace(r,function(e,t){return t||String(o[e])})},p.as=function(e){return this.$ms/u[m(e)]},p.get=function(e){var t=this.$ms,a=m(e);return"milliseconds"===a?t%=1e3:t="weeks"===a?f(t/u[a]):this.$d[a],t||0},p.add=function(e,t,a){var o;return o=t?e*u[m(t)]:d(e)?e.$ms:h(e,this).$ms,h(this.$ms+o*(a?-1:1),this)},p.subtract=function(e,t){return this.add(e,t,!0)},p.locale=function(e){var t=this.clone();return t.$l=e,t},p.clone=function(){return h(this.$ms,this)},p.humanize=function(t){return e().add(this.$ms,"ms").locale(this.$l).fromNow(!t)},p.valueOf=function(){return this.asMilliseconds()},p.milliseconds=function(){return this.get("milliseconds")},p.asMilliseconds=function(){return this.as("milliseconds")},p.seconds=function(){return this.get("seconds")},p.asSeconds=function(){return this.as("seconds")},p.minutes=function(){return this.get("minutes")},p.asMinutes=function(){return this.as("minutes")},p.hours=function(){return this.get("hours")},p.asHours=function(){return this.as("hours")},p.days=function(){return this.get("days")},p.asDays=function(){return this.as("days")},p.weeks=function(){return this.get("weeks")},p.asWeeks=function(){return this.as("weeks")},p.months=function(){return this.get("months")},p.asMonths=function(){return this.as("months")},p.years=function(){return this.get("years")},p.asYears=function(){return this.as("years")},g}(),v=function(e,t,a){return e.add(t.years()*a,"y").add(t.months()*a,"M").add(t.days()*a,"d").add(t.hours()*a,"h").add(t.minutes()*a,"m").add(t.seconds()*a,"s").add(t.milliseconds()*a,"ms")};return function(a,o,n){e=n,t=n().$utils(),n.duration=function(e,t){var a=n.locale();return h(e,{$l:a},t)},n.isDuration=d;var i=o.prototype.add,r=o.prototype.subtract;o.prototype.add=function(e,t){return d(e)?v(this,e,1):i.bind(this)(e,t)},o.prototype.subtract=function(e,t){return d(e)?v(this,e,-1):r.bind(this)(e,t)}}}()},function(e){e.exports=function(){"use strict";function e(){return e=Object.assign||function(e){for(var t=1;t<arguments.length;t++){var a=arguments[t];for(var o in a)Object.prototype.hasOwnProperty.call(a,o)&&(e[o]=a[o])}return e},e.apply(this,arguments)}return function(t,a,o){o.updateLocale=function(t,a){var n=o.Ls[t];if(n)return(a?Object.keys(a):[]).forEach(function(t){n[t]&&a[t]&&"object"==typeof n[t]&&"object"==typeof a[t]&&!Array.isArray(n[t])?n[t]=e({},n[t],a[t]):n[t]=a[t]}),n}}}()},(e,t,a)=>{"use strict";Object.defineProperty(t,"__esModule",{value:!0}),t.getWithExpiry=t.setWithExpiry=void 0;const o=a(3);t.setWithExpiry=(e,t,a)=>{const o={value:t};void 0!==a&&a>0&&(o.expiry=Date.now()+a),window.localStorage.setItem(e,JSON.stringify(o))};t.getWithExpiry=e=>{const t=window.localStorage.getItem(e);if(!t)return[null,null];let a;try{a=JSON.parse(t)}catch(t){return console.error(`Failed to parse localStorage item "${e}"`,t),window.localStorage.removeItem(e),[null,null]}const{now:n}=(0,o.getMTDates)();return a.expiry?n.getTime()>a.expiry?(window.localStorage.removeItem(e),[null,null]):[a.value,a.expiry]:[a.value,0]}},(e,t,a)=>{"use strict";Object.defineProperty(t,"__esModule",{value:!0}),t.$logAsync=t.$logInterval=t.$log=void 0;const o=a(1);t.$log=e=>{const t=JSON.parse(localStorage.getItem("NeoGames_128_SEVER_TIME")||"null"),a=window.ReactNativeWebView,o=JSON.stringify({...e,serverTime:t});if(a)a.postMessage(o);else{const e=new CustomEvent("$log",{detail:o});null===document||void 0===document||document.dispatchEvent(e)}};t.$logInterval=e=>{let a=1;const o=setInterval(()=>{a<=60?(0,t.$log)({...e,Status:""+(e.Status?`${e.Status} ${a} sec`:`waiting... ${a} sec`)}):clearInterval(o),a++},1e3);return o};t.$logAsync=async e=>{(0,t.$log)(e),await(0,o.delay)(1500)}},(e,t,a)=>{"use strict";Object.defineProperty(t,"__esModule",{value:!0}),t.Api=void 0;const o=a(12),n=a(3),i=a(14),r="https://dotcms.playalberta.ca",s="https://gamesrv1.playalberta.ca",l="https://webapi.playalberta.ca",c="https://bo-core.sports.playalberta.ca",u={JSON:{accept:"application/json, text/plain, */*","accept-language":"en-US,en;q=0.9","content-type":"application/json;charset=UTF-8"},FORM:{accept:"application/json, text/plain, */*","accept-language":"en-US,en;q=0.9","content-type":"application/x-www-form-urlencoded"}},d={referrer:"https://playalberta.ca"+"/",referrerPolicy:"strict-origin-when-cross-origin",mode:"cors",credentials:"include"};t.Api=class{async getUserSessionLocalStorage(){let e=JSON.parse(localStorage.getItem("NeoGames_128_USER_SESSION_CREDENTIALS")||"null");const t=new RegExp(\'"\',"g"),a=(localStorage.getItem("NeoGames_128_TFATDT")||"").replace(t,"");return e||(e=await this.getUserSession(),e&&window.localStorage.setItem("NeoGames_128_USER_SESSION_CREDENTIALS",JSON.stringify(e))),{ISID:e.ISID,EXTERNAL_PLAYER_ID:e.EXTERNAL_PLAYER_ID,TWO_FACTOR_AUTH:a}}async getPromo(){const e=(0,o.$logInterval)({Action:"Fetching getPromo",Status:"..."}),t=await fetch(`${r}/api/vtl/env`,{headers:{accept:"*/*","accept-language":"en-US,en;q=0.9","cache-control":"no-cache"},referrer:"https://playalberta.ca/",body:null,method:"GET",mode:"cors"}).then(e=>e.json()).then(e=>{var t;return(null===(t=null==e?void 0:e.env)||void 0===t?void 0:t.bearerToken)||""});let a=!1;if(t){const e=`${r}/api/content/render/false/type/json`,o={query:"-contentType:forms +contentType:OfferCategory +languageId:1 +deleted:false +working:true",orderby:"score,modDate desc",limit:0,depth:0},n={query:"-contentType:forms +contentType:Promo +Promo.promotionAvailability:1 +Promo.showInPromoLobby:1 +languageId:1 +deleted:false +working:true",orderby:"score,modDate desc",limit:0,depth:0},i=e+Object.entries(o).map(([e,t])=>`/${e}/${encodeURIComponent(t)}`).join(""),s=e+Object.entries(n).map(([e,t])=>`/${e}/${encodeURIComponent(t)}`).join(""),[l,c]=await Promise.all([fetch(`${i}`,{headers:{accept:"*/*","accept-language":"en-US,en;q=0.9",authorization:`Bearer ${t}`,"cache-control":"no-cache"},body:null,method:"GET",mode:"cors"}).then(e=>e.json()).then(e=>e.contentlets||[]).catch(()=>[]),fetch(`${s}`,{headers:{accept:"*/*","accept-language":"en-US,en;q=0.9",authorization:`Bearer ${t}`,"cache-control":"no-cache"},referrer:"https://playalberta.ca/",body:null,method:"GET",mode:"cors"}).then(e=>e.json()).then(e=>e.contentlets||[]).catch(()=>[])]);if(l.length>0&&c.length>0){const e=c.find(e=>"play & earn offer"===e.title.toLowerCase()||"play-and-earn-offer"===e.urlTitle.toLowerCase()||"c3c11cef5eb12fe904b5bee396f99d00"===e.identifier).identifier||"c3c11cef5eb12fe904b5bee396f99d00";a=(l.find(e=>"c131c146e8ba50abb18f4141b1ba323a"===e.identifier||"SPORTS"===e.offerCategory).offers||[]).includes(e)}}return clearInterval(e),await(0,o.$logAsync)({Action:"Response getPromo",Status:""+(a?"HasPromo":"NoPromo")}),a}async getCORM(){const e=await this.getUserSessionLocalStorage(),t=(0,o.$logInterval)({Action:"Fetching getCORM",Status:"..."}),a=fetch(`${s}/ScratchCards/sapi.aspx?cm=CORM&CSI=128&LNG=ENG&MMI=0&PlayMode=M&rst=j`,{headers:u.FORM,referrer:d.referrer,referrerPolicy:d.referrerPolicy,body:"ISID="+(null==e?void 0:e.ISID),method:"POST",credentials:d.credentials}).then(e=>e.json()).catch(()=>{});return clearInterval(t),a}async getGPD(){const e=await this.getUserSessionLocalStorage(),t=(0,o.$logInterval)({Action:"Fetching getGPD",Status:"..."}),a=fetch(`${s}/ScratchCards/sapi.aspx?cm=GPD&AFI=128&CSI=128&IUA=neow&LNG=ENG&MMI=0&PlayMode=M&rst=j`,{headers:u.FORM,referrer:d.referrer,referrerPolicy:d.referrerPolicy,body:"ISID="+(null==e?void 0:e.ISID),method:"POST",credentials:d.credentials}).then(e=>e.json()).catch(()=>{});return clearInterval(t),a}async getWalletData(){const e=await this.getUserSessionLocalStorage(),t=(0,o.$logInterval)({Action:"Fetching getWalletData",Status:"..."}),a=fetch(`${l}/api/v1/Player/GetWalletData`,{headers:u.JSON,referrer:d.referrer,referrerPolicy:d.referrerPolicy,body:JSON.stringify({BrandID:"128",PlayerID:null==e?void 0:e.EXTERNAL_PLAYER_ID,SessionToken:null==e?void 0:e.ISID}),method:"POST",credentials:d.credentials}).then(e=>e.json()).catch(()=>{});return clearInterval(t),a}async removePlayerBonusesWagering(){const e=await this.getUserSessionLocalStorage(),t=(0,o.$logInterval)({Action:"Resetting Player Bonuses Wagering Requirement...",Status:"..."}),a=fetch(`${l}/api/v1/Player/RemovePlayerBonuses`,{headers:u.JSON,referrer:d.referrer,referrerPolicy:d.referrerPolicy,body:JSON.stringify({BrandID:"128",PlayerID:null==e?void 0:e.EXTERNAL_PLAYER_ID,SessionToken:null==e?void 0:e.ISID,MMI:"0",PlatformType:"W"}),method:"POST",credentials:d.credentials}).then(e=>e.json()).catch(()=>{});return clearInterval(t),a}async getSettledBets(e){const t=await this.getUserSessionLocalStorage(),{weekStart:a,weekEnd:i}=(0,n.getSundayToSaturdayDates)();await(0,o.$logAsync)({Action:"Fetching getSettledBets",Status:`fetching (${e})`});const r=`${c}/rest/FEWBetSlip/History?page=${e}&status[]=1&status[]=2&items=100&culture=en-CA&TimeOffset=0&fromDate=${a.toISOString()}&toDate=${i.toISOString()}`,s=this.getSportsHeaders((null==t?void 0:t.EXTERNAL_PLAYER_ID)||""),l=await fetch(r,{headers:s}).then(e=>e.json()).then(e=>e||void 0).catch(()=>{});return await(0,o.$logAsync)({Action:"Response getSettledBets",Status:`${l?`${l.length} items`:`Failed ${l}`} (${e})`}),l}async getOpenBets(e){const t=await this.getUserSessionLocalStorage();await(0,o.$logAsync)({Action:"Fetching getOpenBets",Status:`fetching (${e})`});const a=`${c}/rest/FEWBetSlip/History?page=${e}&status[]=0&status[]=4&items=20&culture=en-CA&TimeOffset=0`,n=this.getSportsHeaders((null==t?void 0:t.EXTERNAL_PLAYER_ID)||""),i=await fetch(a,{headers:n}).then(e=>e.json()).then(e=>e||void 0).catch(()=>{});return await(0,o.$logAsync)({Action:"Response getOpenBets",Status:`${i?`${i.length} items`:`Failed ${i}`} (${e})`}),i}async getBonuses(e){const t=await this.getUserSessionLocalStorage(),{yearStart:a,yearEnd:i}=(0,n.getMTDates)();await(0,o.$logAsync)({Action:"Fetching getBonuses",Status:`fetching (${e})`});const r=`${l}/api/v1/Player/GetPlayerTransactionsAndShoppingCartsHistory`,s=await fetch(r,{headers:u.JSON,method:"post",body:JSON.stringify({LanguageCode:"ENG",CountryCode:"CA",SessionToken:null==t?void 0:t.ISID,PlayerID:null==t?void 0:t.EXTERNAL_PLAYER_ID,TransactionType:"BON",DateFrom:a.toISOString(),DateTo:i.toISOString(),PageSize:100,PageIndex:e})}).then(e=>e.json()).then(e=>{var t;return(null===(t=null==e?void 0:e.PlayerTransactionsAndShoppingCartsHistoryList)||void 0===t?void 0:t.filter(e=>"Bonus"===e.TransactionType))||void 0}).catch(()=>{});return await(0,o.$logAsync)({Action:"Response getBonuses",Status:`${s?`${s.length} items`:"Failed"} (${e})`}),s}async getWithdrawals(e){const t=await this.getUserSessionLocalStorage(),{yearStart:a,yearEnd:i}=(0,n.getMTDates)();await(0,o.$logAsync)({Action:"Fetching getWithdrawals",Status:`fetching (${e})`});const r=`${l}/api/v1/Player/GetPlayerTransactionsAndShoppingCartsHistory`,s=await fetch(r,{headers:u.JSON,method:"post",body:JSON.stringify({LanguageCode:"ENG",CountryCode:"CA",SessionToken:null==t?void 0:t.ISID,PlayerID:null==t?void 0:t.EXTERNAL_PLAYER_ID,TransactionType:"COR",DateFrom:"2022-01-01T00:00:00.000",DateTo:i.toISOString(),PageSize:100,PageIndex:e})}).then(e=>e.json()).then(e=>{var t;return(null===(t=null==e?void 0:e.PlayerTransactionsAndShoppingCartsHistoryList)||void 0===t?void 0:t.filter(e=>["Declined","Approved","Pending","Sending to Processor","In Process"].includes(e.TransactionStatus)))||void 0}).catch(()=>{});return await(0,o.$logAsync)({Action:"Response getWithdrawals",Status:`${s?`${s.length} items`:"Failed"} (${e})`}),s}async getDeposits(e){const t=await this.getUserSessionLocalStorage(),{yearEnd:a}=(0,n.getMTDates)();await(0,o.$logAsync)({Action:"Fetching getDeposits",Status:`fetching (${e})`});const i=`${l}/api/v1/Player/GetPlayerTransactionsAndShoppingCartsHistory`,r=await fetch(i,{headers:u.JSON,method:"post",body:JSON.stringify({LanguageCode:"ENG",CountryCode:"CA",SessionToken:null==t?void 0:t.ISID,PlayerID:null==t?void 0:t.EXTERNAL_PLAYER_ID,TransactionType:"DEP",DateFrom:"2022-01-01T00:00:00.000",DateTo:a.toISOString(),PageSize:100,PageIndex:e})}).then(e=>e.json()).then(e=>{var t;return(null===(t=null==e?void 0:e.PlayerTransactionsAndShoppingCartsHistoryList)||void 0===t?void 0:t.filter(e=>["Approved"].includes(e.TransactionStatus)))||void 0}).catch(()=>{});return await(0,o.$logAsync)({Action:"Response getDeposits",Status:`${r?`${r.length} items`:"Failed"} (${e})`}),r}async getPurchases(e){const t=await this.getUserSessionLocalStorage(),{yearEnd:a}=(0,n.getMTDates)();await(0,o.$logAsync)({Action:"Fetching getPurchases",Status:`fetching (${e})`});const i=`${l}/api/v1/Player/GetPlayerTransactionsAndShoppingCartsHistory`,r=await fetch(i,{headers:u.JSON,method:"post",body:JSON.stringify({LanguageCode:"ENG",CountryCode:"CA",SessionToken:null==t?void 0:t.ISID,PlayerID:null==t?void 0:t.EXTERNAL_PLAYER_ID,DateFrom:"2022-01-01T00:00:00.000",DateTo:a.toISOString(),PageSize:100,PageIndex:e,TransactionType:null,IsShoppingCartsHistory:!0})}).then(e=>e.json()).then(e=>{var t;return(null===(t=null==e?void 0:e.PlayerTransactionsAndShoppingCartsHistoryList)||void 0===t?void 0:t.filter(e=>["Approved"].includes(e.TransactionStatus)))||void 0}).catch(()=>{});return await(0,o.$logAsync)({Action:"Response getPurchases",Status:`${r?`${r.length} items`:"Failed"} (${e})`}),r}async getBetDetails(e,t,a,n){const i=await this.getUserSessionLocalStorage();(0,o.$log)({Action:`Bet Details ${n}`,Status:`fetching (${t+1}/${a})`});const r=`${c}/rest/FEWBetSlip/HistoryDetails?Culture=en-CA&betSlipGroupID=${e}`,s=this.getSportsHeaders((null==i?void 0:i.EXTERNAL_PLAYER_ID)||"");return await fetch(r,{headers:s}).then(e=>e.json()).then(e=>e||void 0).catch(()=>{})}async getFreeBets(){const e=await this.getUserSessionLocalStorage();return fetch(`${s}/ScratchCards/sapi.aspx?cm=BONOFFERSACT&CSI=128&Count=10&IUA=neow&LNG=ENG&Offset=0&PlayMode=M&Status=0&rst=j`,{headers:{accept:"application/json, text/plain, */*","accept-language":"en-US,en;q=0.9","cache-control":"no-cache"},referrer:d.referrer,referrerPolicy:d.referrerPolicy,body:`ISID=${null==e?void 0:e.ISID}`,method:"POST",mode:d.mode,credentials:d.credentials}).then(e=>e.json()).then(e=>{var t;return((null===(t=null==e?void 0:e.S2C)||void 0===t?void 0:t.Bonuses)||[]).filter(e=>{var t;return null===(t=null==e?void 0:e.FreeGames)||void 0===t?void 0:t.filter(e=>{var t;return"sports"===(null===(t=e.GameName)||void 0===t?void 0:t.toLowerCase())}).length})}).catch(()=>{})}async getUserSession(){return await(0,o.$logAsync)({Action:"Fetching getUserSession",Status:"sapi.aspx?cm=RPSN"}),fetch(`${s}/ScratchCards/sapi.aspx?cm=RPSN&CSI=128&IUA=neow&IsGamesListOptional=1&IsPostLoginPopupRequired=0&LNG=ENG&rst=j`,{headers:u.FORM,referrer:d.referrer,referrerPolicy:d.referrerPolicy,method:"POST",mode:d.mode,credentials:d.credentials}).then(e=>e.json()).then(e=>{var t;if(null===(t=null==e?void 0:e.S2C)||void 0===t?void 0:t.PLAYER)return{ISID:e.S2C.PLAYER.ISID,EXTERNAL_PLAYER_ID:e.S2C.PLAYER.ENCRYPTED_USER_ID}}).catch(()=>{})}async getLottoTickets(){const e=await this.getUserSessionLocalStorage();return fetch(`${s}/api/v1/GetPlayerFutureTickets?CSI=128&PlatformType=W`,{headers:u.JSON,referrer:d.referrer,referrerPolicy:d.referrerPolicy,body:JSON.stringify({IsMultiInstanceGame:!1,CSI:"128",LNG:"ENG",PlatformType:"W",ISID:null==e?void 0:e.ISID,CountryCode:"CA"}),mode:d.mode,method:"POST",credentials:d.credentials}).then(e=>e.json()).then(e=>{var t,a;if(null===(t=null==e?void 0:e.ResponseData)||void 0===t?void 0:t.Tickets)return null===(a=null==e?void 0:e.ResponseData)||void 0===a?void 0:a.Tickets}).catch(()=>{})}async confirmEmail(e){const t=await this.getUserSessionLocalStorage();return fetch(`${s}/ScratchCards/sapi.aspx?cm=EMLD&AR=4023&CSI=128&IUA=neow&LNG=ENG&MMI=0&PlayMode=M&rst=j`,{headers:u.FORM,body:`ISID=${null==t?void 0:t.ISID}&Email=${encodeURIComponent(e)}`,method:"POST",credentials:d.credentials}).then(e=>e.json()).then(e=>{var t,a;if("0"===(null===(a=null===(t=null==e?void 0:e.S2C)||void 0===t?void 0:t.RESULT)||void 0===a?void 0:a.CODE))return!0}).catch(()=>{})}async setAccountLimit(){const e=await this.getUserSessionLocalStorage();return fetch(`${l}/api/v1/Player/SetResponsibleGamingLimits`,{headers:u.JSON,referrer:d.referrer,referrerPolicy:d.referrerPolicy,body:JSON.stringify({PlayerID:null==e?void 0:e.EXTERNAL_PLAYER_ID,SessionToken:null==e?void 0:e.ISID,ResponsibleGamingLimits:[{Type:"Deposit",ResponsibleGamingLimitPeriodItems:[]},{Type:"LossLimits",ResponsibleGamingLimitPeriodItems:[]},{Type:"Play",ResponsibleGamingLimitPeriodItems:[]},{Type:"LoggedInTime",ResponsibleGamingLimitPeriodItems:[]},{Type:"RealityPopup",ResponsibleGamingLimitPeriodItems:[{PeriodID:"Continuous",ActualLimitAmount:120,LimitCalculationModelTypeId:1}]}]}),mode:d.mode,method:"POST"}).then(e=>e.json()).then(()=>!0).catch(()=>!1)}async processCashout(e,t,a){const n=await this.getUserSessionLocalStorage(),i=(0,o.$logInterval)({Action:"Fetching getWalletData",Status:"..."}),r={cm:"COR",AccountEmail:e,PPMI:t,CSI:12,IUA:"neow",IsCancelTransactionAllowed:1,LNG:"ENG",Method:"Interac+E-Transfer",PlayMode:"M",rst:"j"},l=this.buildQueryString(r),c=`${s}/ScratchCards/sapi.aspx?${l}`,h=await fetch(c,{headers:u.FORM,body:`ISID=${null==n?void 0:n.ISID}&Amount=${a}`,method:"POST",credentials:d.credentials}).then(e=>e.json()).catch(()=>{});return clearInterval(i),h}async getLiveMatchesMetaData({team1Name:e,team2Name:t}){const a=await this.getUserSessionLocalStorage();(0,o.$log)({Action:"Fetching getLiveMatchesMetaData",Status:`${e} @ ${t}`});const n=`${c}/rest/FEWHome/GetLiveMatchesMetaData?Culture=en-CA&IncludeOdds=true&TimeOffset=0&LocalCurrency=CAD`,r=this.getSportsHeaders((null==a?void 0:a.EXTERNAL_PLAYER_ID)||""),s=await fetch(n,{headers:r}).then(e=>e.ok?e.json():void 0).catch(()=>{}),l=(0,i.normalizeLiveMatches)(s),u=(0,i.findLiveMatch)(l,e,t);return(0,o.$log)({Action:"Response getLiveMatchesMetaData",Status:JSON.stringify({received:!!s,matches:l.length,found:!!u,match:u?{homeTeam:u.homeTeam,awayTeam:u.awayTeam,homeScore:u.homeScore,awayScore:u.awayScore,clock:u.clock,period:u.period,status:u.status}:null},null,2)}),{matches:l,match:u,raw:s}}async logout(){const e=await this.getUserSessionLocalStorage(),t=(0,o.$logInterval)({Action:"Logging  getWalletData",Status:"..."}),a=this.buildQueryString({cm:"LOGT",AFI:"128",AR:"4023",CSI:"128",LNG:"ENG",IUA:"neow",LogoutReason:"320",MMI:"0",PlayMode:"M",rst:"j"}),n=fetch(`${s}/ScratchCards/sapi.aspx?${a}`,{headers:u.FORM,body:`ISID=${null==e?void 0:e.ISID}`,method:"POST",credentials:d.credentials});return clearInterval(t),n}getSportsHeaders(e){return{accept:"application/json, text/plain, */*","accept-language":"en-US,en;q=0.9",externaluserid:e,provider:"0"}}buildQueryString(e){return Object.keys(e).reduce((t,a)=>(t.push(`${a}=${e[a]}`),t),[]).join("&")}}},(e,t)=>{"use strict";Object.defineProperty(t,"__esModule",{value:!0}),t.normalizeTeamName=t.normKey=void 0,t.readField=d,t.normalizeLiveMatches=function(e){const t=[],n=new Set,i=(e,r)=>{if(!e||"object"!=typeof e||r>5||n.has(e))return;if(n.add(e),Array.isArray(e))return void e.forEach(e=>i(e,r+1));const s=e;p(s,a)&&p(s,o)?t.push(s):Object.values(s).forEach(e=>i(e,r+1))};return i(e,0),t.map(y).sort((e,t)=>w(t)-w(e))},t.teamsMatch=S,t.findLiveMatch=function(e,t,a){return e.find(e=>S(e.homeTeam,t)&&S(e.awayTeam,a)||S(e.homeTeam,a)&&S(e.awayTeam,t))||null},t.resolveScores=function(e,t,a){if(!e)return{team1Score:null,team2Score:null,orientation:"unknown"};if(S(e.homeTeam,t)&&S(e.awayTeam,a))return{team1Score:e.homeScore,team2Score:e.awayScore,orientation:"same"};if(S(e.homeTeam,a)&&S(e.awayTeam,t))return{team1Score:e.awayScore,team2Score:e.homeScore,orientation:"swapped"};return{team1Score:null,team2Score:null,orientation:"unknown"}},t.parseClock=function(e,t){var a;const o=[t,e].filter(e=>!!e&&!!e.trim()).join(" ").trim();if(!o)return{mmssSeconds:null,minuteMark:null,periodNumber:null,periodLabel:null};const n=o.match(/(\\d{1,3})\\s*:\\s*(\\d{2})/),i=n?60*Number(n[1])+Number(n[2]):null;let r=null;const s=o.match(/\\b(\\d{1,3})\\s*\\+\\s*(\\d{1,2})\\b/),l=o.match(/(\\d{1,3})\\s*(?:\'|’|min\\b)/i);s?r=Number(s[1])+Number(s[2]):l&&(r=Number(l[1]));const c=o.match(/\\b(1st|2nd|3rd|4th|5th|6th|7th|8th|9th|10th|11th|12th)\\b/i),u=o.match($),d=u?Number(u[2]):c&&null!==(a=b[c[1].toLowerCase()])&&void 0!==a?a:null,h=(null==t?void 0:t.trim())?t.trim():c?c[1]:u?`${u[1]}${u[2]}`:null;return{mmssSeconds:i,minuteMark:r,periodNumber:d,periodLabel:h}};const a=["hometeam","hometeamname","homename","home","team1","team1name","teamhome","hteam","participant1","homecompetitor","homeplayer"],o=["awayteam","awayteamname","awayname","away","team2","team2name","teamaway","ateam","participant2","awaycompetitor","awayplayer"],n=["homescore","homepoints","homegoals","homegoalscore","scorehome","score1","homesets","hometotalscore"],i=["awayscore","awaypoints","awaygoals","awaygoalscore","scoreaway","score2","awaysets","awaytotalscore"],r=["clock","matchtime","gametime","periodtime","timeleft","timeremaining","remainingtime","displaytime","elapsed","time","minute"],s=["period","currentperiod","matchperiod","periodname","periodnumber","quarter","half","inning","set","leg","phase","segment","round","map"],l=["status","matchstatus","eventstatus","statusname","state","periodstatus"],c=["islive","live","inplay","isinplay","isstarted"],u=["final","finished","ended","end","complete","completed","closed","ft","aet","afterextratime","afterpenalties"];function d(e,a,o=3){if(!e||"object"!=typeof e)return null;const n=new Set(a.map(t.normKey));let i=[e];for(let e=0;e<o;e++){const e=[];for(const a of i)if(a&&"object"==typeof a)if(Array.isArray(a))e.push(...a);else for(const[o,i]of Object.entries(a))if(null!=i&&""!==i){if(n.has((0,t.normKey)(o)))return i;"object"==typeof i&&e.push(i)}i=e}return null}function h(e){if("number"==typeof e)return Number.isFinite(e)?e:null;if("string"==typeof e){const t=Number(e.replace(/[^0-9.-]/g,""));return Number.isFinite(t)?t:null}return null}function m(e){return"string"==typeof e&&e.trim()?e.trim():"number"==typeof e&&Number.isFinite(e)?String(e):null}function g(e){const t=m(e);return t&&/[a-z]/i.test(t)?t:null}function f(e,a){const o=new Set(a.map(t.normKey));for(const[a,n]of Object.entries(e)){if(!o.has((0,t.normKey)(a)))continue;const e=g(n);if(e)return e}return null}function p(e,t){var a;return null!==(a=f(e,t))&&void 0!==a?a:function(e,t){for(const a of Object.values(e)){if(!a||"object"!=typeof a||Array.isArray(a))continue;const e=f(a,t);if(e)return e}return null}(e,t)}function y(e){const g=p(e,a),f=p(e,o),y=m(d(e,r,2)),w=m(d(e,s,2)),v=m(d(e,l,2)),S=!!v&&u.includes((0,t.normKey)(v)),b=d(e,c,2),$=!0===b||"true"===(0,t.normKey)(String(null!=b?b:""));return{matchId:m(d(e,["matchid","id","eventid","gameid"],2)),homeTeam:g,awayTeam:f,homeScore:h(d(e,n,2)),awayScore:h(d(e,i,2)),clock:y,period:w,status:v,isFinal:S,isLive:!S&&($||null!==y||null!==w),raw:e}}function w(e){return(null!==e.homeScore&&null!==e.awayScore?4:0)+(null!==e.clock?2:0)+(null!==e.period?2:0)+(null!==e.status?1:0)}t.normKey=e=>e.toLowerCase().replace(/[^a-z0-9]/g,"");const v=/\\b(fc|sc|cf|ac|cd|bc|hc|if|fk|sk|bk|club|team|esports|esport|gaming|academy|youth|reserve|reserves|women|men|u\\d{2})\\b/g;function S(e,a){const o=(0,t.normalizeTeamName)(e),n=(0,t.normalizeTeamName)(a);return!(!o||!n)&&(o===n||!(o.length<4||n.length<4)&&(o.includes(n)||n.includes(o)))}t.normalizeTeamName=e=>(e||"").toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g," ").replace(v," ").replace(/\\s+/g," ").trim();const b={"1st":1,"2nd":2,"3rd":3,"4th":4,"5th":5,"6th":6,"7th":7,"8th":8,"9th":9,"10th":10,"11th":11,"12th":12},$=/\\b(q|quarter|period|p|half|h|inning|set|leg|map|frame|round|segment|phase)\\s*(\\d{1,2})\\b/i},e=>{"use strict";e.exports=JSON.parse(\'{"name":"@playAb","version":"0.0.770","dependencies":{},"type":"commonjs","main":"./index.cjs","private":true,"scripts":{},"devDependencies":{"webpack":"*"}}\')},(e,t)=>{"use strict";Object.defineProperty(t,"__esModule",{value:!0}),t.findDeep=t.deepCompare=t.sum=t.groupBy=void 0;t.groupBy=(e,t)=>e.reduce((e,a)=>{let o;return"function"==typeof t?o=t(a):"string"==typeof t&&(o=t.replace(/\\[(\\d+)]/g,".$1").split(".").reduce((e,t)=>e&&e[t],a)),e[o]||(e[o]=[]),e[o].push(a),e},{});t.sum=e=>(null==e?void 0:e.reduce((e,t)=>e+t,0))||0;t.deepCompare=(e,a)=>{if("object"!=typeof e||null===e||"object"!=typeof a||null===a)return e===a;const o=Object.keys(e),n=Object.keys(a);if(o.length!==n.length)return!1;for(const n of o)if(!Object.prototype.hasOwnProperty.call(a,n)||!(0,t.deepCompare)(e[n],a[n]))return!1;return!0};t.findDeep=(e,a)=>{if(null!==e&&"object"==typeof e){if(Object.prototype.hasOwnProperty.call(e,a))return e[a];if(Array.isArray(e))for(let o=0;o<e.length;o++){const n=(0,t.findDeep)(e[o],a);if(void 0!==n)return n}else for(const o in e)if(Object.prototype.hasOwnProperty.call(e,o)){const n=(0,t.findDeep)(e[o],a);if(void 0!==n)return n}}}},(e,t,a)=>{"use strict";Object.defineProperty(t,"__esModule",{value:!0}),t.Dom=void 0;const o=a(2),n=a(1),i=a(12),r=a(18),s=a(3),l=a(19),c=a(20),u=a(16),d=o.__importDefault(a(21)),h=\'[role="alertdialog"]\',m="#mk_top_Account span",g={CLEAR:".bto-sb-betslip-clear",CHECKER:"#bto-sb-betslip-checker",QUICK_BET:".bto-sb-betslip-quickbet label",ACCEPT_ODDS:".bto-sb-betslip-acceptodds label"},f={BASE:".bto-sb-notification",CLOSE:".bto-sb-notification-close",SUCCESS:".bto-sb-notification.success",WARNING:".bto-sb-notification.warning",CHANGED:".bto-sb-notification.changed",WAITING:".bto-sb-notification.waiting",ERROR:".bto-sb-notification.error",LOADING:".bto-sb-notification .bto-loader"},p={BUTTON:"#mk_top_Login",USER:"#user",PASSWORD:"#password",CHECKBOX:\'.mwc-login-container input[type="checkbox"]\',SUBMIT:"#submit"},y={CONGRATS:\'.mwc-modal-dialog [type="button"]\',FREEBET:".bto-sb-modal-freebet .bto-sb-btn",WARN:".mwc-popup-warn",EMAIL_UPDATE:\'.mwc-modal-dialog input[type="submit"]\'},w=".bto-app-freebet",v=".mwc-form-error-message-text",S=".text-danger",b=".bto-sb-events",$=\'[title*="recaptcha"]\',A=36e5,D=18e6,T=3e5,O=6e4,M=864e5,E={PLACED:"Placed",WON:"Won",LOST:"Lost"};t.Dom=class{constructor(){this.stakeLimit=1015,this.loopLimit=500,this.winningsStop=35,this.totalSettledBets=1e3,this.customTeamClassRegex=new RegExp(/[ ?<>="\';:+&/,.*|^()!@#$%_-]+/g),this.rangeBet=[]}async allowLocation(){if(await(0,n.waitForFunction)(()=>{var e;return(null===(e=document.querySelector(h))||void 0===e?void 0:e.innerText.toLowerCase().includes("location validation"))||!1},{timeout:3e3})){const e=await(0,n.waitForSelector)(`${h} button[type="button"]`,{timeout:1e4});e&&await(0,n.waitClick)(e)}}async betConfirm(e,t,a,o){this.setBetCoolDown(o);const r=await this.getMyCash();await this.allowLocation();let l=!1,c=!1,u=r.fBal,d=!1,h=!1,m=!1,g=!1;await(0,n.waitForFunction)(async({timer:o,timeout:n})=>{(0,i.$log)({Action:`Checking for Notification Bet(${t}/${a})`,Status:`${e} - ${o}/${n}`});return document.querySelectorAll(f.WAITING).length>=1},{timeout:5e3}),await(0,n.waitForFunction)(async({timer:o,timeout:n})=>{(0,i.$log)({Action:`Checking loading Notification Bet(${t}/${a})`,Status:`${e} - ${o}/${n}`});return 0===document.querySelectorAll(f.LOADING).length},{timeout:3e4});const p=await(0,n.waitForFunction)(async({timer:o})=>{const{fBal:n}=await this.getMyCash(),r=document.querySelectorAll(f.SUCCESS),s=document.querySelectorAll(f.WARNING),p=document.querySelectorAll(f.CHANGED),y=document.querySelectorAll(f.WAITING),w=document.querySelectorAll(f.ERROR);w&&w.length&&(l=0!==Array.from(w).filter(e=>{var t,a,o,n,i,r,s,l;const c=(null===(t=e.innerText)||void 0===t?void 0:t.toLowerCase().includes("you have allowed"))||(null===(a=e.innerText)||void 0===a?void 0:a.toLowerCase().includes("cad of wager amount on this combination"));c&&(d=0===parseInt((null===(n=null===(o=e.innerText)||void 0===o?void 0:o.match(/\\d+/))||void 0===n?void 0:n[0])||"0",10));(null===(i=e.innerText)||void 0===i?void 0:i.toLowerCase().includes("betslip rejected"))&&(h=!0);(null===(r=e.innerText)||void 0===r?void 0:r.toLowerCase().includes("been rejected"))&&(m=!0);return((null===(s=e.innerText)||void 0===s?void 0:s.toLowerCase().includes("minimum"))||(null===(l=e.innerText)||void 0===l?void 0:l.toLowerCase().includes("not allowed")))&&(g=!0),c}).length),u<n&&(u=n),c=(null==r?void 0:r.length)>=1||n<u,(0,i.$log)({Action:`Waiting for Notification Bet(${t}/${a})`,Status:`${e} - ${u}/${n} ${o}`});const v=!!((null==w?void 0:w.length)||(null==y?void 0:y.length)||(null==s?void 0:s.length)||(null==p?void 0:p.length));return await this.notificationsStatus(c,v,e,"MainBet"),c||v},{timeout:6e4});await this.notificationsClose(),await(0,i.$logAsync)({Action:"Checking Notification",Status:`Has Notification ${!!p}`});const{now:y}=(0,s.getMTDates)();return l&&this.setWithExpiry("hasWagerLimit",!0,y.getTime()+A),h&&this.setWithExpiry("hasBetRestriction",!0,y.getTime()+D),m&&this.setWithExpiry("betRejectedTryLower",!0,y.getTime()+T),g&&this.setWithExpiry("hasMinimumBetRestriction",!0,y.getTime()+(O+10)),[c,d]}async loading(){return await(0,n.waitForFunction)(({timer:e,timeout:t})=>{(0,i.$log)({Action:"Loading",Status:"waiting... "+e+" / "+t});return!Array.from(document.querySelectorAll("p")).filter(e=>{var t;return null===(t=e.textContent)||void 0===t?void 0:t.includes("Loading...")}).length},{timeout:6e4})}async canLogin(){const e=this.globalObject.user;let t={};return(null==e?void 0:e.updatedAt)?t=(0,n.getTimeAgo)(e.updatedAt):(null==e?void 0:e.createdAt)&&(t=(0,n.getTimeAgo)(e.createdAt)),await(0,i.$logAsync)({Action:"Check User Can login",Status:`timeAgo.inMinutes >= 27 (${t.inMinutes})`}),t.inMinutes>=27}async closeCongratsModal(){const e=await(0,n.waitForSelector)(y.CONGRATS,{timeout:3e3});e&&await(0,n.waitClick)(e)}async clearBetSlip(){const e=await(0,n.waitForSelector)(g.CLEAR,{timeout:1e3});e&&await(0,n.waitClick)(e)}async callNodeApi(e,t){const a=(0,i.$logInterval)({Action:`CallNodeApi ${e}`,Status:"fetching..."});r.callNodeApi.trigger({API:e,data:t});const o=await r.callNodeApi.response();clearInterval(a);let n=0;return o&&(n=Object.prototype.hasOwnProperty.call(o,"length")?o.length:"IsObject"),await(0,i.$logAsync)({Action:`CallNodeApi ${e}`,Status:"response "+(o?`OK ${n}`:"NotOK")}),o}async checkAccountIfStillAccessible(){var e,t;const a=(0,i.$logInterval)({Action:"Checking account if accessible",Status:"waiting... "}),o=await(0,n.waitForSelector)(v,{timeout:1e4});return clearInterval(a),!(o&&(null===(t=null===(e=o.innerText)||void 0===e?void 0:e.toLowerCase())||void 0===t?void 0:t.includes("not accessible")))}async clickFreeBets(){var e,t;await(0,i.$logAsync)({Action:"Clicking Free bets",Status:`waiting... ${null===(e=this.freeBets)||void 0===e?void 0:e.length}`});const a=JSON.parse(localStorage.getItem("sb-betslip")||"null");if(!0===(null==a?void 0:a.quickBetActive)){const e=document.querySelector(g.QUICK_BET);e&&(null==e||e.click())}if(a&&(!1===a.acceptOddChange||4===a.acceptOddChange)){const e=document.querySelector(g.ACCEPT_ODDS);e&&(null==e||e.click())}const o=await(0,n.waitForSelector)(w);if(o){await(0,i.$logAsync)({Action:"Confirming Free bets",Status:"waiting..."}),null===(t=o.parentElement)||void 0===t||t.click();const e=await(0,n.waitForSelector)(y.FREEBET);null==e||e.click()}}async confirmEmail(e){const t=(0,i.$logInterval)({Action:"Force confirmEmail",Status:"waiting... "}),a=await this.$API.confirmEmail(e);clearInterval(t),await(0,i.$logAsync)({Action:"Force confirmEmail",Status:"response "+(a?"OK":"NotOK")})}async deletePreviousYearData(){const{year:e}=(0,s.getMTDates)();await(0,i.$logAsync)({Action:`Deleting Year (${[e-1]}) data`,Status:"waiting..."});const t=e-1,a=this.callNodeApi("deleteBonuses",t),o=this.callNodeApi("deleteWithdrawals",t),n=await this.callNodeApi("deleteWeeklySummary",t),r=await Promise.all([a,o,n]);await(0,i.$logAsync)({Action:"Response from Delete",Status:JSON.stringify(r)})}async findAbetAndClick(){var e,t;const a=null===(e=this.predictions)||void 0===e?void 0:e.reduce((e,t)=>(e[t._id]=t,e),{});let o=(0,l.getGameListDom)();await(0,i.$logAsync)({Action:"Game List Raw",Status:`${o.length}`}),o=o.filter(e=>{const{isSuspended:t,justBet:a,badBet:o,gameId:n}=(0,l.getGameDetails)(e),[i]=this.getWithExpiry("betCoolDown");return!t&&!a&&!o&&n&&!(null==i?void 0:i[n])}),await(0,i.$logAsync)({Action:"Game List Filtered",Status:`${o.length}`});const r=new Map;(this.predictions||[]).forEach(e=>{const t=Date.parse(e.updatedAt||e.createdAt||"");Number.isFinite(t)&&r.set(e._id,t)});const u=o.map(e=>{var t;return{item:e,freshness:null!==(t=r.get((0,l.getGameDetails)(e).gameId))&&void 0!==t?t:Number.NEGATIVE_INFINITY}});u.sort((e,t)=>e.freshness>t.freshness?-1:e.freshness<t.freshness?1:this.sortActiveGames(e.item,t.item)),o=u.map(e=>e.item),(0,i.$log)({Action:"Game List Ordered",Status:o.slice(0,3).map(e=>{const{gameId:t}=(0,l.getGameDetails)(e);return`${t}${(null==a?void 0:a[t])?"+p":""}`}).join(" ")});const d=o.find(e=>{const t=(0,l.getGameDetails)(e),{foundGame:o}=this.getBetMode(t),n=null==a?void 0:a[t.gameId];return o&&n}),h=!!d,m=!!this.openBets,f=m?(this.openBets||[]).length:0,p=f<15;await(0,i.$logAsync)({Action:"Game List Check",Status:JSON.stringify({theIfCheck:h&&m&&p,foundItem:h,hasOpenBets:m,openBetsCount:f,isUnderLimit:p,predictions:null===(t=this.predictions)||void 0===t?void 0:t.length},null,2)}),h&&m&&p?(await(0,i.$logAsync)({Action:"This should start processing foundItem",Status:"..."}),await[d].reduce(async e=>{var t,o,r,u,h,m;await e;const f=(0,l.getGameDetails)(d),p=null==a?void 0:a[f.gameId],{isHighOddsBet:y,isLowOddsBet:w,isFreeBet:v}=this.getBetMode(f),{team1Name:S,team2Name:b,bet1Rate:$,bet2Rate:A,gameId:D,isBet1Suspended:T,isBet2Suspended:O}=f,{weekEnd:C}=(0,s.getSundayToSaturdayDates)();let[k]=this.getWithExpiry("activeGames");k||(k={}),k[D]={[S]:$,[b]:A},this.setWithExpiry("activeGames",k,C.getTime()),d.classList.add("justBet"),d.classList.add(`custom_${S.replace(this.customTeamClassRegex,"-")}`);const I=d.querySelector(".bto-sb-sport-right"),P=null==I?void 0:I.querySelector(".bto-sb-markets:nth-child(1) button"),L=null==I?void 0:I.querySelector(".bto-sb-markets:nth-child(2) button"),B=S+" @ "+b,_=JSON.parse(localStorage.getItem("sb-betslip")||"null");if(!1===(null==_?void 0:_.quickBetActive)){const e=document.querySelector(g.QUICK_BET);e&&(null==e||e.click())}if(_&&(!1===_.acceptOddChange||4===_.acceptOddChange)){const e=document.querySelector(g.ACCEPT_ODDS);e&&(null==e||e.click())}const{isDone:x}=this.getBetsInfo(),{fBal:N}=await this.getMyCash(),R=v,j=!x,W=w&&!x,F=N>0,U=!!p,G=j,Y=W,q=G||R||Y;let[H]=this.getWithExpiry("localOpenBets");if(H||(H={}),await(0,i.$logAsync)({Action:"Processing Check: foundItem",Status:JSON.stringify({fBal:N,sbSportsRight:!!I,hasBalance:F,foundPrediction:U,normalMode:G,hasFreeBets:R,lowOddsBetByPass:Y,meetsModeCondition:q,gameId:f.gameId,prediction:null===(t=this.predictions)||void 0===t?void 0:t.length,team1Name:S,team2Name:b,localOpenBets:H[D],predictionNames:null===(o=this.predictions)||void 0===o?void 0:o.map(e=>e.data.prediction)},null,2)}),N>0&&p&&!H[D]&&(j||R||W)){let e=0,t="",a=null;const o=p.data.prediction,g=S===o,k=b===o,I=(g?$:k?A:0)>=2,_=$<A&&g||A<$&&k;let x=null,N=!0;if(I){const e=(0,l.getLiveScore)(d),t=await this.$API.getLiveMatchesMetaData({team1Name:S,team2Name:b});x=(0,c.isUnderdogStillWorthBetting)({liveGameMatch:t,activeGame:f,dogSide:g?"team1":"team2",score1:e.team1Score,score2:e.team2Score}),(0,i.$log)({Action:"Underdog Time & Score Check",Status:JSON.stringify({team:B,prediction:o,domClock:e.time,domScore:e.hasScore?`${e.team1Score}-${e.team2Score}`:`no scoreboard (${null!==(r=e.team1Text)&&void 0!==r?r:"?"}/${null!==(u=e.team2Text)&&void 0!==u?u:"?"})`,...x},null,2)}),N=!0===(null==x?void 0:x.isWorthBetting)}const R=await this.setQuickBet({team:B,isLowOddsBet:w,isHighOddsBet:y,isPredictionUnderdog:I});v&&await this.clickFreeBets();let j=!1;p.data.bet1Rate,p.data.bet2Rate;if(await this.notificationsClose(),await(0,i.$logAsync)({Action:"Last Gate for Clicking",Status:JSON.stringify({isWorthBetting:N,betRate:`${$} @ ${A}`,team:`${S} @ ${b}`,prediction:p.data.prediction,isBet1Suspended:T,isPredictionUnderdog:I},null,2)}),$&&A&&S===p.data.prediction&&N&&!T?(null==P||P.scrollIntoView({behavior:"instant",block:"center"}),null==P||P.click(),j=!0,e=$*R.bet-R.bet,a=L,t=b,await(0,i.$logAsync)({Action:"Clicked Team 1",Status:`Team: ${S}/${$}`})):$&&A&&b===p.data.prediction&&N&&!O?(null==L||L.scrollIntoView({behavior:"instant",block:"center"}),null==L||L.click(),j=!0,e=A*R.bet-R.bet,a=P,t=S,await(0,i.$logAsync)({Action:"Clicked Team 2",Status:`Team: ${b}/${A}`})):d.classList.add("badBet"),v){const e=await(0,n.waitForSelectorByTxt)("span","Place free Bet");await(0,i.$logAsync)({Action:"Clicking Free Bet Button",Status:`Found: ${!!e}`}),e&&(null===(h=e.parentElement)||void 0===h||h.click())}if(!j){const e=S===o?"team1":b===o?"team2":null,t="team2"===e?O:T,a="team2"===e?A:$;let n;if($&&A)if(e)if(x&&!0!==x.isWorthBetting){n=`Underdog time check (${"open"===x.mode?"open clock":null===x.deficit?"no score":"clock"===x.mode?null===x.secondsRemaining?"unknown clock":"out of time":null===x.unitsRemaining?"unknown count":"out of time"}) - ${x.reason}`}else n=N?t?`Suspended - ${e} @ ${a}`:`Unknown - all gates passed, no click (${e} @ ${a})`:I?"Underdog time check - no verdict returned":`Time gate skipped non-underdog prediction (${_?"favorite":"pick\'em"}) - no verdict was computed`;else n=`Prediction "${o}" not on this row (${S}/${b})`;else n=`No odds on the row (${$}/${A})`;await(0,i.$logAsync)({Action:"Bet Not Clicked",Status:JSON.stringify({team:B,bet1Rate:$,bet2Rate:A,reason:n})})}if(j){let[e]=this.getWithExpiry("localOpenBets");e||(e={}),e[D]="success",this.setWithExpiry("localOpenBets",e,C.getTime());let[t]=this.getWithExpiry("lastBet");(null==t?void 0:t.length)>=this.rangeBet.length&&(t=[]),(null==t?void 0:t.length)||(t=[]),t.push(R.bet.toFixed(2));const{now:a}=(0,s.getMTDates)();this.setWithExpiry("lastBet",t,a.getTime()+M);const[o,r]=await this.betConfirm(B,$,A,D);if(await(0,i.$logAsync)({Action:"Bet Confirmed",Status:`IsBetSuccess ${o}`}),o){const{totalEarnings:e,isDone:t}=this.getBetsInfo(),a=25;await(0,i.$logAsync)({Action:"Checking Other team click",Status:`totalEarnings: ${e} <= -${a} - ${e<=-a}`}),await(0,n.waitForCountdown)(e=>((0,i.$log)({Action:"Done Betting",Status:`waiting ${e} sec`}),!1),{countdown:10});const o=await this.loopGetOpenBets(1,[]);o&&o.length&&(this.openBets=null==o?void 0:o.filter(e=>{var t,a;return!e.bty.includes("FreeBet")&&(null===(a=null===(t=e.details)||void 0===t?void 0:t.i)||void 0===a?void 0:a[0].s)===E.PLACED&&(0,s.isWithinSundayToSaturdayWeek)(e.c)}),this.settledBets=await this.loopGetSettledBets(1,[]),this.settledBets=null===(m=this.settledBets)||void 0===m?void 0:m.filter(e=>{var t,a;const o=null===(a=null===(t=e.details)||void 0===t?void 0:t.i)||void 0===a?void 0:a[0].s;return!e.bty.includes("FreeBet")&&[E.WON,E.LOST].includes(o)})),this.setHighestTotalStaked(),this.removeJustBetClass(B)}else if(r){const[e]=this.getWithExpiry("localOpenBets");(null==e?void 0:e[D])&&(delete e[D],this.setWithExpiry("localOpenBets",e,C.getTime()))}}}},Promise.resolve())):this.openBets&&this.openBets.length>=15&&(await(0,i.$logAsync)({Action:"Change User",Status:""}),await this.reload())}async loopOtherTeamBet({otherBet:e,otherTeamClick:t,otherTeamName:a,team:o,bet1Rate:n,bet2Rate:i,gameId:r},s){const l=await this.otherTeamBet(e,t,a,{team:o,bet1Rate:n,bet2Rate:i,gameId:r});s--;const c=l&&l.length&&l[0];return!l||!c&&0!==s?await this.loopOtherTeamBet({otherBet:e,otherTeamClick:t,otherTeamName:a,team:o,bet1Rate:n,bet2Rate:i,gameId:r},s):s<=0?[!1,!1]:l}toFixedDown(e,t){const a=Math.pow(10,t);return(Math.floor(e*a)/a).toFixed(t)}async otherTeamBet(e,t,a,{team:o,bet1Rate:n,bet2Rate:r,gameId:s}){if(await(0,i.$logAsync)({Action:"Betting otherTeamBet ini",Status:`Bet ${e} on ${a}`}),e&&a){const l=parseFloat(this.toFixedDown(e,1));if(l>0)return await(0,i.$logAsync)({Action:"Betting on the other team",Status:`Bet ${l} on ${a}`}),await this.setQuickBet({team:a,forceBet:l}),t.click(),await this.betConfirm(o,n,r,s)}return null}getBetMode(e){var t,a;const{bet1Rate:o,bet2Rate:n,team1Name:i,team2Name:r,suspendedCount:s,isSuspended:l,isBet1Suspended:c,isBet2Suspended:u,gameId:d,game:h}=e;let[m]=this.getWithExpiry("localOpenBets");m||(m={});const g=(this.openBets||[]).filter(e=>{var t,a,o;const n=(null===(o=null===(a=null===(t=e.details)||void 0===t?void 0:t.i)||void 0===a?void 0:a[0])||void 0===o?void 0:o.mt)||"";return n.toLowerCase().includes((null==i?void 0:i.toLowerCase())||"")||n.toLowerCase().includes((null==r?void 0:r.toLowerCase())||"")}),f=g&&0===g.length&&!m[d],p=!m[d],y=!l&&!c&&!u&&0===s&&o>1&&n>1,w=null!==(t={boxing:1.11,mma:1.11}["string"==typeof h?h.trim().toLowerCase():""])&&void 0!==t?t:1.07,v=y&&(y?1/o+1/n:1/0)<=w,S=y?Math.min(o,n):1/0,b=v&&S>=1.5&&S<=1.69&&Boolean(null===(a=this.freeBets)||void 0===a?void 0:a.length),$=o>=1.01&&o<=1.06||n>=1.01&&n<=1.06;return{foundGame:f&&y&&p||b,isLowOddsBet:$,isHighOddsBet:!$&&o>=1.3&&n>=1.3,isFreeBet:b}}async getMyCash(){const e=await(0,n.waitForSelector)(m,{timeout:2e3});if(e){const t=(null==e?void 0:e.innerText)||"$0";return{sBal:t,fBal:parseFloat(t.replace("$",""))}}return{sBal:"-$1",fBal:-1}}getRangeBet(e){const[t]=this.getWithExpiry("lastBet");this.rangeBet=e;const a=this.rangeBet.filter(e=>!(t||[]).includes(e.toFixed(2))),o=a[Math.floor(Math.random()*a.length)];if(o)return o;const{now:n}=(0,s.getMTDates)();return this.setWithExpiry("lastBet",[],n.getTime()+M),1}getBetsInfo(){var e,t,a,o;const{weekStart:i}=(0,s.getSundayToSaturdayDates)(),r=[],l=[],c=[],d=[],h=[],[m]=this.getWithExpiry("highestTotalStaked"),g=null===(e=this.globalObject.user.data.weeklySummary)||void 0===e?void 0:e.find(e=>e.data.weekStart===i.toISOString()),f=Math.max(m,(null==g?void 0:g.data.totalStaked)||0);null===(t=this.settledBets)||void 0===t||t.forEach(e=>{r.push(e.w),(0,s.isWithin1stCycle)(e.c)&&c.push(e.s),(0,s.isWithin2ndCycle)(e.c)&&d.push(e.s),l.push(e.s)}),null===(a=this.openBets)||void 0===a||a.forEach(e=>{h.push(e.s)});let p=(0,n.sumArray)(l);const y=(0,n.sumArray)(r),w=(0,n.sumArray)(h),v=(0,n.sumArray)(c),S=(0,n.sumArray)(d);let b=Math.max(f,v+S+w);if(S>0){p=100*Math.floor(v/100)+S}let $=10*Math.floor((p+w)/100);$=$>100?100:$;let A=(0,n.toFixed2)(y-(v+S)),T=(0,n.toFixed2)($+A);const O=(0,u.groupBy)([...this.openBets||[],...this.settledBets||[]],"details.i[0].mid"),M=Object.keys(O).map(e=>{var t,a,o,i,r,s,l,c,d,h,m,g,f,p,y,w,v,S,b,$,A,D,T,M;const C=O[e],{lowest:k,highest:I}=this.getBetHighLowOdds(C),P=(null==k?void 0:k.s)||0,L=(null==I?void 0:I.s)||0,B=(null===(o=null===(a=null===(t=null==k?void 0:k.details)||void 0===t?void 0:t.i)||void 0===a?void 0:a[0])||void 0===o?void 0:o.o)||0,_=(null===(s=null===(r=null===(i=null==I?void 0:I.details)||void 0===i?void 0:i.i)||void 0===r?void 0:r[0])||void 0===s?void 0:s.o)||0,x=(null===(d=null===(c=null===(l=null==k?void 0:k.details)||void 0===l?void 0:l.i)||void 0===c?void 0:c[0])||void 0===d?void 0:d.on.includes("AwayTeam"))?null===(g=null===(m=null===(h=null==k?void 0:k.details)||void 0===h?void 0:h.i)||void 0===m?void 0:m[0])||void 0===g?void 0:g.at:null===(y=null===(p=null===(f=null==k?void 0:k.details)||void 0===f?void 0:f.i)||void 0===p?void 0:p[0])||void 0===y?void 0:y.ht,N=(null===(S=null===(v=null===(w=null==I?void 0:I.details)||void 0===w?void 0:w.i)||void 0===v?void 0:v[0])||void 0===S?void 0:S.on.includes("AwayTeam"))?null===(A=null===($=null===(b=null==I?void 0:I.details)||void 0===b?void 0:b.i)||void 0===$?void 0:$[0])||void 0===A?void 0:A.at:null===(M=null===(T=null===(D=null==I?void 0:I.details)||void 0===D?void 0:D.i)||void 0===T?void 0:T[0])||void 0===M?void 0:M.ht,R=JSON.parse(JSON.stringify(k)),j=R.details.i[0].s===E.PLACED,W=(0,u.sum)(C.map(e=>e.s)),F=(0,u.sum)(C.map(e=>e.w)),U=F>W;return R.s=W,R.w=F-W,R.details.i[0].s=j?E.PLACED:U?E.WON:E.LOST,R.details.i[0].iden=C.length>1?`${(0,n.toMoney)(P)} | ${(0,n.toMoney)(L)}`:`${(0,n.toMoney)(P)}`,R.details.i[0].spec=C.length>1?`${B} | ${_}`:`${B}`,R.details.i[0].oon=C.length>1?`${x} | ${N}`:`${x}`,R}),C=M.map(e=>{const t=e.details.i[0].mid.toString(),a=e.details.i[0].s,o=e.details.i[0].iden,i=(0,n.toFixed2)(e.w);return{gameId:t,staked:o,odds:e.details.i[0].spec,status:a,winnings:i,teams:e.details.i[0].oon,build:this.globalObject.account,today:(0,s.convertToMT)(e.c).format()}});let k=b>=this.stakeLimit||p>=this.totalSettledBets;const{now:I}=(0,s.getMTDates)();return T>=this.winningsStop&&Math.abs(b%100-100)>15&&(k=!0,0===(null===(o=this.openBets)||void 0===o?void 0:o.length)&&(b=p,this.setWithExpiry("highestTotalStaked",0,I.getTime()+D))),g||(k=!1,A=0,T=0,$=0,b=0,this.setWithExpiry("highestTotalStaked",0,I.getTime()+D)),{betsInfo:C,totalStaked:b,totalOpenBets:w,totalSettledBets:p,totalWinnings:y,potentialBonus:$,totalEarnings:A,winnings:T,isDone:k}}getWeeklySummary({withdrawals:e,bonuses:t,freeBets:a}){var o,i;const{year:r}=(0,s.getMTDates)(),{weekStart:l,weekEnd:c}=(0,s.getSundayToSaturdayDates)(),[,u]=this.getWithExpiry("hasBetRestriction"),[,d]=this.getWithExpiry("hasMinimumBetRestriction"),{betsInfo:h,totalStaked:m,winnings:g,totalOpenBets:f,totalSettledBets:p,totalWinnings:y,potentialBonus:w,totalEarnings:v,isDone:S}=this.getBetsInfo();return{_id:`${this.globalObject.account}_${l.toISOString()}_${c.toISOString()}`,data:{year:r,weekStart:l.toISOString(),weekEnd:c.toISOString(),email:this.globalObject.email,totalStaked:m,totalOpenBets:f,totalSettledBets:p,totalWinnings:y,potentialBonus:w,totalEarnings:v,winnings:g,openBets:(null===(o=this.openBets)||void 0===o?void 0:o.length)||0,settledBets:(null===(i=this.settledBets)||void 0===i?void 0:i.length)||0,betsInfo:(0,n.uniqBy)(h,"gameId"),done:S,bonuses:t,withdrawals:e,freeBets:(null==a?void 0:a.map(e=>({PlayerBonusID:e.PlayerBonusID,FreeGameUsageExpirationDateTime:e.FreeGameUsageExpirationDateTime,BonusAmount:e.BonusAmount})))||[],metadata:{hasMinimumBetRestriction:d,hasBetRestriction:u}}}}getUserAccount(){return(this.globalObject.accounts||d.default)[this.globalObject.account]}getEmail(e){return(null==e?void 0:e.Email.toLowerCase())||this.globalObject.email.toLowerCase()}async getUserSession(){var e,t;const a=await this.$API.getUserSessionLocalStorage(),o=this.$API.getCORM(),n=this.$API.getGPD(),r=this.$API.getWalletData();await(0,i.$logAsync)({Action:"Fetching [CORM, GPD, WalletData]",Status:"Waiting..."});const[s,l,c]=await Promise.all([o,n,r]);if(l&&l.S2C&&l.S2C.PLAYER&&l.S2C.PLAYER.USERNAME){await(0,i.$logAsync)({Action:"Response [CORM, GPD, WalletData]",Status:`Success [${!!s}, ${!!l}, ${!!c}]`});const o=this.getUserAccount()[2];let n={...o,CORM:void 0};if(o&&s){const t=null===(e=s.S2C.CORS.TRN)||void 0===e?void 0:e.find(e=>{var t;return(null===(t=e.PaymentAccountEmail)||void 0===t?void 0:t.toLowerCase())===(null==o?void 0:o.cashoutEmail.toLowerCase())});t&&(n={...o,CORM:t})}return{cash:parseFloat(l.S2C.PLAYER.BALANCE||"0.00"),cashout:parseFloat(l.S2C.PLAYER.ACA||"0.00"),walletData:c,autoCashout:n,GPD:{lifetimeWinAndLoss:(null===(t=l.S2C.PLAYER.PlayerWinAndLoss)||void 0===t?void 0:t.LifetimeWinAndLoss)||"0",lastLogin:l.S2C.PLAYER.LOGINDATE||"",PlayerIDVerificationRequired:!1},Email:l.S2C.PLAYER.USERNAME,...a}}return await(0,i.$logAsync)({Action:"Response [CORM, GPD, WalletData]",Status:`Failed [${!!s}, ${!!l}, ${!!c}]`}),await(0,i.$logAsync)({Action:"Response [CORM, GPD, WalletData]",Status:JSON.stringify({resCORM:s,resGPD:l,resWalletData:c})}),null}async getReCaptchaToken(e){return await this.callNodeApi("getReCaptchaToken",{key:e})}async getReCaptchaInit({siteKey:e}){return await this.callNodeApi("getReCaptchaInit",{siteKey:e})}getWithExpiry(e){const t=window.localStorage.getItem(e);if(!t)return[null,null];const a=JSON.parse(t),{now:o}=(0,s.getMTDates)();return o.getTime()>a.expiry?(window.localStorage.removeItem(e),[null,null]):[a.value,a.expiry]}async getLottoTickets(){await(0,i.$logAsync)({Action:"Lotto Tickets",Status:"fetching"});const e=await this.$API.getLottoTickets();return await(0,i.$logAsync)({Action:"Lotto Tickets",Status:`done ${e?e.length:"no tickets"} `}),e}getTopWinPercentage(e){const t=e.length,a={};e.forEach(e=>{const t=e.winningTeam;a[t]=(a[t]||0)+1});const o={};Object.keys(a).forEach(e=>{o[e]=Math.ceil(a[e]/t*100)});const n=Object.keys(o).reduce((e,t)=>o[e]>o[t]?e:t,void 0);return{topTeam:n,winPercentage:(null==o?void 0:o[n])||0}}getBetHighLowOdds(e){const{lowest:t,highest:a}=e.reduce((e,t)=>{const a=t.s;return(null===e.lowest||a>e.lowest.s)&&(e.lowest=t),(null===e.highest||a<e.highest.s)&&(e.highest=t),e},{lowest:null,highest:null});return{lowest:t,highest:a}}hasError(){const e=document.querySelector(S);return!!document.querySelector(y.WARN)||!!e&&"Something went wrong, please try again soon"===e.innerText}async inputValueSetter(e,t){(0,n.inputValueSetter)(e,t),await(0,n.delay)(500)}async isLoggedIn(e){const t=await(0,n.waitForFunction)(({timer:e,timeout:t})=>((0,i.$log)({Action:"Checking Session",Status:"waiting... "+e+" / "+t}),!!document.querySelector(m)),{timeout:e||5e3});return await(0,i.$logAsync)({Action:"Checking Session",Status:""+(t?"LoggedIn":"NotLoggedIn")}),t}async initializeGameBot(){var e;const t=(0,c.getUncoveredGames)();await(0,i.$logAsync)({Action:"Initializing Game Loop",Status:t.length?`waiting... | MISSING clock rules for: ${t.join(", ")}`:`waiting... | clock rules cover all ${c.MONITORED_GAMES.length} monitored games`}),await this.clearBetSlip(),this.loopLimit=parseInt((null===(e=this.globalObject.user.data.settings)||void 0===e?void 0:e.loopLimit)||"0")||this.loopLimit,await(0,l.scrollUntilVisible)(),await this.loopGameBot(0)}getUserTFA(e){var t,a;const o=null===(a=null===(t=this.globalObject.user.data)||void 0===t?void 0:t.userSession)||void 0===a?void 0:a.TWO_FACTOR_AUTH;return"string"==typeof o&&o||e}async login(){const e=await(0,n.waitForSelector)(p.BUTTON);if(e){await(0,n.waitClick)(e),await this.loading(),await(0,n.delay)(1e3);const t=await(0,n.waitForSelector)(p.USER);if(t){const e=this.getUserAccount(),a=e[0],o=e[1],i=this.getUserTFA(e[3]);window.localStorage.setItem("NeoGames_128_TFATDT",i);const r=await(0,n.waitForSelector)(p.PASSWORD);let s;await this.inputValueSetter(t,a),await this.inputValueSetter(r,o),s=await(0,n.waitForSelectorAll)(p.CHECKBOX);for(const e of Array.from(s))e.checked||await(0,n.waitClick)(e);let l=await(0,n.waitForSelector)(p.SUBMIT);l&&(await(0,n.waitClick)(l),await this.loading()),s=await(0,n.waitForSelectorAll)(p.CHECKBOX);for(const e of Array.from(s))e.checked||await(0,n.waitClick)(e);return l=await(0,n.waitForSelector)(p.SUBMIT),l&&(await(0,n.waitClick)(l),await this.loading()),!0}}return!1}async loopGetSettledBets(e,t){const{weekEnd:a}=(0,s.getSundayToSaturdayDates)(),o=await this.$API.getSettledBets(e);if(o&&(await o.reduce(async(e,t,r)=>{await e;let[s]=this.getWithExpiry("savedSettledBets");const l=null==s?void 0:s.find(e=>e.id.toString()===t.id.toString());l&&l.details?((0,i.$log)({Action:"Bet Details SettledBets",Status:`fetching (${r+1}/${o.length})`}),await(0,n.delay)(100),t.details=l.details):(await(0,n.delay)(750),t.details=await this.$API.getBetDetails(t.id.toString(),r,o.length,"SettledBets")),t.details&&(s||(s=[]),s.push(t),this.setWithExpiry("savedSettledBets",(0,n.uniqBy)(s,"id"),a.getTime()))},Promise.resolve()),o.length!==o.filter(e=>{var t,a;return 0!==(null===(a=null===(t=e.details)||void 0===t?void 0:t.i)||void 0===a?void 0:a.length)}).length))return null;if(null==o?void 0:o.length)return t=[...t,...o],(null==o?void 0:o.length)<100?t:(e++,await(0,n.delay)(1500),await this.loopGetSettledBets(e,t));if(!o)return null;if(t){const[e]=this.getWithExpiry("savedSettledBets"),o=(0,n.uniqBy)([...t,...e||[]],"id");this.setWithExpiry("savedSettledBets",o,a.getTime())}return t}async loopGetOpenBets(e,t){const{weekEnd:a}=(0,s.getSundayToSaturdayDates)(),o=await this.$API.getOpenBets(e);if(o&&(await o.reduce(async(e,t,r)=>{await e;let[s]=this.getWithExpiry("openBets");const l=null==s?void 0:s.find(e=>e.id.toString()===t.id.toString());l&&l.details?((0,i.$log)({Action:"Bet Details OpenBets",Status:`fetching (${r+1}/${o.length})`}),await(0,n.delay)(100),t.details=l.details):(await(0,n.delay)(750),t.details=await this.$API.getBetDetails(t.id.toString(),r,o.length,"OpenBets")),t.details&&(s||(s=[]),s.push(t),this.setWithExpiry("openBets",(0,n.uniqBy)(s,"id"),a.getTime()))},Promise.resolve()),o.length!==o.filter(e=>{var t,a;return 0!==(null===(a=null===(t=e.details)||void 0===t?void 0:t.i)||void 0===a?void 0:a.length)}).length))return null;if(null==o?void 0:o.length)return t=[...t,...o],(null==o?void 0:o.length)<100?t:(e++,await(0,n.delay)(1500),await this.loopGetOpenBets(e,t));if(!o)return null;if(t&&t.length){const[e]=this.getWithExpiry("openBets"),o=(0,n.uniqBy)([...t,...e||[]],"id");this.setWithExpiry("openBets",o,a.getTime())}return t}async loopGetBonuses(e,t){const a=await this.$API.getBonuses(e);return(null==a?void 0:a.length)?(t=[...t,...a],(null==a?void 0:a.length)<100?t:(e++,await(0,n.delay)(1500),await this.loopGetBonuses(e,t))):null===a?null:t}async loopGetWithdrawals(e,t){const a=await this.$API.getWithdrawals(e);return(null==a?void 0:a.length)?(t=[...t,...a],(null==a?void 0:a.length)<100?t:(e++,await(0,n.delay)(1500),await this.loopGetWithdrawals(e,t))):null===a?null:t}async loopGetDeposits(e,t){const a=await this.$API.getDeposits(e);return(null==a?void 0:a.length)?(t=[...t,...a],(null==a?void 0:a.length)<100?t:(e++,await(0,n.delay)(1500),await this.loopGetDeposits(e,t))):null===a?null:t}async loopGetPurchases(e,t){const a=await this.$API.getPurchases(e);return(null==a?void 0:a.length)?(t=[...t,...a],(null==a?void 0:a.length)<100?t:(e++,await(0,n.delay)(1500),await this.loopGetPurchases(e,t))):null===a?null:t}async loopGameBot(e){var t;if(await(0,n.waitForSelector)(b,{timeout:6e4}),(e=this.hasError()?this.loopLimit:e)%30==0){const e=await this.callNodeApi("getAvailablePredictions","");Array.isArray(null==e?void 0:e.data)&&(this.predictions=e.data)}e%10==0&&(0,i.$log)({Action:"Game Bot Loop with predictions",Status:`${e} / ${this.loopLimit} - ${null===(t=this.predictions)||void 0===t?void 0:t.length}`});const[a]=this.getWithExpiry("hasBetRestriction");if(a||await this.findAbetAndClick(),e>0&&e%10==0){const e=(Math.random()<.5?-1:1)*(50+Math.floor(11*Math.random()));window.scrollBy(0,e)}return!(e<this.loopLimit)||(await(0,n.delay)(100),await this.loopGameBot(e+1))}async notificationsStatus(e,t,a,o){e?await(0,i.$logAsync)({Action:`${o} Placed`,Status:`${a}`}):t&&await(0,i.$logAsync)({Action:`${o} Failed`,Status:`${a}`})}async notificationsClose(){const e=await(0,n.waitForSelectorAll)(f.CLOSE);(null==e?void 0:e.length)&&e.forEach(e=>{null==e||e.click()})}removeJustBetClass(e){const t=`.custom_${e.split(" @ ")[0].replace(this.customTeamClassRegex,"-")}`,a=document.querySelector(t);a&&a.classList.remove("justBet")}async reCaptcha(){var e,t;const a=await(0,n.waitForFunction)(async({timer:e,timeout:t})=>{var a,o;const r=window;if((0,i.$log)({Action:"ReCaptcha getting sitekey",Status:"waiting... "+e+" / "+t}),null===(o=null===(a=r.___grecaptcha_cfg)||void 0===a?void 0:a.clients)||void 0===o?void 0:o[0]){const a=(0,n.findByKey)(r.___grecaptcha_cfg.clients[0],"sitekey");return await(0,i.$logAsync)({Action:"ReCaptcha found sitekey",Status:"waiting... "+e+" / "+t}),null==a?void 0:a.sitekey}return""},{timeout:2e4});if(a){const o=null===(e=this.getReCaptchaInit)||void 0===e?void 0:e.bind(this),r=await async function e(t){if(await(0,i.$logAsync)({Action:"Fetching getReCaptchaInit",Status:"waiting... "+t+" try"}),"function"==typeof o){const e=(await o({siteKey:a})).split("|");if("OK"===e[0])return e[1];await(0,n.waitForCountdown)(a=>{(0,i.$log)({Action:"Response getReCaptchaInit",Status:t+" "+e[0]+" "+a+" sec"})},{countdown:5})}return t<=5?await e(t+1):""}(0);if(r){const e=await(0,n.waitForSelector)($);e&&e.parentElement&&e.parentElement.parentElement&&(e.parentElement.parentElement.style.opacity="0");const a=null===(t=this.getReCaptchaToken)||void 0===t?void 0:t.bind(this),o=await async function e(t){await(0,i.$logAsync)({Action:"Fetching getReCaptchaToken",Status:"waiting... "+t+" try"});const o=(await a(r)).split("|");return"OK"===o[0]?o[1]:(await(0,n.waitForCountdown)(e=>{(0,i.$log)({Action:"Response getReCaptchaToken",Status:t+" "+o[0]+" "+e+" sec"})},{countdown:5}),t<=20?await e(t+1):"")}(0);await(0,n.waitForFunction)(()=>{var e,t;const a=window;if(null===(t=null===(e=a.___grecaptcha_cfg)||void 0===e?void 0:e.clients)||void 0===t?void 0:t[0]){const e=(0,n.findByKey)(a.___grecaptcha_cfg.clients[0],"sitekey");return null==e||e.callback(o),!0}return!1},{timeout:1e4})}}}async updateEmail(e){const t=(0,i.$logInterval)({Action:"UpdateEmail check",Status:"waiting... "}),a=await(0,n.waitForSelector)(y.EMAIL_UPDATE,{timeout:3e3});if(a&&"UPDATE EMAIL"===a.value.toString().trim().toUpperCase()){const t=await(0,n.waitForSelector)("#newEmail");t&&await this.inputValueSetter(t,e||this.globalObject.email)}clearInterval(t)}setWithExpiry(e,t,a){const o={value:t,expiry:a};window.localStorage.setItem(e,JSON.stringify(o))}async processAutoCashout(e){var t,a,o;const{weekStart:r}=(0,s.getSundayToSaturdayDates)();await(0,i.$logAsync)({Action:"Auto Cashout",Status:"check - test"});const l=null===(a=null===(t=this.globalObject.user)||void 0===t?void 0:t.data.weeklySummary)||void 0===a?void 0:a.find(e=>e.data.weekStart===r.toISOString()),c=null===(o=null==l?void 0:l.data.withdrawals)||void 0===o?void 0:o[0];if("Declined"===(null==c?void 0:c.TransactionStatus))return await(0,i.$logAsync)({Action:"Prev Withdrawal was Declined",Status:"Check that first"}),!1;if(e.walletData.RemainingWageringBets>0)return await(0,i.$logAsync)({Action:"Resetting RemainingWageringBets",Status:"we dont need this"}),await this.$API.removePlayerBonusesWagering(),!1;if(!e.autoCashout)return await(0,i.$logAsync)({Action:"Auto Cashout",Status:"no config"}),!1;if(!e.autoCashout.CORM)return await(0,i.$logAsync)({Action:"Auto Cashout",Status:"no CORM"}),!1;const u=e.cashout-e.autoCashout.maintainCash;if(!(u>=e.autoCashout.fixedAmount))return await(0,i.$logAsync)({Action:"Auto Cashout",Status:`low balance ${(0,n.toMoney)(u.toFixed(1))} / ${e.autoCashout.fixedAmount}`}),!1;await(0,i.$logAsync)({Action:"Auto Cashout",Status:"processing "+(0,n.toMoney)(u.toFixed(1))});const d=encodeURIComponent(e.autoCashout.cashoutEmail.toLowerCase()),h=e.autoCashout.CORM.PPMI,m=e.autoCashout.fixedAmount;return await this.$API.processCashout(d,h,m.toString()),!0}async processFreeBetsAndPredictionForWeeklySummary(){await(0,i.$logAsync)({Action:"Fetching FreeBets and Predictions",Status:"..."});const e=this.callNodeApi("getAvailablePredictions",""),t=this.$API.getFreeBets(),[a,o]=await Promise.all([e,t]);return this.predictions=a.data,this.freeBets=o,{predictions:a.data||[],freeBets:o||[]}}async processBonusAndWithdrawalsAndReturnLatest(){var e;const{year:t}=(0,s.getMTDates)(),{weekStart:a,weekEnd:o}=(0,s.getSundayToSaturdayDates)();await(0,i.$logAsync)({Action:"Fetching Bonus and Withdrawals",Status:"..."});const r=this.loopGetBonuses(1,[]),l=this.loopGetWithdrawals(1,[]),[c,u]=await Promise.all([r,l]);let[d]=this.getWithExpiry("bonuses"),[h]=this.getWithExpiry("withdrawals");d||(d=[]),h||(h=[]);const m=e=>(e||[]).map(e=>`${e.TransactionID}::${e.TransactionStatus}`).sort().join("|"),g=(!!c&&(m(c),m(d)),!!u&&(m(u),m(h)),[]);{this.setWithExpiry("bonuses",(0,n.uniqBy)(c,"TransactionID"),o.getTime());const e=this.callNodeApi("upsertBonuses",(c||[]).map(e=>({_id:e.TransactionID,data:{...e,year:t,email:this.globalObject.email}})));g.push(e)}{this.setWithExpiry("withdrawals",(0,n.uniqBy)(u,"TransactionID"),o.getTime());const e=this.callNodeApi("upsertWithdrawals",(u||[]).map(e=>{var t,a,o;return{_id:e.TransactionID,data:{...e,year:new Date(e.TransactionDateTime).getFullYear(),email:this.globalObject.email,build:null===(o=null===(a=null===(t=this.globalObject)||void 0===t?void 0:t.user)||void 0===a?void 0:a.data)||void 0===o?void 0:o.build}}}));g.push(e)}g.length&&await Promise.all(g);const f=null==u?void 0:u.filter(e=>(0,n.isDateWithin)(e.TransactionDateTime,{starDate:a.toISOString(),endDate:o.toISOString()})),{ThuSatLW:p,SunWed:y}=(0,s.getCycles)(),w=null==c?void 0:c.filter(e=>(0,n.isDateWithin)(e.TransactionDateTime,{starDate:p.start.toISOString(),endDate:y.end.toISOString()})),v=null===(e=this.globalObject.user.data.weeklySummary)||void 0===e?void 0:e.find(e=>e.data.weekStart===a.toISOString());await(0,i.$logAsync)({Action:"Response Bonus and Withdrawals",Status:`withdrawal ${!!f} bonus ${!!w}`});let S=[],b=[];return(null==f?void 0:f.length)?S=f:(null==v?void 0:v.data.withdrawals.length)&&(S=v.data.withdrawals),(null==w?void 0:w.length)?b=w:(null==v?void 0:v.data.bonuses.length)&&(b=v.data.bonuses),{withdrawals:S,bonuses:b,allWithdrawals:u}}async updateUserData(e,t){await(0,i.$logAsync)({Action:"Patching updateUserData with",Status:`${t}`});await this.callNodeApi("upsertUserData",e)}async updatePredictions(e,t){await(0,i.$logAsync)({Action:"Patching Predictions with",Status:`Bets #${e.length} from ${t}`});const a=(0,u.groupBy)(e,"details.i[0].mid"),o=(e=Object.keys(a).map(e=>{const t=a[e],o=(0,u.sum)(t.map(e=>e.s)),n=(0,u.sum)(t.map(e=>e.w)),i=t.map(e=>e.details.i[0].s),r=n>o,{lowest:s}=this.getBetHighLowOdds(t),l=JSON.parse(JSON.stringify(s));return l.s=(0,u.sum)(t.map(e=>e.s)),l.details.i[0].s=i.includes(E.PLACED)?E.PLACED:r?E.WON:E.LOST,l})).map(e=>({_id:e.details.i[0].mid.toString(),status:e.details.i[0].s})),n=o.filter(e=>e.status===E.WON),r=o.filter(e=>e.status===E.LOST),l=o.filter(e=>e.status===E.PLACED);let[c]=this.getWithExpiry("savedWins"),[d]=this.getWithExpiry("savedLosses"),[h]=this.getWithExpiry("savedOpenBets");c||(c=[]),d||(d=[]),h||(h=[]);const m=[],{weekEnd:g}=(0,s.getSundayToSaturdayDates)(),f=n.length!==c.length,p=r.length!==d.length,y=l.length!==h.length,w=[];f&&(this.setWithExpiry("savedWins",n,g.getTime()),w.push("Wins"),m.push(this.callNodeApi("updatePredictions",{filter:{_id:n.map(e=>e._id)},data:{data:{status:E.WON}}}))),p&&(w.push("Losses"),this.setWithExpiry("savedLosses",r,g.getTime()),m.push(this.callNodeApi("updatePredictions",{filter:{_id:r.map(e=>e._id)},data:{data:{status:E.LOST}}}))),y&&(w.push("OpenBets"),this.setWithExpiry("savedOpenBets",l,g.getTime()),m.push(this.callNodeApi("updatePredictions",{filter:{_id:l.map(e=>e._id)},data:{data:{status:E.PLACED}}}))),await(0,i.$logAsync)({Action:"Patching Predictions",Status:`With #${m.length} calls ${w.join(",")}`}),await Promise.all(m)}setBetCoolDown(e){let[t]=this.getWithExpiry("betCoolDown");t||(t={});const{now:a}=(0,s.getMTDates)();this.setWithExpiry("betCoolDown",{...t,[e]:!0},a.getTime()+T)}setHighestTotalStaked(){const[e]=this.getWithExpiry("highestTotalStaked");let t=0;if(this.settledBets&&(t=this.getBetsInfo().totalStaked),t>(e||0)){const{now:e}=(0,s.getMTDates)();this.setWithExpiry("highestTotalStaked",t,e.getTime()+D)}}async setQuickBet({team:e,forceBet:t,isLowOddsBet:a,isHighOddsBet:o,isPredictionUnderdog:r}){let s=[6,7,8,9,10];a&&(s=[11,12,13,14,15]),o&&(s=[5,4]),r&&(s=[3,2]);let l=this.getRangeBet(s);const{totalStaked:c,isDone:u,winnings:d}=this.getBetsInfo();c+l>=this.stakeLimit&&(u&&d<0||(l=this.stakeLimit-c));const{fBal:h}=await this.getMyCash();h<l&&(l=h),t&&(l=t),await(0,i.$logAsync)({Action:`Setting Quick Bet of ${l}`,Status:`${e}`});const m=await(0,n.waitForSelector)(g.CHECKER);if(m){await this.inputValueSetter(m,l.toFixed(2));const e=await(0,n.waitForSelector)(".bto-sb-data-inline button");e&&await(0,n.waitClick)(e)}return{bet:l}}async setAccountLimits(){await(0,i.$logAsync)({Action:"Setting Account Limits",Status:"fetching"});const e=await this.$API.setAccountLimit();return await(0,i.$logAsync)({Action:"Setting Account Limits",Status:`success ${e?"true":"false"} `}),e}sortActiveGames(e,t){const a=(0,l.getGameDetails)(e),o=(0,l.getGameDetails)(t),n=Math.abs(a.team1Score-a.team2Score),i=Math.abs(o.team1Score-o.team2Score);return n<i?1:n>i?-1:0}async reload(){return await(0,n.waitForCountdown)(e=>{(0,i.$log)({Action:"Reloading",Status:"waiting... "+e+" sec"})},{countdown:5}),(0,i.$log)({Action:"TriggerObservable",Status:"reload$",data:[1,2,3,4,5,6]}),!1}setStorageWithExpiry(e,t,a){const o={value:t,expiry:a};window.localStorage.setItem(e,JSON.stringify(o))}getStorageWithExpiry(e){const t=window.localStorage.getItem(e);if(!t)return[null,null];const a=JSON.parse(t),{now:o}=(0,s.getMTDates)();return o.getTime()>a.expiry?(window.localStorage.removeItem(e),[null,null]):[a.value,a.expiry]}}},(e,t)=>{"use strict";Object.defineProperty(t,"__esModule",{value:!0}),t.callNodeApi=void 0,t.callNodeApi={trigger:e=>{const t=window.ReactNativeWebView,a=JSON.stringify(e,(e,t)=>void 0===t?{}:t);t?t.postMessage(a):(console.log("gaga-------------------------------------callNodeApi with data",e,a),document.dispatchEvent(new CustomEvent("nodeApiTrigger",{detail:a})))},response:async()=>await new Promise(e=>{document.addEventListener("nodeApiResponse",t=>{e(t.detail.response)},!1)})}},(e,t)=>{"use strict";Object.defineProperty(t,"__esModule",{value:!0}),t.getLiveScore=t.getGameListLive=t.getGameDetails=t.getMoneyLines=t.getGameList=t.getGameListDom=t.scrollUntilVisible=t.normalizeGameName=t.getGameListVerified=t.verifyGameList=t.fetchLiveApi=void 0;const a=/money|winner/i,o=(e,...t)=>{for(const a of t){const t=null==e?void 0:e[a];if(null!=t&&""!==t)return String(t)}return""},n=e=>String(e||"").toLowerCase().replace(/[^a-z0-9]+/g,""),i=e=>e.outcomes||e.m||[],r=(e,t)=>{const a="home"===t?["home","player 1","p1"]:["away","player 2","p2"];return e.find(e=>a.includes(o(e,"name","n").trim().toLowerCase()))||null},s=e=>{var t;if(!e)return null;const a=null!==(t=e.odds)&&void 0!==t?t:e.o;if(null==a)return null;const o=parseFloat(String(a));return Number.isFinite(o)?o:null},l=(e,t)=>{var a;return null===e||null===t||Boolean(null!==(a=e.suspended)&&void 0!==a?a:e.su)},c=e=>{const t=o(e,"score","sc"),[a,n]=t.split(":");return[parseInt(a,10)||0,parseInt(n,10)||0]};t.fetchLiveApi=async()=>{try{const e=await fetch("https://bo-core.sports.playalberta.ca/rest/FEWHome/GetLiveMatchesMetaData?Culture=en-CA&IncludeOdds=true&TimeOffset=0&LocalCurrency=CAD",{credentials:"include",headers:{accept:"application/json"}});if(!e.ok)return[];const t=await e.json();return Array.isArray(t)?t:[]}catch(e){return[]}};t.verifyGameList=(e,t)=>{const u=new Map;for(const e of t)u.set(o(e,"matchId","mid"),e);const d=[];for(const t of e){const e=u.get(String(t.gameId));if(!e)continue;const h=(e.odds||[]).find(e=>a.test(o(e,"name","n")));if(!h)continue;const m=i(h),g=r(m,"home"),f=r(m,"away"),p=o(e,"homeTeam","ht"),y=o(e,"awayTeam","at");if(n(p)!==n(t.team1Name)||n(y)!==n(t.team2Name))continue;const w=s(g),v=s(f),[S,b]=c(e),$=l(g,w),A=l(f,v),D=Number($)+Number(A);d.push({...t,bet1Rate:null!=w?w:0,bet2Rate:null!=v?v:0,team1Score:S,team2Score:b,isBet1Suspended:$,isBet2Suspended:A,isSuspended:2===D,suspendedCount:D,spread:Math.abs(S-b)})}return d};t.getGameListVerified=async()=>{const e=await(0,t.getGameListLive)();if(!e.length)return e;const a=await(0,t.fetchLiveApi)();return a.length?(0,t.verifyGameList)(e,a):e};t.normalizeGameName=e=>e?e.replace(/<[^>]+>/g,"").replace(/\\s*\\([^)]*\\)\\s*/g,"").replace(/\\s+/g," ").trim().toLowerCase():"";const u=e=>new Promise(t=>setTimeout(t,e));t.scrollUntilVisible=async()=>new Promise(e=>{const t=()=>{window.innerHeight+window.scrollY>=document.body.offsetHeight-100?e(!0):(window.scrollBy(0,50),setTimeout(t,30))};t()});const d=e=>{e.forEach(e=>{const t=null==e?void 0:e.parentElement,o=null==t?void 0:t.querySelector(".bto-sb-event-label"),n=Array.from((null==o?void 0:o.querySelectorAll(".bto-sb-sport-right .bto-sb-market-labels .bto-sb-market-label"))||[]).map(e=>(e.textContent||"").trim()),i=e.querySelector(".bto-sb-event"),r=null==i?void 0:i.querySelector(".bto-sb-sport-right .bto-sb-markets:nth-child(1)"),s=null==i?void 0:i.querySelector(".bto-sb-sport-right .bto-sb-markets:nth-child(2)"),l=(e,t,a="money-line")=>{e<0||null==t||t.querySelectorAll(".bto-sb-odds").forEach((t,o)=>{o===e&&t.classList.add(a)})};if(!s)return;const c=n.findIndex(e=>a.test(e));l(c,r),l(c,s)})};t.getGameListDom=()=>{const e=Array.from(document.querySelectorAll(".bto-sb-events .bto-sb-event-item")).filter(e=>(0,t.getMoneyLines)(e));return d(e),e};t.getGameList=()=>{const e=Array.from(document.querySelectorAll(".bto-sb-events .bto-sb-event-item")).filter(e=>(0,t.getMoneyLines)(e));return d(e),e.map(e=>(0,t.getGameDetails)(e))};t.getMoneyLines=e=>{var t;const o=(null===(t=(null==e?void 0:e.parentElement).querySelector(".bto-sb-event-label"))||void 0===t?void 0:t.innerText)||"";return a.test(o)};t.getGameDetails=e=>{var t,a,o,n,i,r,s,l,c,u,d,h,m,g,f,p,y;const w=null===(t=null==e?void 0:e.parentElement)||void 0===t?void 0:t.parentElement,v=null===(a=null==w?void 0:w.querySelector(".bto-sb-teams a"))||void 0===a?void 0:a.href,S=null===(o=null==w?void 0:w.querySelector("h3"))||void 0===o?void 0:o.innerHTML,b=e.querySelector(".bto-sb-teams"),$=e.querySelector(".bto-sb-sport-right"),A=null==b?void 0:b.querySelector(".bto-sb-team-home"),D=null==b?void 0:b.querySelector(".bto-sb-team-away"),T=((null===(n=null==b?void 0:b.querySelector("a"))||void 0===n?void 0:n.href)||"").split("/"),O=T.pop(),M=T.pop();let E="";O?E=O.split("-")[1]:M&&(E=M.split("-")[1]);const C=e.classList.contains("justBet"),k=e.classList.contains("badBet"),I=null===(i=null==e?void 0:e.querySelector(".bto-sb-event-time"))||void 0===i?void 0:i.innerText,P=(null===(s=null===(r=null==A?void 0:A.querySelector(".bto-sb-team-name"))||void 0===r?void 0:r.innerText)||void 0===s?void 0:s.trim())||"",L=(null===(c=null===(l=null==D?void 0:D.querySelector(".bto-sb-team-name"))||void 0===l?void 0:l.innerText)||void 0===c?void 0:c.trim())||"",B=parseInt(((null===(d=null===(u=null==A?void 0:A.querySelector(".bto-sb-score"))||void 0===u?void 0:u.innerText)||void 0===d?void 0:d.trim())||"0").replace("\\n",""),10),_=parseInt(((null===(m=null===(h=null==D?void 0:D.querySelector(".bto-sb-score"))||void 0===h?void 0:h.innerText)||void 0===m?void 0:m.trim())||"0").replace("\\n",""),10),x=null==$?void 0:$.querySelector(".bto-sb-markets:nth-child(1) .money-line"),N=null==$?void 0:$.querySelector(".bto-sb-markets:nth-child(2) .money-line"),R=parseFloat(null==x?void 0:x.innerText)||0,j=parseFloat(null==N?void 0:N.innerText)||0,W=isNaN(parseFloat(null==x?void 0:x.innerText)),F=isNaN(parseFloat(null==N?void 0:N.innerText)),U=(null===(g=null==x?void 0:x.querySelector("button"))||void 0===g?void 0:g.classList.contains("bto-sb-odd-lock"))||"--"===(null===(f=null==x?void 0:x.innerText)||void 0===f?void 0:f.toString())||W,G=(null===(p=null==N?void 0:N.querySelector("button"))||void 0===p?void 0:p.classList.contains("bto-sb-odd-lock"))||"--"===(null===(y=null==N?void 0:N.innerText)||void 0===y?void 0:y.toString())||F,Y=[U,G].filter(Boolean),q=Y.length,H=2===(null==Y?void 0:Y.length);return{spread:Math.abs(B-_),game:S,bet1Rate:R,bet2Rate:j,team1Score:B,team2Score:_,team1Name:P,team2Name:L,homeTeam:P,awayTeam:L,isSuspended:H,justBet:C,badBet:k,suspendedCount:q,isBet1Suspended:U,isBet2Suspended:G,time:I,gameId:E,liveLink:v}};t.getGameListLive=async(e=1500)=>await(async(e=3e4)=>{const t=Date.now()+e;for(;Date.now()<t;){if(document.querySelectorAll(".bto-sb-event-item").length>0)return!0;await u(500)}return!1})()?(await(0,t.scrollUntilVisible)(),await u(e),(0,t.getGameList)()):[];t.getLiveScore=e=>{var t,a;const o=t=>{var a,o;const n=e.querySelector(`.bto-sb-teams ${t} .bto-sb-score`),i=null!==(o=null===(a=null==n?void 0:n.innerText)||void 0===a?void 0:a.replace(/\\s+/g,""))&&void 0!==o?o:"",r=parseInt(i,10);return{text:i||null,score:i&&Number.isFinite(r)?r:null}},n=o(".bto-sb-team-home"),i=o(".bto-sb-team-away");return{team1Score:n.score,team2Score:i.score,hasScore:null!==n.score&&null!==i.score,time:(null===(a=null===(t=null==e?void 0:e.querySelector(".bto-sb-event-time"))||void 0===t?void 0:t.innerText)||void 0===a?void 0:a.trim())||null,team1Text:n.text,team2Text:i.text}}},(e,t,a)=>{"use strict";Object.defineProperty(t,"__esModule",{value:!0}),t.DEFAULT_SAFETY_MARGIN=t.SPORT_CLOCK_RULES=t.MONITORED_GAMES=void 0,t.resolveSportRule=r,t.getUncoveredGames=function(){return t.MONITORED_GAMES.filter(e=>!r(e))},t.resolveRemainingTime=l,t.getRemainingTime=u,t.isUnderdogStillWorthBetting=function({activeGame:e,liveGameMatch:a,dogSide:o,score1:n,score2:i,safetyMargin:s=t.DEFAULT_SAFETY_MARGIN}){var l;const{team1Name:c,team2Name:d,game:h}=e,m="team1"===o?c:d,g="team1"===o?d:c,f=u({activeGame:e,liveGameMatch:a,score1:n,score2:i}),p=r(h),y="team1"===o?f.score1:f.score2,w="team1"===o?f.score2:f.score1,v=null!==y&&null!==w?y-w:null,S={isWorthBetting:null,reason:"",game:null!=h?h:null,mode:f.mode,dogName:m,favoriteName:g,dogScore:y,favoriteScore:w,deficit:v,clockSource:f.clockSource,scoreSource:f.scoreSource,clockLabel:f.clockLabel,periodNumber:f.periodNumber,secondsRemaining:f.secondsRemaining,confidence:f.confidence,requiredSeconds:null,unitsRemaining:f.unitsRemaining,requiredUnits:null,safetyMargin:s};if(!p)return{...S,reason:`No clock rule for sport "${null!=h?h:"unknown"}" — time check skipped`};if(null===v){const e=null===f.score1&&null===f.score2?"no scoreboard on the betslip or the feed":`only one side has a score (${f.score1}/${f.score2})`;return{...S,reason:`${e} — time check skipped`}}if(v>0)return{...S,isWorthBetting:!0,reason:`${m} leads by ${v} — comeback question does not apply`};if(0===v)return{...S,isWorthBetting:!0,reason:`Level score${f.clockLabel?` at ${f.clockLabel}`:""} — comeback question does not apply`};const b=Math.abs(v);if("clock"===p.mode){if(null===f.secondsRemaining)return{...S,reason:"Clock not readable from feed or DOM — time check skipped"};const e=b*p.secondsPerScoreUnit*s;return{...S,isWorthBetting:f.secondsRemaining>=e,requiredSeconds:Math.round(e),reason:f.secondsRemaining>=e?`${b} ${p.scoreUnit}(s) down, ${Math.round(f.secondsRemaining/60)} min left ≥ ${(e/60).toFixed(1)} min needed`:`${b} ${p.scoreUnit}(s) down, only ${Math.round(f.secondsRemaining/60)} min left < ${(e/60).toFixed(1)} min needed`}}if("open"===p.mode)return{...S,reason:`${null!=h?h:"this sport"} has an open-ended clock`+(null!==f.secondsRemaining?` (~${Math.round(f.secondsRemaining/60)} min estimated left)`:"")+" — deficit cannot be time-checked"};const $="innings"===p.mode?b:b+1;if(null===f.unitsRemaining)return{...S,requiredUnits:$,reason:`${p.scoreUnit} count not readable — time check skipped`};return{...S,isWorthBetting:f.unitsRemaining>=$,requiredUnits:$,reason:f.unitsRemaining>=$?`${b} ${p.scoreUnit}(s) down with ${f.unitsRemaining} ${p.scoreUnit}(s) left (~${Math.round((null!==(l=f.secondsRemaining)&&void 0!==l?l:0)/60)} min)`:`${b} ${p.scoreUnit}(s) down with only ${f.unitsRemaining} ${p.scoreUnit}(s) left (need ${$})`}};const o=a(19),n=a(14);t.MONITORED_GAMES=["eBasketball","Basketball","Beach Volleyball","Counter-Strike","Baseball","Hockey","Dota 2","Kings of Glory","League of Legends","Football","Valorant","Rainbow Six","Badminton","Ice Hockey","Cricket","Volleyball","Snooker","Darts","Tennis","Table Tennis","Table tennis"];const i={mode:"clock",periods:3,secondsPerPeriod:1200,direction:"down",secondsPerScoreUnit:400,scoreUnit:"goal"};function r(e){var a;const n=(0,o.normalizeGameName)(e);return n&&null!==(a=t.SPORT_CLOCK_RULES[n])&&void 0!==a?a:null}function s(e){return null!==e.minuteMark?60*e.minuteMark:null!==e.mmssSeconds?e.mmssSeconds:null}function l({game:e,clock:t,score1:a,score2:o}){var n;const i=r(e),l={secondsRemaining:null,unitsRemaining:null,source:"none",confidence:"unknown",clockLabel:null!==(n=t.periodLabel)&&void 0!==n?n:null,periodNumber:t.periodNumber};if(!i)return{...l,mode:"unknown",explanation:`No clock rule for "${null!=e?e:"unknown"}"`};if("clock"===i.mode){const e=function(e,t){var a;const o=t.periodNumber;if("down"===e.direction)return null===t.mmssSeconds&&null===o?null:(null!==(a=t.mmssSeconds)&&void 0!==a?a:e.secondsPerPeriod)+Math.max(0,e.periods-(null!=o?o:1))*e.secondsPerPeriod;const n=s(t);return null===n?null:Math.max(0,e.periods*e.secondsPerPeriod-n)}(i,t);return null===e?{...l,mode:i.mode,explanation:"Clock not readable from the feed or the DOM"}:{...l,secondsRemaining:Math.round(e),source:"clock",confidence:"derived",mode:i.mode,explanation:`${Math.round(e/60)} min left`+(t.periodLabel?` (${t.periodLabel})`:"")}}if("open"===i.mode){const e=s(t);if(null===e)return{...l,mode:i.mode,explanation:"Game clock not readable — remaining cannot be estimated"};const a=i.periods*i.secondsPerPeriod,o=Math.max(0,a-e);return{...l,secondsRemaining:Math.round(o),source:"estimate",confidence:"estimated",mode:i.mode,explanation:`${Math.round(e/60)} min played of ~${Math.round(a/60)} min expected, ~${Math.round(o/60)} min left`}}if("innings"===i.mode){if(null===t.periodNumber)return{...l,mode:i.mode,explanation:"Inning not readable from the feed or the DOM"};const e=Math.max(0,i.periods-(t.periodNumber-1));return{...l,unitsRemaining:e,secondsRemaining:Math.round(e*i.secondsPerPeriod),source:"units",confidence:"estimated",mode:i.mode,explanation:`${e} ${i.scoreUnit}(s) left (~${Math.round(e*i.secondsPerPeriod/60)} min)`}}const c=(null!=a?a:0)+(null!=o?o:0),u=Math.max(0,i.periods-c),d=u*i.secondsPerPeriod;return{...l,unitsRemaining:u,secondsRemaining:Math.round(d),source:"units",confidence:"estimated",mode:i.mode,explanation:`${u} ${i.scoreUnit}(s) left of ${i.periods} (~${Math.round(d/60)} min)`}}function c(e){return"number"==typeof e&&Number.isFinite(e)?e:null}function u({activeGame:e,liveGameMatch:t,score1:a,score2:o}){var i,r,s,u,d,h,m;const{team1Name:g,team2Name:f,team1Score:p,team2Score:y,time:w,game:v}=e,S=function(e){var t;return e&&"object"==typeof e?"matches"in e?null!==(t=e.match)&&void 0!==t?t:null:e:null}(t),b=(0,n.resolveScores)(S,g,f),$=null!==(i=c(b.team1Score))&&void 0!==i?i:c(void 0!==a?a:p),A=null!==(r=c(b.team2Score))&&void 0!==r?r:c(void 0!==o?o:y),D=null!==c(b.team1Score)&&null!==c(b.team2Score)?"feed":null!==$&&null!==A?"dom":"none",T=(0,n.parseClock)(null!==(s=null==S?void 0:S.clock)&&void 0!==s?s:null,null!==(u=null==S?void 0:S.period)&&void 0!==u?u:null),O=(0,n.parseClock)(null!=w?w:null,null),M=null!==T.mmssSeconds||null!==T.minuteMark,E=null!==O.mmssSeconds||null!==O.minuteMark,C=M?"feed":E?"dom":"none",k=l({game:v,clock:M?T:O,score1:$,score2:A});return{...k,clockLabel:null!==(d=k.clockLabel)&&void 0!==d?d:null!==(m=null!==(h=null==S?void 0:S.clock)&&void 0!==h?h:w)&&void 0!==m?m:null,clockSource:C,scoreSource:D,match:S,score1:$,score2:A}}t.SPORT_CLOCK_RULES={basketball:{mode:"clock",periods:4,secondsPerPeriod:720,direction:"down",secondsPerScoreUnit:27,scoreUnit:"point"},ebasketball:{mode:"clock",periods:4,secondsPerPeriod:300,direction:"down",secondsPerScoreUnit:27,scoreUnit:"point"},hockey:i,"ice hockey":i,football:{mode:"clock",periods:2,secondsPerPeriod:2700,direction:"up",secondsPerScoreUnit:1e3,scoreUnit:"goal"},baseball:{mode:"innings",periods:9,secondsPerPeriod:1200,direction:"up",secondsPerScoreUnit:0,scoreUnit:"run"},badminton:{mode:"sets",periods:3,secondsPerPeriod:1200,direction:"down",secondsPerScoreUnit:0,scoreUnit:"set"},"beach volleyball":{mode:"sets",periods:3,secondsPerPeriod:1320,direction:"down",secondsPerScoreUnit:0,scoreUnit:"set"},volleyball:{mode:"sets",periods:5,secondsPerPeriod:1560,direction:"down",secondsPerScoreUnit:0,scoreUnit:"set"},tennis:{mode:"sets",periods:3,secondsPerPeriod:2400,direction:"down",secondsPerScoreUnit:0,scoreUnit:"set"},"table tennis":{mode:"sets",periods:5,secondsPerPeriod:420,direction:"down",secondsPerScoreUnit:0,scoreUnit:"set"},snooker:{mode:"sets",periods:7,secondsPerPeriod:900,direction:"down",secondsPerScoreUnit:0,scoreUnit:"frame"},darts:{mode:"sets",periods:11,secondsPerPeriod:300,direction:"down",secondsPerScoreUnit:0,scoreUnit:"leg"},"counter-strike":{mode:"sets",periods:24,secondsPerPeriod:115,direction:"down",secondsPerScoreUnit:0,scoreUnit:"round"},valorant:{mode:"sets",periods:24,secondsPerPeriod:100,direction:"down",secondsPerScoreUnit:0,scoreUnit:"round"},"rainbow six":{mode:"sets",periods:12,secondsPerPeriod:180,direction:"down",secondsPerScoreUnit:0,scoreUnit:"round"},"league of legends":{mode:"open",periods:1,secondsPerPeriod:1920,direction:"up",secondsPerScoreUnit:0,scoreUnit:"objective"},"dota 2":{mode:"open",periods:1,secondsPerPeriod:2400,direction:"up",secondsPerScoreUnit:0,scoreUnit:"objective"},"kings of glory":{mode:"open",periods:1,secondsPerPeriod:1140,direction:"up",secondsPerScoreUnit:0,scoreUnit:"objective"},cricket:{mode:"open",periods:1,secondsPerPeriod:10800,direction:"up",secondsPerScoreUnit:0,scoreUnit:"run"}},t.DEFAULT_SAFETY_MARGIN=1.15},e=>{"use strict";e.exports=JSON.parse(\'{"JERO":["jeromeangeles4@yahoo.ca","Talpak123!",null,"3691dd8f-f06a-490b-a197-f1c18b0dbcc2",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-1","password":"gaga123123"}],{"latitude":53.5461,"longitude":-113.4938,"accuracy":50}],"ANNIE":["aarca@shaw.ca","Jc@ol1984",{"cashoutEmail":"aarca@shaw.ca","maintainCash":100,"fixedAmount":100},"31612fa1-edf5-4c03-87c1-7f1db70ef7b1",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-1","password":"gaga123123"}],{"latitude":53.5461,"longitude":-113.4938,"accuracy":50}],"MAKSE":["maksesguerra@gmail.com","Gaga123!@#",{"cashoutEmail":"maksesguerra@gmail.com","maintainCash":100,"fixedAmount":100},"33159f41-8327-45d4-a920-69f014b52080",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-1","password":"gaga123123"}],{"latitude":53.5461,"longitude":-113.4938,"accuracy":50}],"NNAS":["maksesguerra2021.nnas@gmail.com","Gaga123!@#",{"cashoutEmail":"makse@wealthsimple.me","maintainCash":100,"fixedAmount":100},"876245c7-85da-415c-9326-8a0aa24b7937",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-1","password":"gaga123123"}],{"latitude":53.5461,"longitude":-113.4938,"accuracy":50}],"BAJO":["von7.angeles@gmail.com","Talpak1!",null,"ccee5a9f-ed5b-46ee-88d4-59a93a9b1caf",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-1","password":"gaga123123"}],{"latitude":53.5461,"longitude":-113.4938,"accuracy":50}],"NORMS":["norm_candelaria@yahoo.com","Pacita1942!",{"cashoutEmail":"Norm_candelaria@yahoo.com","maintainCash":100,"fixedAmount":100},"bad7c4ca-de63-4989-a315-ee9165db94bc",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-2","password":"gaga123123"}],{"latitude":51.0447,"longitude":-114.0719,"accuracy":50}],"MORIS":["morris.candelaria.1964@gmail.com","Gaga123!@#",{"cashoutEmail":"morriscandelaria459@gmail.com","maintainCash":100,"fixedAmount":100},"1d87c778-ab69-4b65-975e-f8a0391e1eed",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-2","password":"gaga123123"}],{"latitude":51.0447,"longitude":-114.0719,"accuracy":50}],"LANNIE":["lanni.candelaria@yahoo.com","Admin123!@#",{"cashoutEmail":"janbee@wealthsimple.me","maintainCash":100,"fixedAmount":200},"20d146d3-dfcc-4d9e-8520-52ae7afbe5c8",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-2","password":"gaga123123"}],{"latitude":51.0447,"longitude":-114.0719,"accuracy":50}],"MERCI":["merci.esguerra@albertabet.online","Gaga123!@#",{"cashoutEmail":"janbee@wealthsimple.me","maintainCash":100,"fixedAmount":100},"423c7141-4215-4902-a43b-17fee1988736",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-2","password":"gaga123123"}],{"latitude":51.0447,"longitude":-114.0719,"accuracy":50}],"AMOS":["amos.salvatierra@yahoo.com","Admin123!@#",{"cashoutEmail":"janbee@wealthsimple.me","maintainCash":100,"fixedAmount":100},"29825914-7da3-4755-a694-7b27606873e6",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-2","password":"gaga123123"}],{"latitude":51.0447,"longitude":-114.0719,"accuracy":50}],"ILA":["ellatalpak1@gmail.com","Talpak1!",{"cashoutEmail":"von7.angeles@gmail.com","maintainCash":100,"fixedAmount":100},"33bd5f15-6aa5-4229-8225-db6d99dcb1c5",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-3","password":"gaga123123"}],{"latitude":53.5225,"longitude":-113.6244,"accuracy":55}],"JANBEE":["janbee.angeles@yahoo.com","Admin123!@#",null,"2bd769c9-cfd5-4502-9319-00c4e89c5cee",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-3","password":"gaga123123"}],{"latitude":53.5225,"longitude":-113.6244,"accuracy":55}],"SHIRLY":["shey1212@yahoo.com","Airieangeles12$",{"cashoutEmail":"shey1212@yahoo.com","maintainCash":100,"fixedAmount":200},"5f4424f8-b327-4788-af93-399351e90d78",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-3","password":"gaga123123"}],{"latitude":53.5225,"longitude":-113.6244,"accuracy":55}],"HINRICH":["richdor03@gmail.com","Heptane03///",{"cashoutEmail":"anawimyv@gmail.com","maintainCash":100,"fixedAmount":200},"0db77ae1-edce-4395-afde-67bf2ca5ee83",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-3","password":"gaga123123"}],{"latitude":53.5225,"longitude":-113.6244,"accuracy":55}],"KRISEL":["mkrisselle06@icloud.com","Krisselle2003",{"cashoutEmail":"mkrisselle08@gmail.com","maintainCash":100,"fixedAmount":200},"57a1544d-9d96-4b04-a9a4-60c174a50b00",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-3","password":"gaga123123"}],{"latitude":53.5225,"longitude":-113.6244,"accuracy":55}],"JEN":["jennifer_fecundo@hotmail.com","Woofwoof27.",null,"6819000d-b040-4937-9f81-e51d11f97e05",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-4","password":"gaga123123"}],{"latitude":51.0876,"longitude":-114.1297,"accuracy":55}],"PATRICE":["patrice.y28@hotmail.com","Zokozoye24@",{"cashoutEmail":"patrice.y28@hotmail.com","maintainCash":100,"fixedAmount":200},"ec63cc60-aaba-40f0-b2ae-30d814232e25",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-4","password":"gaga123123"}],{"latitude":51.0876,"longitude":-114.1297,"accuracy":55}],"JET":["mjvv032203@yahoo.com","waling2024",{"cashoutEmail":"mjvv032203@gmail.com","maintainCash":100,"fixedAmount":200},"8e773fee-6ba2-43fd-9fd2-22f168ba8c1a",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-5","password":"gaga123123"}],{"latitude":51.0876,"longitude":-114.1297,"accuracy":55}],"KRIS":["stephenkrisflora08@gmail.com","Admin123!@#",{"cashoutEmail":"stephenkrisflora08@gmail.com","maintainCash":100,"fixedAmount":200},"278500b2-3e54-4dd4-966b-5ff067a3b438",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-5","password":"gaga123123"}],{"latitude":51.0876,"longitude":-114.1297,"accuracy":55}],"DAREEN":["tuazondareen@gmail.com","tuazon03!",{"cashoutEmail":"dareentuazon@gmail.com","maintainCash":100,"fixedAmount":200},"d92c9ece-2d21-45f2-a118-35134797a5b3",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-5","password":"gaga123123"}],{"latitude":51.0876,"longitude":-114.1297,"accuracy":55}],"RON":["gavinoronald@outlook.com","Garry100699!",{"cashoutEmail":"gavinoronald@yahoo.com","maintainCash":100,"fixedAmount":200},"a5666cc2-6fbf-4048-a8d0-5b68bc8268b0",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-5","password":"gaga123123"}],{"latitude":53.4567,"longitude":-113.55,"accuracy":60}],"ALDRIN":["aldrin271985@gmail.com","Emmansophia$",null,"13e26d58-dd21-4c2f-ae31-c615f4d351fb",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-6","password":"gaga123123"}],{"latitude":53.4567,"longitude":-113.55,"accuracy":60}],"JOJO":["jojodantes@icloud.com","Nanayglo24",{"cashoutEmail":"dantes.reynaldo@ymail.com","maintainCash":100,"fixedAmount":200},"2b29d195-0e28-470e-9bf7-02420ee3d94b",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-6","password":"gaga123123"}],{"latitude":53.4567,"longitude":-113.55,"accuracy":60}],"PIA":["babypiatumaliuan@gmail.com","Massagetherapy",{"cashoutEmail":"babypiatumaliuan@gmail.com","maintainCash":100,"fixedAmount":200},"530808cb-c7a2-42b2-9d47-9b731f8bdba2",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-6","password":"gaga123123"}],{"latitude":53.4567,"longitude":-113.55,"accuracy":60}],"LEIZYL":["leizylpetilla23@gmail.com","Lumpia#1",{"cashoutEmail":"leizylpetilla23@gmail.com","maintainCash":100,"fixedAmount":200},"5eb95aa1-90f8-451b-8182-521f49ab2f4d",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-6","password":"gaga123123"}],{"latitude":53.4567,"longitude":-113.55,"accuracy":60}],"HANSEN":["do7please@gmail.com","Talpak123!",{"cashoutEmail":"von7.angeles@gmail.com","maintainCash":100,"fixedAmount":100},"2ae9ab67-514c-477d-ad94-505b264ea968",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-7","password":"gaga123123"}],{"latitude":50.9909,"longitude":-114.0731,"accuracy":60}],"MERS":["merciesguerra.gzz314@bumpmail.io","Admin123!@#",{"cashoutEmail":"mercyreyesesguerra@gmail.com","maintainCash":100,"fixedAmount":100},"88a4372f-324d-4e4a-ba18-da29ac2c101b",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-8","password":"gaga123123"}],{"latitude":50.9909,"longitude":-114.0731,"accuracy":60}],"TACIO":["ajanarcon3rd07@gmail.com","maLmon3rd07a",{"cashoutEmail":"ajanarcon3rd07@gmail.com","maintainCash":100,"fixedAmount":200},"20e9ca5b-4952-4101-9224-31b795e17c35",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-8","password":"gaga123123"}],{"latitude":50.9909,"longitude":-114.0731,"accuracy":60}],"LOURISSE":["lourissedeguzman@gmail.com","Lourissedg616",{"cashoutEmail":"lourissedeguzman@gmail.com","maintainCash":100,"fixedAmount":200},"8e31f956-1456-4353-a062-eee7d8643ff2",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-8","password":"gaga123123"}],{"latitude":50.9909,"longitude":-114.0731,"accuracy":60}],"TIN":["cmkristine03@gmail.com","October$03",{"cashoutEmail":"cmkristine03@gmail.com","maintainCash":100,"fixedAmount":200},"10ebfd05-f21a-4823-927b-f9bf6f16b31c",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-8","password":"gaga123123"}],{"latitude":50.9909,"longitude":-114.0731,"accuracy":60}],"LAN":["joji2211@yahoo.com","Admin123!@#",{"cashoutEmail":"joji2211@yahoo.com","maintainCash":100,"fixedAmount":100},"f3ac1cb4-2eda-4987-b27d-78e5f31ad1ef",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-9","password":"gaga123123"}],{"latitude":53.6026,"longitude":-113.3852,"accuracy":55}],"JOSHUA":["home321537@gmail.com","Admin123!@#",{"cashoutEmail":"aljo_7@yahoo.com","maintainCash":100,"fixedAmount":100},"01896c0b-5906-4c1a-a0ca-98ba860af165",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-9","password":"gaga123123"}],{"latitude":53.6026,"longitude":-113.3852,"accuracy":55}],"MARGA":["margapajanel@gmail.com","Cheesey19!",{"cashoutEmail":"nhickosinchongco@gmail.com","maintainCash":100,"fixedAmount":200},"cc0f77e2-fed7-421d-b954-c11614cd0024",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-9","password":"gaga123123"}],{"latitude":53.6026,"longitude":-113.3852,"accuracy":55}],"CJ":["cj.xns6ps@bumpmail.io","Admin123!@#",{"cashoutEmail":"ronkatsoris@yahoo.com","maintainCash":100,"fixedAmount":100},"bb35c80b-54fb-4eb5-b190-eb8664af8d53",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-9","password":"gaga123123"}],{"latitude":53.6026,"longitude":-113.3852,"accuracy":55}],"NORMITA":["normita@albertabet.online","Admin123!@#",{"cashoutEmail":"Norm_candelaria@yahoo.com","maintainCash":100,"fixedAmount":100},"2c5c9028-6771-48ad-af28-f13af10e0d20",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-10","password":"gaga123123"}],{"latitude":53.6026,"longitude":-113.3852,"accuracy":55}],"INGRID":["02ingridlopez@gmail.com","@02Lopez",{"cashoutEmail":"02ingridlopez@gmail.com","maintainCash":100,"fixedAmount":200},"3a213e98-18d4-45c7-b1db-dee0438ba10e",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-10","password":"gaga123123"}],{"latitude":51.0183,"longitude":-114.1264,"accuracy":55}],"GEM":["remma@albertabet.online","Admin123!@#",{"cashoutEmail":"gem1330@yahoo.com","maintainCash":100,"fixedAmount":200},"9a1874d0-bec5-4845-a10d-4ea5a68ff5f4",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-10","password":"gaga123123"}],{"latitude":51.0183,"longitude":-114.1264,"accuracy":55}],"LOU":["malou@albertabet.online","Admin123!@#",{"cashoutEmail":"loupingol@gmail.com","maintainCash":100,"fixedAmount":200},"ba8f017b-5b97-4700-9232-99cf532e9329",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-10","password":"gaga123123"}],{"latitude":51.0183,"longitude":-114.1264,"accuracy":55}],"ROMMI":["rommi@albertabet.online","Admin123!@#",{"cashoutEmail":"morriscandelaria459@gmail.com","maintainCash":100,"fixedAmount":100},"60d96e03-5ac8-41eb-909b-62a68f46ae09",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-10","password":"gaga123123"}],{"latitude":51.0183,"longitude":-114.1264,"accuracy":55}],"ELLA":["ella@albertabet.online","Admin123!@#",{"cashoutEmail":"ronkatsoris@yahoo.com","maintainCash":100,"fixedAmount":200},"37d9f3c8-e94e-46de-a533-4c1a4cbb8f4d",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-11","password":"gaga123123"}],{"latitude":51.0183,"longitude":-114.1264,"accuracy":55}],"KIM":["kim.villafloor@albertabet.online","Admin123!@#",{"cashoutEmail":"kimjay.villaflor@gmail.com","maintainCash":100,"fixedAmount":200},"eac08f70-e353-4878-9c1d-05932632c8ab",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-11","password":"gaga123123"}],{"latitude":53.4846,"longitude":-113.5164,"accuracy":65}],"MARY":["marydetecio@yahoo.com","RedPepper@24",{"cashoutEmail":"marydetecio@yahoo.com","maintainCash":100,"fixedAmount":200},"cd25a32e-27bb-4a70-ac95-5da390720fac",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-11","password":"gaga123123"}],{"latitude":53.4846,"longitude":-113.5164,"accuracy":65}],"MARILOU":["loupingol@gmail.com","Admin123!@#",{"cashoutEmail":"loupingol@gmail.com","maintainCash":100,"fixedAmount":200},"944a72c9-30b7-4fe3-a0ac-60c0ef39bbdf",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-11","password":"gaga123123"}],{"latitude":53.4846,"longitude":-113.5164,"accuracy":65}],"ELISA":["lisantiago74@yahoo.com","Libran1104",{"cashoutEmail":"lisantiago74@yahoo.com","maintainCash":100,"fixedAmount":200},"f1083951-a6a0-4c86-af53-d848e3288f86",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-9","password":"gaga123123"}],{"latitude":53.4846,"longitude":-113.5164,"accuracy":65}],"JAY":["jay.villafloor@albertabet.online","Admin123!@#",{"cashoutEmail":"mercyreyesesguerra@gmail.com","maintainCash":100,"fixedAmount":100},"fec0ab40-2a91-483f-8a52-2af7c383b37f",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-4","password":"gaga123123"}],{"latitude":51.1261,"longitude":-114.2101,"accuracy":65}],"CABDI":["cabdi.shakuur@janbeeangel.es","Admin123!@#",{"cashoutEmail":"thebetlogs@gmail.com","maintainCash":100,"fixedAmount":100},"fb08a0b1-cbd2-434a-98f3-73ee7269e345",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-4","password":"gaga123123"}],{"latitude":51.1261,"longitude":-114.2101,"accuracy":65}],"BROOKE":["brooke.girard@aol.com","Admin123!@#",{"cashoutEmail":"janbeeangeles@gmail.com","maintainCash":200,"fixedAmount":100},"4b63afc0-cebc-4c6f-b43d-53c6b7080934",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-4","password":"gaga123123"}],{"latitude":51.1261,"longitude":-114.2101,"accuracy":65}],"JUAN":["tuazondonjuan@gmail.com","tuaz0n1o!",{"cashoutEmail":"dareentuazon@gmail.com","maintainCash":100,"fixedAmount":200},"20159eea-03b6-4c92-9046-f776269711b4",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-5","password":"gaga123123"}],{"latitude":51.0876,"longitude":-114.1297,"accuracy":55}],"LITO":["carlito@albertabet.online","Admin123!@#",null,"f371666a-b0df-44a6-9832-2bd15bb089bb",[{"provider":"webshare","host":"p.webshare.io","port":80,"username":"talpakers-6","password":"gaga123123"}],{"latitude":51.0876,"longitude":-114.1297,"accuracy":55}]}\')}],t={};function a(o){var n=t[o];if(void 0!==n)return n.exports;var i=t[o]={exports:{}};return e[o].call(i.exports,i,i.exports,a),i.exports}a.d=(e,t)=>{for(var o in t)a.o(t,o)&&!a.o(e,o)&&Object.defineProperty(e,o,{enumerable:!0,get:t[o]})},a.o=(e,t)=>Object.prototype.hasOwnProperty.call(e,t),a.r=e=>{"undefined"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(e,"__esModule",{value:!0})};var o={};(()=>{"use strict";var e=o;Object.defineProperty(e,"__esModule",{value:!0});const t=a(1),n=a(12),i=a(13),r=a(15),s=a(3),l=a(16),c=a(17);class u{constructor(){this.$API=new i.Api,this.$DOM=new c.Dom,console.log("version-------------------------------------",r.version),globalObject?this.globalObject=JSON.parse(globalObject.replace(/[\\x00-\\x1F\\x7F-\\x9F]/g,"")):this.$DOM.reload().then(),console.log("globalObject-------------------------------------",this.globalObject),this.$API.globalObject=this.globalObject,this.$DOM.globalObject=this.globalObject,this.$DOM.$API=this.$API,this.init().then(),(0,t.autoReloadEvery15Minutes)(async()=>{await this.$DOM.callNodeApi("upsertUserData",{_id:this.globalObject.user._id}),await this.$DOM.reload()});const e=setInterval(()=>{const t=document.querySelector(".bto-col-right"),a=document.querySelector(".bto-sb-betslip");t&&a&&(Object.assign(t.style,{zIndex:999,position:"fixed",display:"block",width:"400px"}),Object.assign(a.style,{zIndex:999,position:"fixed",display:"block",top:"115px",width:"400px",height:"auto",maxHeight:"400px",overflowY:"auto",boxShadow:"0 10px 30px rgba(0, 0, 0, 0.35)",borderRadius:"12px",backgroundColor:"#ffffff"}));const o=document.querySelector(".bto-col-left"),n=document.querySelector(".bto-sb-widget-betbuilder-list");o&&(o.style.display="none",clearInterval(e)),n&&(n.style.display="none",clearInterval(e))},3e3)}async init(){var e,a,o,i,r,c,u;await(0,t.waitForCountdown)(e=>{(0,n.$log)({Action:"Initializing PlayAb",Status:"waiting... "+e+" sec"})},{countdown:5}),window.localStorage.removeItem("NeoGames_128_USER_SESSION_CREDENTIALS");const{now:d}=(0,s.getMTDates)(),h=d.getDay(),m=d.getHours(),g=1===h&&m<7,f=0===h&&m>=19,p=!g&&!f;if((0,n.$log)({Action:"Is Ready to Talpak?",Status:p}),!p){const e=Math.floor(3*Math.random())+1;(0,n.$log)({Action:"Is NOT Ready to Talpak! ",Status:JSON.stringify({waiting:`WAITING ${e} mins`,isMondayOvernight:g,isSundayNight:f})})}const{weekStart:y,weekEnd:w}=(0,s.getSundayToSaturdayDates)();await this.$DOM.loading();const v=await this.$API.getPromo();let S=await this.$DOM.isLoggedIn();if(!S){if(!await this.$DOM.canLogin()){const e=30,a=60,o=Math.floor(Math.random()*(a-e+1))+e;return await(0,t.waitForCountdown)(e=>{(0,n.$log)({Action:"There\'s currently an active session for this account",Status:"waiting... "+e+" sec"})},{countdown:o}),await(0,n.$logAsync)({Action:"Change User Go",Status:""}),await this.$DOM.reload()}if(await this.$DOM.login()){const e={_id:this.globalObject.email,data:{version:this.globalObject.version,codePushVersion:this.globalObject.codePushVersion}};await this.$DOM.updateUserData(e,"After Initial Login"),S=await this.$DOM.isLoggedIn(),S||(await this.$DOM.reCaptcha(),await this.$DOM.login())}if(await(0,t.waitForCountdown)(e=>{(0,n.$log)({Action:"Waiting",Status:e+" sec"})},{countdown:3}),S=await this.$DOM.isLoggedIn(3e4),this.$DOM.setWithExpiry("isLoggedIn",S,w.getTime()),S){const e=await this.$DOM.getUserSession();e&&(this.globalObject.email=this.$DOM.getEmail(e)),await this.$DOM.confirmEmail(this.globalObject.email);const t={_id:this.globalObject.email,data:{userSession:{...e||{}},version:this.globalObject.version,codePushVersion:this.globalObject.codePushVersion}};await this.$DOM.updateUserData(t,"After Fully Login")}if(!await this.$DOM.checkAccountIfStillAccessible())return await(0,n.$logAsync)({Action:"Change User",Status:""}),await this.$DOM.reload();await this.$DOM.deletePreviousYearData(),await(0,t.waitForCountdown)(e=>{(0,n.$log)({Action:"Waiting... After Fully Login",Status:e+" sec"})},{countdown:5})}if(S){await this.$DOM.closeCongratsModal();const d=await this.$DOM.callNodeApi("getUsersWithWeeklySummary",this.globalObject.email.toLowerCase());(null===(e=null==d?void 0:d.data)||void 0===e?void 0:e[0])&&(this.globalObject.user=d.data[0],this.$API.globalObject.user=d.data[0]);const h=await this.$DOM.getUserSession();if(h&&(this.globalObject.email=this.$DOM.getEmail(h),(0,n.$log)({Action:"TriggerObservable",Status:"userSession$",data:h}),await this.$DOM.processAutoCashout(h),await this.$DOM.updateEmail(h.Email),null===(a=h.GPD)||void 0===a?void 0:a.lastLogin)){const e=(Date.now()-new Date(h.GPD.lastLogin).getTime())/36e5;if(Number(e.toFixed(0))>=7)return await this.$API.logout(),await this.$DOM.reload()}const m=await this.$DOM.loopGetSettledBets(1,[]);this.$DOM.settledBets=null==m?void 0:m.filter(e=>{var t,a;const o=null===(a=null===(t=e.details)||void 0===t?void 0:t.i)||void 0===a?void 0:a[0].s;return!e.bty.includes("FreeBet")&&["Won","Lost"].includes(o)});const g=await this.$DOM.loopGetOpenBets(1,[]);if(this.$DOM.openBets=null==g?void 0:g.filter(e=>{var t,a;return!e.bty.includes("FreeBet")&&"Placed"===(null===(a=null===(t=e.details)||void 0===t?void 0:t.i)||void 0===a?void 0:a[0].s)&&(0,s.isWithinSundayToSaturdayWeek)(e.c)}),!this.$DOM.settledBets||!this.$DOM.openBets)return await this.$DOM.reload();await this.$DOM.updatePredictions([...this.$DOM.settledBets,...this.$DOM.openBets],"Both Open and Settled Bets");const{withdrawals:f,bonuses:p,allWithdrawals:S}=await this.$DOM.processBonusAndWithdrawalsAndReturnLatest(),{predictions:b,freeBets:$}=await this.$DOM.processFreeBetsAndPredictionForWeeklySummary();await(0,n.$logAsync)({Action:"Setting WeeklySummary",Status:"waiting..."});const A=this.$DOM.getWeeklySummary({withdrawals:f,bonuses:p,freeBets:$});let[D]=this.$DOM.getWithExpiry("savedWeeklySummary");D||(D={});const T=(0,l.deepCompare)(D,A);await(0,n.$logAsync)({Action:"WeeklySummary DeepCompare",Status:`is same ${T}`}),T||(this.$DOM.setWithExpiry("savedWeeklySummary",A,w.getTime()),await this.$DOM.callNodeApi("upsertWeeklySummary",A)),(0,n.$log)({Action:"TriggerObservable",Status:"weeklySummary$",data:A});const O=await this.$DOM.getLottoTickets(),M=await this.$DOM.loopGetDeposits(1,[]),E=await this.$DOM.loopGetPurchases(1,[]),C=(0,l.sum)(null==M?void 0:M.map(e=>e.Amount)),k=(0,l.sum)(null==S?void 0:S.map(e=>Math.abs(e.Amount))),I=(0,l.sum)(null==E?void 0:E.map(e=>e.Amount)),P=[...M||[]].sort((e,t)=>new Date(t.TransactionDateTime).getTime()-new Date(e.TransactionDateTime).getTime()),L={_id:this.globalObject.email,data:{userSession:{...h||{},TWO_FACTOR_AUTH:null===(o=this.globalObject.user.data.userSession)||void 0===o?void 0:o.TWO_FACTOR_AUTH},lottoTickets:O,totalDeposits:C,deposits:P,totalWithdrawals:k,totalPurchases:I,version:this.globalObject.version,codePushVersion:this.globalObject.codePushVersion}};let[B]=this.$DOM.getWithExpiry("savedUserDataWeeklyStatus");B||(B={});const _=(0,l.deepCompare)(B,L);await(0,n.$logAsync)({Action:"UserDataWeeklyStatus DeepCompare",Status:`is same ${_}`}),_||(this.$DOM.setWithExpiry("savedUserDataWeeklyStatus",L,w.getTime()),await this.$DOM.updateUserData(L,"Weekly Status")),window.openBets=this.$DOM.openBets,window.settledBets=this.$DOM.settledBets,(0,n.$log)({Action:"TriggerObservable",Status:"settleBets$",data:this.$DOM.settledBets}),(0,n.$log)({Action:"TriggerObservable",Status:"openBets$",data:this.$DOM.openBets}),(0,n.$log)({Action:"Set Session Cookie",Status:"waiting..."}),this.$DOM.setHighestTotalStaked();const x=await this.$DOM.getMyCash(),{isDone:N}=this.$DOM.getBetsInfo();if(N&&0!==(null===(i=this.$DOM.openBets)||void 0===i?void 0:i.length)){const[e,a]=[10,15],o=Math.floor(Math.random()*(60*a*1e3-60*e*1e3+1))+60*e*1e3,i=Math.floor(o/1e3),r=Math.floor(i/60),s=i%60;return(0,n.$log)({Action:"IS DONE Just waiting to finish the openBets ",Status:JSON.stringify({waiting:`WAITING ${r}m ${s}s`})}),await(0,t.delay)(o),await this.$DOM.reload()}const R=null===(r=this.globalObject.user.data.weeklySummary)||void 0===r?void 0:r.find(e=>e.data.weekStart===y.toISOString());"JANBEE"===this.globalObject.account&&(null==R||R.data.totalStaked);if(!v)return await(0,t.waitForCountdown)(e=>{(0,n.$log)({Action:"NO PROMO cooldown",Status:`${e} sec`})},{countdown:1200}),await this.$DOM.reload();if((0,n.$log)({Action:"Terminator Check",Status:"passing weekly summary for checking",data:A}),x.fBal&&b&&b.length>0&&!(null===(c=null==h?void 0:h.GPD)||void 0===c?void 0:c.PlayerIDVerificationRequired))await this.$DOM.closeCongratsModal(),await this.$DOM.initializeGameBot();else{let e="Unknown";x.fBal?b&&0!==b.length?(null===(u=null==h?void 0:h.GPD)||void 0===u?void 0:u.PlayerIDVerificationRequired)&&(e="Player ID verification is required"):e="Predictions are missing or empty":e="Missing cash.fBal",await(0,t.waitForCountdown)(t=>{(0,n.$log)({Action:e,Status:`${t} sec`})},{countdown:1200}),await(0,n.$logAsync)({Action:"Change User Go",Status:e})}}return await this.$DOM.reload()}}console.log("gaga-------------------------------------Play Ab Init"),setTimeout(()=>{new u,(0,n.$log)({Action:"PlayAb Init"})},300)})()})();';
     let activeAccounts = accounts;
     class StoreService {
       actionStatus$ = this.buildStore(
@@ -42542,7 +42542,7 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
       const [webviewId, setWebviewId] = reactExports.useState(0);
       const [reload, setReload] = reactExports.useState(0);
       const debouncedMethod = reactExports.useMemo(
-        () => debounce$1(
+        () => debounce(
           () => {
             $Store.actionStatus$[account].next({
               Action: "Why its stopping here ",
@@ -43254,121 +43254,6 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
         ) })
       ] });
     }
-    function _objectWithoutPropertiesLoose(r2, e) {
-      if (null == r2) return {};
-      var t = {};
-      for (var n in r2) if ({}.hasOwnProperty.call(r2, n)) {
-        if (-1 !== e.indexOf(n)) continue;
-        t[n] = r2[n];
-      }
-      return t;
-    }
-    var reactIs = { exports: {} };
-    var reactIs_production_min = {};
-    var hasRequiredReactIs_production_min;
-    function requireReactIs_production_min() {
-      if (hasRequiredReactIs_production_min) return reactIs_production_min;
-      hasRequiredReactIs_production_min = 1;
-      var b = "function" === typeof Symbol && Symbol.for, c = b ? /* @__PURE__ */ Symbol.for("react.element") : 60103, d = b ? /* @__PURE__ */ Symbol.for("react.portal") : 60106, e = b ? /* @__PURE__ */ Symbol.for("react.fragment") : 60107, f = b ? /* @__PURE__ */ Symbol.for("react.strict_mode") : 60108, g = b ? /* @__PURE__ */ Symbol.for("react.profiler") : 60114, h = b ? /* @__PURE__ */ Symbol.for("react.provider") : 60109, k = b ? /* @__PURE__ */ Symbol.for("react.context") : 60110, l = b ? /* @__PURE__ */ Symbol.for("react.async_mode") : 60111, m = b ? /* @__PURE__ */ Symbol.for("react.concurrent_mode") : 60111, n = b ? /* @__PURE__ */ Symbol.for("react.forward_ref") : 60112, p = b ? /* @__PURE__ */ Symbol.for("react.suspense") : 60113, q = b ? /* @__PURE__ */ Symbol.for("react.suspense_list") : 60120, r2 = b ? /* @__PURE__ */ Symbol.for("react.memo") : 60115, t = b ? /* @__PURE__ */ Symbol.for("react.lazy") : 60116, v = b ? /* @__PURE__ */ Symbol.for("react.block") : 60121, w = b ? /* @__PURE__ */ Symbol.for("react.fundamental") : 60117, x = b ? /* @__PURE__ */ Symbol.for("react.responder") : 60118, y = b ? /* @__PURE__ */ Symbol.for("react.scope") : 60119;
-      function z(a) {
-        if ("object" === typeof a && null !== a) {
-          var u = a.$$typeof;
-          switch (u) {
-            case c:
-              switch (a = a.type, a) {
-                case l:
-                case m:
-                case e:
-                case g:
-                case f:
-                case p:
-                  return a;
-                default:
-                  switch (a = a && a.$$typeof, a) {
-                    case k:
-                    case n:
-                    case t:
-                    case r2:
-                    case h:
-                      return a;
-                    default:
-                      return u;
-                  }
-              }
-            case d:
-              return u;
-          }
-        }
-      }
-      function A(a) {
-        return z(a) === m;
-      }
-      reactIs_production_min.AsyncMode = l;
-      reactIs_production_min.ConcurrentMode = m;
-      reactIs_production_min.ContextConsumer = k;
-      reactIs_production_min.ContextProvider = h;
-      reactIs_production_min.Element = c;
-      reactIs_production_min.ForwardRef = n;
-      reactIs_production_min.Fragment = e;
-      reactIs_production_min.Lazy = t;
-      reactIs_production_min.Memo = r2;
-      reactIs_production_min.Portal = d;
-      reactIs_production_min.Profiler = g;
-      reactIs_production_min.StrictMode = f;
-      reactIs_production_min.Suspense = p;
-      reactIs_production_min.isAsyncMode = function(a) {
-        return A(a) || z(a) === l;
-      };
-      reactIs_production_min.isConcurrentMode = A;
-      reactIs_production_min.isContextConsumer = function(a) {
-        return z(a) === k;
-      };
-      reactIs_production_min.isContextProvider = function(a) {
-        return z(a) === h;
-      };
-      reactIs_production_min.isElement = function(a) {
-        return "object" === typeof a && null !== a && a.$$typeof === c;
-      };
-      reactIs_production_min.isForwardRef = function(a) {
-        return z(a) === n;
-      };
-      reactIs_production_min.isFragment = function(a) {
-        return z(a) === e;
-      };
-      reactIs_production_min.isLazy = function(a) {
-        return z(a) === t;
-      };
-      reactIs_production_min.isMemo = function(a) {
-        return z(a) === r2;
-      };
-      reactIs_production_min.isPortal = function(a) {
-        return z(a) === d;
-      };
-      reactIs_production_min.isProfiler = function(a) {
-        return z(a) === g;
-      };
-      reactIs_production_min.isStrictMode = function(a) {
-        return z(a) === f;
-      };
-      reactIs_production_min.isSuspense = function(a) {
-        return z(a) === p;
-      };
-      reactIs_production_min.isValidElementType = function(a) {
-        return "string" === typeof a || "function" === typeof a || a === e || a === m || a === g || a === f || a === p || a === q || "object" === typeof a && null !== a && (a.$$typeof === t || a.$$typeof === r2 || a.$$typeof === h || a.$$typeof === k || a.$$typeof === n || a.$$typeof === w || a.$$typeof === x || a.$$typeof === y || a.$$typeof === v);
-      };
-      reactIs_production_min.typeOf = z;
-      return reactIs_production_min;
-    }
-    var hasRequiredReactIs;
-    function requireReactIs() {
-      if (hasRequiredReactIs) return reactIs.exports;
-      hasRequiredReactIs = 1;
-      {
-        reactIs.exports = requireReactIs_production_min();
-      }
-      return reactIs.exports;
-    }
-    var reactIsExports = requireReactIs();
     function _setPrototypeOf(t, e) {
       return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function(t2, e2) {
         return t2.__proto__ = e2, t2;
@@ -43377,103 +43262,6 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
     function _inheritsLoose(t, o) {
       t.prototype = Object.create(o.prototype), t.prototype.constructor = t, _setPrototypeOf(t, o);
     }
-    var reactDomExports = requireReactDom();
-    var handleRef = function handleRef2(ref, node) {
-      if (typeof ref === "function") {
-        ref(node);
-        return;
-      }
-      if (ref !== null && typeof ref === "object") {
-        ref.current = node;
-      }
-    };
-    var isRefObject = function isRefObject2(ref) {
-      return (
-        // https://github.com/facebook/react/blob/v16.8.2/packages/react-reconciler/src/ReactFiberCommitWork.js#L665
-        ref !== null && typeof ref === "object" && ref.hasOwnProperty("current")
-      );
-    };
-    var RefFindNode = /* @__PURE__ */ (function(_React$Component) {
-      _inheritsLoose(RefFindNode2, _React$Component);
-      function RefFindNode2() {
-        var _this;
-        for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
-          args[_key] = arguments[_key];
-        }
-        _this = _React$Component.call.apply(_React$Component, [this].concat(args)) || this;
-        _this.prevNode = void 0;
-        return _this;
-      }
-      var _proto = RefFindNode2.prototype;
-      _proto.componentDidMount = function componentDidMount() {
-        var currentNode = reactDomExports.findDOMNode(this);
-        this.prevNode = currentNode;
-        handleRef(this.props.innerRef, currentNode);
-      };
-      _proto.componentDidUpdate = function componentDidUpdate(prevProps) {
-        var currentNode = reactDomExports.findDOMNode(this);
-        if (this.prevNode !== currentNode) {
-          this.prevNode = currentNode;
-          handleRef(this.props.innerRef, currentNode);
-        }
-        if (prevProps.innerRef !== this.props.innerRef) {
-          handleRef(this.props.innerRef, currentNode);
-        }
-      };
-      _proto.componentWillUnmount = function componentWillUnmount() {
-        handleRef(this.props.innerRef, null);
-        delete this.prevNode;
-      };
-      _proto.render = function render() {
-        var children = this.props.children;
-        return children;
-      };
-      return RefFindNode2;
-    })(reactExports.Component);
-    var RefForward = /* @__PURE__ */ (function(_React$Component) {
-      _inheritsLoose(RefForward2, _React$Component);
-      function RefForward2() {
-        var _this;
-        for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
-          args[_key] = arguments[_key];
-        }
-        _this = _React$Component.call.apply(_React$Component, [this].concat(args)) || this;
-        _this.currentNode = void 0;
-        _this.handleRefOverride = function(node) {
-          var _this$props = _this.props, children = _this$props.children, innerRef = _this$props.innerRef;
-          handleRef(children.ref, node);
-          handleRef(innerRef, node);
-          _this.currentNode = node;
-        };
-        return _this;
-      }
-      var _proto = RefForward2.prototype;
-      _proto.componentDidUpdate = function componentDidUpdate(prevProps) {
-        if (prevProps.innerRef !== this.props.innerRef) {
-          handleRef(this.props.innerRef, this.currentNode);
-        }
-      };
-      _proto.componentWillUnmount = function componentWillUnmount() {
-        delete this.currentNode;
-      };
-      _proto.render = function render() {
-        var children = this.props.children;
-        return /* @__PURE__ */ reactExports.cloneElement(children, {
-          ref: this.handleRefOverride
-        });
-      };
-      return RefForward2;
-    })(reactExports.Component);
-    var _excluded = ["children", "innerRef"];
-    var Ref = function Ref2(props) {
-      var children = props.children, innerRef = props.innerRef, rest = _objectWithoutPropertiesLoose(props, _excluded);
-      var child = reactExports.Children.only(children);
-      var ElementType = reactIsExports.isForwardRef(child) ? RefForward : RefFindNode;
-      var childWithProps = child && rest && Object.keys(rest).length > 0 ? /* @__PURE__ */ reactExports.cloneElement(child, rest) : child;
-      return /* @__PURE__ */ reactExports.createElement(ElementType, {
-        innerRef
-      }, childWithProps);
-    };
     function _extends() {
       return _extends = Object.assign ? Object.assign.bind() : function(n) {
         for (var e = 1; e < arguments.length; e++) {
@@ -43488,18 +43276,18 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
     var freeSelf = typeof self == "object" && self && self.Object === Object && self;
     var root = freeGlobal || freeSelf || Function("return this")();
     var Symbol$1 = root.Symbol;
-    var objectProto$e = Object.prototype;
-    var hasOwnProperty$a = objectProto$e.hasOwnProperty;
-    var nativeObjectToString$2 = objectProto$e.toString;
+    var objectProto$c = Object.prototype;
+    var hasOwnProperty$9 = objectProto$c.hasOwnProperty;
+    var nativeObjectToString$1 = objectProto$c.toString;
     var symToStringTag$1 = Symbol$1 ? Symbol$1.toStringTag : void 0;
     function getRawTag(value) {
-      var isOwn = hasOwnProperty$a.call(value, symToStringTag$1), tag = value[symToStringTag$1];
+      var isOwn = hasOwnProperty$9.call(value, symToStringTag$1), tag = value[symToStringTag$1];
       try {
         value[symToStringTag$1] = void 0;
         var unmasked = true;
       } catch (e) {
       }
-      var result = nativeObjectToString$2.call(value);
+      var result = nativeObjectToString$1.call(value);
       if (unmasked) {
         if (isOwn) {
           value[symToStringTag$1] = tag;
@@ -43509,10 +43297,10 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
       }
       return result;
     }
-    var objectProto$d = Object.prototype;
-    var nativeObjectToString$1 = objectProto$d.toString;
+    var objectProto$b = Object.prototype;
+    var nativeObjectToString = objectProto$b.toString;
     function objectToString(value) {
-      return nativeObjectToString$1.call(value);
+      return nativeObjectToString.call(value);
     }
     var nullTag = "[object Null]", undefinedTag = "[object Undefined]";
     var symToStringTag = Symbol$1 ? Symbol$1.toStringTag : void 0;
@@ -43577,11 +43365,11 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
     }
     var reRegExpChar = /[\\^$.*+?()[\]{}|]/g;
     var reIsHostCtor = /^\[object .+?Constructor\]$/;
-    var funcProto$1 = Function.prototype, objectProto$c = Object.prototype;
+    var funcProto$1 = Function.prototype, objectProto$a = Object.prototype;
     var funcToString$1 = funcProto$1.toString;
-    var hasOwnProperty$9 = objectProto$c.hasOwnProperty;
+    var hasOwnProperty$8 = objectProto$a.hasOwnProperty;
     var reIsNative = RegExp(
-      "^" + funcToString$1.call(hasOwnProperty$9).replace(reRegExpChar, "\\$&").replace(/hasOwnProperty|(function).*?(?=\\\()| for .+?(?=\\\])/g, "$1.*?") + "$"
+      "^" + funcToString$1.call(hasOwnProperty$8).replace(reRegExpChar, "\\$&").replace(/hasOwnProperty|(function).*?(?=\\\()| for .+?(?=\\\])/g, "$1.*?") + "$"
     );
     function baseIsNative(value) {
       if (!isObject(value) || isMasked(value)) {
@@ -43608,21 +43396,21 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
       return result;
     }
     var HASH_UNDEFINED$2 = "__lodash_hash_undefined__";
-    var objectProto$b = Object.prototype;
-    var hasOwnProperty$8 = objectProto$b.hasOwnProperty;
+    var objectProto$9 = Object.prototype;
+    var hasOwnProperty$7 = objectProto$9.hasOwnProperty;
     function hashGet(key) {
       var data2 = this.__data__;
       if (nativeCreate) {
         var result = data2[key];
         return result === HASH_UNDEFINED$2 ? void 0 : result;
       }
-      return hasOwnProperty$8.call(data2, key) ? data2[key] : void 0;
+      return hasOwnProperty$7.call(data2, key) ? data2[key] : void 0;
     }
-    var objectProto$a = Object.prototype;
-    var hasOwnProperty$7 = objectProto$a.hasOwnProperty;
+    var objectProto$8 = Object.prototype;
+    var hasOwnProperty$6 = objectProto$8.hasOwnProperty;
     function hashHas(key) {
       var data2 = this.__data__;
-      return nativeCreate ? data2[key] !== void 0 : hasOwnProperty$7.call(data2, key);
+      return nativeCreate ? data2[key] !== void 0 : hasOwnProperty$6.call(data2, key);
     }
     var HASH_UNDEFINED$1 = "__lodash_hash_undefined__";
     function hashSet(key, value) {
@@ -43828,13 +43616,13 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
     function baseIsArguments(value) {
       return isObjectLike(value) && baseGetTag(value) == argsTag$2;
     }
-    var objectProto$9 = Object.prototype;
-    var hasOwnProperty$6 = objectProto$9.hasOwnProperty;
-    var propertyIsEnumerable$1 = objectProto$9.propertyIsEnumerable;
+    var objectProto$7 = Object.prototype;
+    var hasOwnProperty$5 = objectProto$7.hasOwnProperty;
+    var propertyIsEnumerable$1 = objectProto$7.propertyIsEnumerable;
     var isArguments = baseIsArguments(/* @__PURE__ */ (function() {
       return arguments;
     })()) ? baseIsArguments : function(value) {
-      return isObjectLike(value) && hasOwnProperty$6.call(value, "callee") && !propertyIsEnumerable$1.call(value, "callee");
+      return isObjectLike(value) && hasOwnProperty$5.call(value, "callee") && !propertyIsEnumerable$1.call(value, "callee");
     };
     var MAX_SAFE_INTEGER$1 = 9007199254740991;
     var reIsUint = /^(?:0|[1-9]\d*)$/;
@@ -43895,20 +43683,20 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
       }
       return index && index == length ? object : void 0;
     }
-    function baseSlice(array, start2, end2) {
+    function baseSlice(array, start, end) {
       var index = -1, length = array.length;
-      if (start2 < 0) {
-        start2 = -start2 > length ? 0 : length + start2;
+      if (start < 0) {
+        start = -start > length ? 0 : length + start;
       }
-      end2 = end2 > length ? length : end2;
-      if (end2 < 0) {
-        end2 += length;
+      end = end > length ? length : end;
+      if (end < 0) {
+        end += length;
       }
-      length = start2 > end2 ? 0 : end2 - start2 >>> 0;
-      start2 >>>= 0;
+      length = start > end ? 0 : end - start >>> 0;
+      start >>>= 0;
       var result = Array(length);
       while (++index < length) {
-        result[index] = array[index + start2];
+        result[index] = array[index + start];
       }
       return result;
     }
@@ -43924,20 +43712,20 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
     function identity(value) {
       return value;
     }
-    var nativeMax$2 = Math.max;
-    function overRest(func, start2, transform) {
-      start2 = nativeMax$2(start2 === void 0 ? func.length - 1 : start2, 0);
+    var nativeMax = Math.max;
+    function overRest(func, start, transform) {
+      start = nativeMax(start === void 0 ? func.length - 1 : start, 0);
       return function() {
-        var args = arguments, index = -1, length = nativeMax$2(args.length - start2, 0), array = Array(length);
+        var args = arguments, index = -1, length = nativeMax(args.length - start, 0), array = Array(length);
         while (++index < length) {
-          array[index] = args[start2 + index];
+          array[index] = args[start + index];
         }
         index = -1;
-        var otherArgs = Array(start2 + 1);
-        while (++index < start2) {
+        var otherArgs = Array(start + 1);
+        while (++index < start) {
           otherArgs[index] = args[index];
         }
-        otherArgs[start2] = transform(array);
+        otherArgs[start] = transform(array);
         return apply(func, this, otherArgs);
       };
     }
@@ -43980,14 +43768,10 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
       };
     }
     var setToString = shortOut(baseSetToString);
-    function baseRest(func, start2) {
-      return setToString(overRest(func, start2, identity), func + "");
+    function baseRest(func, start) {
+      return setToString(overRest(func, start, identity), func + "");
     }
     var invoke = baseRest(baseInvoke);
-    function _assertThisInitialized(e) {
-      if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
-      return e;
-    }
     function isUndefined(value) {
       return value === void 0;
     }
@@ -44120,12 +43904,12 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
     })();
     var nodeIsTypedArray = nodeUtil && nodeUtil.isTypedArray;
     var isTypedArray = nodeIsTypedArray ? baseUnary(nodeIsTypedArray) : baseIsTypedArray;
-    var objectProto$8 = Object.prototype;
-    var hasOwnProperty$5 = objectProto$8.hasOwnProperty;
+    var objectProto$6 = Object.prototype;
+    var hasOwnProperty$4 = objectProto$6.hasOwnProperty;
     function arrayLikeKeys(value, inherited) {
       var isArr = isArray(value), isArg = !isArr && isArguments(value), isBuff = !isArr && !isArg && isBuffer(value), isType = !isArr && !isArg && !isBuff && isTypedArray(value), skipIndexes = isArr || isArg || isBuff || isType, result = skipIndexes ? baseTimes(value.length, String) : [], length = result.length;
       for (var key in value) {
-        if (hasOwnProperty$5.call(value, key) && !(skipIndexes && // Safari 9 has enumerable `arguments.length` in strict mode.
+        if (hasOwnProperty$4.call(value, key) && !(skipIndexes && // Safari 9 has enumerable `arguments.length` in strict mode.
         (key == "length" || // Node.js 0.10 has enumerable non-index properties on buffers.
         isBuff && (key == "offset" || key == "parent") || // PhantomJS 2 has enumerable non-index properties on typed arrays.
         isType && (key == "buffer" || key == "byteLength" || key == "byteOffset") || // Skip index properties.
@@ -44135,9 +43919,9 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
       }
       return result;
     }
-    var objectProto$7 = Object.prototype;
+    var objectProto$5 = Object.prototype;
     function isPrototype(value) {
-      var Ctor = value && value.constructor, proto = typeof Ctor == "function" && Ctor.prototype || objectProto$7;
+      var Ctor = value && value.constructor, proto = typeof Ctor == "function" && Ctor.prototype || objectProto$5;
       return value === proto;
     }
     function overArg(func, transform) {
@@ -44146,15 +43930,15 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
       };
     }
     var nativeKeys = overArg(Object.keys, Object);
-    var objectProto$6 = Object.prototype;
-    var hasOwnProperty$4 = objectProto$6.hasOwnProperty;
+    var objectProto$4 = Object.prototype;
+    var hasOwnProperty$3 = objectProto$4.hasOwnProperty;
     function baseKeys(object) {
       if (!isPrototype(object)) {
         return nativeKeys(object);
       }
       var result = [];
       for (var key in Object(object)) {
-        if (hasOwnProperty$4.call(object, key) && key != "constructor") {
+        if (hasOwnProperty$3.call(object, key) && key != "constructor") {
           result.push(key);
         }
       }
@@ -44235,11 +44019,11 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
     function setCacheHas(value) {
       return this.__data__.has(value);
     }
-    function SetCache(values2) {
-      var index = -1, length = values2 == null ? 0 : values2.length;
+    function SetCache(values) {
+      var index = -1, length = values == null ? 0 : values.length;
       this.__data__ = new MapCache();
       while (++index < length) {
-        this.add(values2[index]);
+        this.add(values[index]);
       }
     }
     SetCache.prototype.add = SetCache.prototype.push = setCacheAdd;
@@ -44365,10 +44149,10 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
       }
       return false;
     }
-    function arrayPush(array, values2) {
-      var index = -1, length = values2.length, offset2 = array.length;
+    function arrayPush(array, values) {
+      var index = -1, length = values.length, offset = array.length;
       while (++index < length) {
-        array[offset2 + index] = values2[index];
+        array[offset + index] = values[index];
       }
       return array;
     }
@@ -44379,8 +44163,8 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
     function stubArray() {
       return [];
     }
-    var objectProto$5 = Object.prototype;
-    var propertyIsEnumerable = objectProto$5.propertyIsEnumerable;
+    var objectProto$3 = Object.prototype;
+    var propertyIsEnumerable = objectProto$3.propertyIsEnumerable;
     var nativeGetSymbols = Object.getOwnPropertySymbols;
     var getSymbols = !nativeGetSymbols ? stubArray : function(object) {
       if (object == null) {
@@ -44395,8 +44179,8 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
       return baseGetAllKeys(object, keys, getSymbols);
     }
     var COMPARE_PARTIAL_FLAG$3 = 1;
-    var objectProto$4 = Object.prototype;
-    var hasOwnProperty$3 = objectProto$4.hasOwnProperty;
+    var objectProto$2 = Object.prototype;
+    var hasOwnProperty$2 = objectProto$2.hasOwnProperty;
     function equalObjects(object, other, bitmask, customizer, equalFunc, stack) {
       var isPartial = bitmask & COMPARE_PARTIAL_FLAG$3, objProps = getAllKeys(object), objLength = objProps.length, othProps = getAllKeys(other), othLength = othProps.length;
       if (objLength != othLength && !isPartial) {
@@ -44405,7 +44189,7 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
       var index = objLength;
       while (index--) {
         var key = objProps[index];
-        if (!(isPartial ? key in other : hasOwnProperty$3.call(other, key))) {
+        if (!(isPartial ? key in other : hasOwnProperty$2.call(other, key))) {
           return false;
         }
       }
@@ -44470,8 +44254,8 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
     }
     var COMPARE_PARTIAL_FLAG$2 = 1;
     var argsTag = "[object Arguments]", arrayTag = "[object Array]", objectTag$1 = "[object Object]";
-    var objectProto$3 = Object.prototype;
-    var hasOwnProperty$2 = objectProto$3.hasOwnProperty;
+    var objectProto$1 = Object.prototype;
+    var hasOwnProperty$1 = objectProto$1.hasOwnProperty;
     function baseIsEqualDeep(object, other, bitmask, customizer, equalFunc, stack) {
       var objIsArr = isArray(object), othIsArr = isArray(other), objTag = objIsArr ? arrayTag : getTag(object), othTag = othIsArr ? arrayTag : getTag(other);
       objTag = objTag == argsTag ? objectTag$1 : objTag;
@@ -44489,7 +44273,7 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
         return objIsArr || isTypedArray(object) ? equalArrays(object, other, bitmask, customizer, equalFunc, stack) : equalByTag(object, other, objTag, bitmask, customizer, equalFunc, stack);
       }
       if (!(bitmask & COMPARE_PARTIAL_FLAG$2)) {
-        var objIsWrapped = objIsObj && hasOwnProperty$2.call(object, "__wrapped__"), othIsWrapped = othIsObj && hasOwnProperty$2.call(other, "__wrapped__");
+        var objIsWrapped = objIsObj && hasOwnProperty$1.call(object, "__wrapped__"), othIsWrapped = othIsObj && hasOwnProperty$1.call(other, "__wrapped__");
         if (objIsWrapped || othIsWrapped) {
           var objUnwrapped = objIsWrapped ? object.value() : object, othUnwrapped = othIsWrapped ? other.value() : other;
           stack || (stack = new Stack());
@@ -44642,73 +44426,6 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
       var length = array == null ? 0 : array.length;
       return !!length && baseIndexOf(array, value, 0) > -1;
     }
-    var getDefaultPropName = function getDefaultPropName2(prop) {
-      return "default" + (prop[0].toUpperCase() + prop.slice(1));
-    };
-    var getAutoControlledStateValue = function getAutoControlledStateValue2(propName, props, state, includeDefaults) {
-      var propValue = props[propName];
-      if (propValue !== void 0) return propValue;
-      {
-        var defaultProp = props[getDefaultPropName(propName)];
-        if (defaultProp !== void 0) return defaultProp;
-        if (state) {
-          var initialState = state[propName];
-          if (initialState !== void 0) return initialState;
-        }
-      }
-      if (propName === "checked") return false;
-      if (propName === "value") return props.multiple ? [] : "";
-    };
-    var ModernAutoControlledComponent = /* @__PURE__ */ (function(_React$Component) {
-      _inheritsLoose(ModernAutoControlledComponent2, _React$Component);
-      function ModernAutoControlledComponent2() {
-        var _this;
-        for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
-          args[_key] = arguments[_key];
-        }
-        _this = _React$Component.call.apply(_React$Component, [this].concat(args)) || this;
-        var _this$constructor = _this.constructor, autoControlledProps = _this$constructor.autoControlledProps, getAutoControlledStateFromProps = _this$constructor.getAutoControlledStateFromProps;
-        var state = invoke(_assertThisInitialized(_this), "getInitialAutoControlledState", _this.props) || {};
-        var initialAutoControlledState = autoControlledProps.reduce(function(acc, prop) {
-          acc[prop] = getAutoControlledStateValue(prop, _this.props, state);
-          return acc;
-        }, {});
-        _this.state = _extends({}, state, initialAutoControlledState, {
-          autoControlledProps,
-          getAutoControlledStateFromProps
-        });
-        return _this;
-      }
-      ModernAutoControlledComponent2.getDerivedStateFromProps = function getDerivedStateFromProps(props, state) {
-        var autoControlledProps = state.autoControlledProps, getAutoControlledStateFromProps = state.getAutoControlledStateFromProps;
-        var newStateFromProps = autoControlledProps.reduce(function(acc, prop) {
-          var isNextDefined = !isUndefined(props[prop]);
-          if (isNextDefined) acc[prop] = props[prop];
-          return acc;
-        }, {});
-        if (getAutoControlledStateFromProps) {
-          var computedState = getAutoControlledStateFromProps(props, _extends({}, state, newStateFromProps), state);
-          return _extends({}, newStateFromProps, computedState);
-        }
-        return newStateFromProps;
-      };
-      ModernAutoControlledComponent2.getAutoControlledStateFromProps = function getAutoControlledStateFromProps() {
-        return null;
-      };
-      return ModernAutoControlledComponent2;
-    })(React.Component);
-    function baseSome(collection, predicate) {
-      var result;
-      baseEach(collection, function(value, index, collection2) {
-        result = predicate(value, index, collection2);
-        return !result;
-      });
-      return !!result;
-    }
-    function some(collection, predicate, guard) {
-      var func = isArray(collection) ? arraySome : baseSome;
-      return func(collection, baseIteratee(predicate));
-    }
     var isNil$1 = function isNil2(children) {
       return children === null || children === void 0 || Array.isArray(children) && children.length === 0;
     };
@@ -44768,99 +44485,11 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
       }
       return numberToWord(val);
     };
-    var spreadableSymbol = Symbol$1 ? Symbol$1.isConcatSpreadable : void 0;
-    function isFlattenable(value) {
-      return isArray(value) || isArguments(value) || !!(spreadableSymbol && value && value[spreadableSymbol]);
-    }
-    function baseFlatten(array, depth, predicate, isStrict, result) {
-      var index = -1, length = array.length;
-      predicate || (predicate = isFlattenable);
-      result || (result = []);
-      while (++index < length) {
-        var value = array[index];
-        if (predicate(value)) {
-          {
-            arrayPush(result, value);
-          }
-        } else {
-          result[result.length] = value;
-        }
-      }
-      return result;
-    }
-    function baseAssignValue(object, key, value) {
-      if (key == "__proto__" && defineProperty) {
-        defineProperty(object, key, {
-          "configurable": true,
-          "enumerable": true,
-          "value": value,
-          "writable": true
-        });
-      } else {
-        object[key] = value;
-      }
-    }
-    var objectProto$2 = Object.prototype;
-    var hasOwnProperty$1 = objectProto$2.hasOwnProperty;
-    function assignValue(object, key, value) {
-      var objValue = object[key];
-      if (!(hasOwnProperty$1.call(object, key) && eq(objValue, value)) || value === void 0 && !(key in object)) {
-        baseAssignValue(object, key, value);
-      }
-    }
-    function baseSet(object, path, value, customizer) {
-      if (!isObject(object)) {
-        return object;
-      }
-      path = castPath(path, object);
-      var index = -1, length = path.length, lastIndex = length - 1, nested = object;
-      while (nested != null && ++index < length) {
-        var key = toKey(path[index]), newValue = value;
-        if (key === "__proto__" || key === "constructor" || key === "prototype") {
-          return object;
-        }
-        if (index != lastIndex) {
-          var objValue = nested[key];
-          newValue = void 0;
-          if (newValue === void 0) {
-            newValue = isObject(objValue) ? objValue : isIndex(path[index + 1]) ? [] : {};
-          }
-        }
-        assignValue(nested, key, newValue);
-        nested = nested[key];
-      }
-      return object;
-    }
-    function basePickBy(object, paths, predicate) {
-      var index = -1, length = paths.length, result = {};
-      while (++index < length) {
-        var path = paths[index], value = baseGet(object, path);
-        if (predicate(value, path)) {
-          baseSet(result, castPath(path, object), value);
-        }
-      }
-      return result;
-    }
-    function basePick(object, paths) {
-      return basePickBy(object, paths, function(value, path) {
-        return hasIn(object, path);
-      });
-    }
-    function flatten(array) {
-      var length = array == null ? 0 : array.length;
-      return length ? baseFlatten(array) : [];
-    }
-    function flatRest(func) {
-      return setToString(overRest(func, void 0, flatten), func + "");
-    }
-    var pick = flatRest(function(object, paths) {
-      return object == null ? {} : basePick(object, paths);
-    });
     var getPrototype = overArg(Object.getPrototypeOf, Object);
     var objectTag = "[object Object]";
-    var funcProto = Function.prototype, objectProto$1 = Object.prototype;
+    var funcProto = Function.prototype, objectProto = Object.prototype;
     var funcToString = funcProto.toString;
-    var hasOwnProperty = objectProto$1.hasOwnProperty;
+    var hasOwnProperty = objectProto.hasOwnProperty;
     var objectCtorString = funcToString.call(Object);
     function isPlainObject(value) {
       if (!isObjectLike(value) || baseGetTag(value) != objectTag) {
@@ -44887,264 +44516,22 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
       var func = isArray(collection) ? arrayMap : baseMap;
       return func(collection, baseIteratee(iteratee));
     }
-    var lib = { exports: {} };
-    var eventStack_production = {};
-    var exenv = { exports: {} };
-    var hasRequiredExenv;
-    function requireExenv() {
-      if (hasRequiredExenv) return exenv.exports;
-      hasRequiredExenv = 1;
-      (function(module2) {
-        (function() {
-          var canUseDOM = !!(typeof window !== "undefined" && window.document && window.document.createElement);
-          var ExecutionEnvironment = {
-            canUseDOM,
-            canUseWorkers: typeof Worker !== "undefined",
-            canUseEventListeners: canUseDOM && !!(window.addEventListener || window.attachEvent),
-            canUseViewport: canUseDOM && !!window.screen
-          };
-          if (module2.exports) {
-            module2.exports = ExecutionEnvironment;
-          } else {
-            window.ExecutionEnvironment = ExecutionEnvironment;
-          }
-        })();
-      })(exenv);
-      return exenv.exports;
-    }
-    var hasRequiredEventStack_production;
-    function requireEventStack_production() {
-      if (hasRequiredEventStack_production) return eventStack_production;
-      hasRequiredEventStack_production = 1;
-      Object.defineProperty(eventStack_production, "__esModule", { value: true });
-      var env2 = requireExenv();
-      var React2 = requireReact();
-      function _typeof2(e) {
-        return (_typeof2 = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(e2) {
-          return typeof e2;
-        } : function(e2) {
-          return e2 && "function" == typeof Symbol && e2.constructor === Symbol && e2 !== Symbol.prototype ? "symbol" : typeof e2;
-        })(e);
-      }
-      function _classCallCheck(e, t) {
-        if (!(e instanceof t)) throw new TypeError("Cannot call a class as a function");
-      }
-      function _defineProperties2(e, t) {
-        for (var n = 0; n < t.length; n++) {
-          var r2 = t[n];
-          r2.enumerable = r2.enumerable || false, r2.configurable = true, "value" in r2 && (r2.writable = true), Object.defineProperty(e, r2.key, r2);
-        }
-      }
-      function _createClass2(e, t, n) {
-        return t && _defineProperties2(e.prototype, t), e;
-      }
-      function _defineProperty2(e, t, n) {
-        return t in e ? Object.defineProperty(e, t, { value: n, enumerable: true, configurable: true, writable: true }) : e[t] = n, e;
-      }
-      function _inherits(e, t) {
-        if ("function" != typeof t && null !== t) throw new TypeError("Super expression must either be null or a function");
-        e.prototype = Object.create(t && t.prototype, { constructor: { value: e, writable: true, configurable: true } }), t && _setPrototypeOf2(e, t);
-      }
-      function _getPrototypeOf(e) {
-        return (_getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf : function(e2) {
-          return e2.__proto__ || Object.getPrototypeOf(e2);
-        })(e);
-      }
-      function _setPrototypeOf2(e, t) {
-        return (_setPrototypeOf2 = Object.setPrototypeOf || function(e2, t2) {
-          return e2.__proto__ = t2, e2;
-        })(e, t);
-      }
-      function _assertThisInitialized2(e) {
-        if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
-        return e;
-      }
-      function _possibleConstructorReturn(e, t) {
-        return !t || "object" != typeof t && "function" != typeof t ? _assertThisInitialized2(e) : t;
-      }
-      var EventSet = (function() {
-        function e(t) {
-          _classCallCheck(this, e), _defineProperty2(this, "handlers", void 0), this.handlers = t.slice(0);
-        }
-        return _createClass2(e, [{ key: "addHandlers", value: function(t) {
-          for (var n = this.handlers.slice(0), r2 = t.length, o = 0; o < r2; o += 1) n.push(t[o]);
-          return new e(n);
-        } }, { key: "dispatchEvent", value: function(e2, t) {
-          var n = this.handlers.length - 1;
-          if (t) {
-            for (var r2 = n; r2 >= 0; r2 -= 1) this.handlers[r2].called || (this.handlers[r2].called = true, this.handlers[r2](e2));
-            for (var o = n; o >= 0; o -= 1) this.handlers[o].called = false;
-          } else {
-            (0, this.handlers[n])(e2);
-          }
-        } }, { key: "hasHandlers", value: function() {
-          return this.handlers.length > 0;
-        } }, { key: "removeHandlers", value: function(t) {
-          for (var n = [], r2 = this.handlers.length, o = 0; o < r2; o += 1) {
-            var a = this.handlers[o];
-            -1 === t.indexOf(a) && n.push(a);
-          }
-          return new e(n);
-        } }]), e;
-      })();
-      function cloneMap(e) {
-        var t = /* @__PURE__ */ new Map();
-        return e.forEach(function(e2, n) {
-          t.set(n, e2);
-        }), t;
-      }
-      function normalizeHandlers(e) {
-        return Array.isArray(e) ? e : [e];
-      }
-      var isRefObject2 = function(e) {
-        return null !== e && "object" === _typeof2(e) && e.hasOwnProperty("current");
-      };
-      function normalizeTarget(e) {
-        return "document" === e ? document : "window" === e ? window : isRefObject2(e) ? e.current || document : e || document;
-      }
-      var EventPool = (function() {
-        function e(t, n) {
-          _classCallCheck(this, e), _defineProperty2(this, "handlerSets", void 0), _defineProperty2(this, "poolName", void 0), this.handlerSets = n, this.poolName = t;
-        }
-        return _createClass2(e, [{ key: "addHandlers", value: function(t, n) {
-          var r2 = cloneMap(this.handlerSets);
-          if (r2.has(t)) {
-            var o = r2.get(t);
-            r2.set(t, o.addHandlers(n));
-          } else r2.set(t, new EventSet(n));
-          return new e(this.poolName, r2);
-        } }, { key: "dispatchEvent", value: function(e2, t) {
-          var n = this.handlerSets.get(e2), r2 = "default" === this.poolName;
-          n && n.dispatchEvent(t, r2);
-        } }, { key: "hasHandlers", value: function(e2) {
-          if (!e2) return this.handlerSets.size > 0;
-          var t = this.handlerSets.get(e2);
-          return !!t && t.hasHandlers();
-        } }, { key: "removeHandlers", value: function(t, n) {
-          var r2 = cloneMap(this.handlerSets);
-          if (!r2.has(t)) return new e(this.poolName, r2);
-          var o = r2.get(t).removeHandlers(n);
-          return o.hasHandlers() ? r2.set(t, o) : r2.delete(t), new e(this.poolName, r2);
-        } }]), e;
-      })();
-      _defineProperty2(EventPool, "createByType", function(e, t, n) {
-        var r2 = /* @__PURE__ */ new Map();
-        return r2.set(t, new EventSet(n)), new EventPool(e, r2);
-      });
-      var EventTarget = (function() {
-        function e(t) {
-          var n = this;
-          _classCallCheck(this, e), _defineProperty2(this, "handlers", /* @__PURE__ */ new Map()), _defineProperty2(this, "pools", /* @__PURE__ */ new Map()), _defineProperty2(this, "target", void 0), _defineProperty2(this, "createEmitter", function(e2) {
-            return function(t2) {
-              n.pools.forEach(function(n2) {
-                n2.dispatchEvent(e2, t2);
-              });
-            };
-          }), this.target = t;
-        }
-        return _createClass2(e, [{ key: "addHandlers", value: function(e2, t, n) {
-          if (this.pools.has(e2)) {
-            var r2 = this.pools.get(e2);
-            this.pools.set(e2, r2.addHandlers(t, n));
-          } else this.pools.set(e2, EventPool.createByType(e2, t, n));
-          this.handlers.has(t) || this.addTargetHandler(t);
-        } }, { key: "hasHandlers", value: function() {
-          return this.handlers.size > 0;
-        } }, { key: "removeHandlers", value: function(e2, t, n) {
-          if (this.pools.has(e2)) {
-            var r2 = this.pools.get(e2).removeHandlers(t, n);
-            r2.hasHandlers() ? this.pools.set(e2, r2) : this.pools.delete(e2);
-            var o = false;
-            this.pools.forEach(function(e3) {
-              return o = o || e3.hasHandlers(t);
-            }), o || this.removeTargetHandler(t);
-          }
-        } }, { key: "addTargetHandler", value: function(e2) {
-          var t = this.createEmitter(e2);
-          this.handlers.set(e2, t), this.target.addEventListener(e2, t, true);
-        } }, { key: "removeTargetHandler", value: function(e2) {
-          this.handlers.has(e2) && (this.target.removeEventListener(e2, this.handlers.get(e2), true), this.handlers.delete(e2));
-        } }]), e;
-      })(), EventStack2 = (function() {
-        function e() {
-          var t = this;
-          _classCallCheck(this, e), _defineProperty2(this, "targets", /* @__PURE__ */ new Map()), _defineProperty2(this, "getTarget", function(e2) {
-            var n = !(arguments.length > 1 && void 0 !== arguments[1]) || arguments[1], r2 = normalizeTarget(e2);
-            if (t.targets.has(r2)) return t.targets.get(r2);
-            if (!n) return null;
-            var o = new EventTarget(r2);
-            return t.targets.set(r2, o), o;
-          }), _defineProperty2(this, "removeTarget", function(e2) {
-            t.targets.delete(normalizeTarget(e2));
-          });
-        }
-        return _createClass2(e, [{ key: "sub", value: function(e2, t) {
-          var n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
-          if (env2.canUseDOM) {
-            var r2 = n.target, o = void 0 === r2 ? document : r2, a = n.pool, s = void 0 === a ? "default" : a;
-            this.getTarget(o).addHandlers(s, e2, normalizeHandlers(t));
-          }
-        } }, { key: "unsub", value: function(e2, t) {
-          var n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
-          if (env2.canUseDOM) {
-            var r2 = n.target, o = void 0 === r2 ? document : r2, a = n.pool, s = void 0 === a ? "default" : a, i = this.getTarget(o, false);
-            i && (i.removeHandlers(s, e2, normalizeHandlers(t)), i.hasHandlers() || this.removeTarget(o));
-          }
-        } }]), e;
-      })(), instance = new EventStack2(), EventStack$1 = (function(e) {
-        function t() {
-          return _classCallCheck(this, t), _possibleConstructorReturn(this, _getPrototypeOf(t).apply(this, arguments));
-        }
-        return _inherits(t, React2.PureComponent), _createClass2(t, [{ key: "componentDidMount", value: function() {
-          this.subscribe(this.props);
-        } }, { key: "componentDidUpdate", value: function(e2) {
-          this.unsubscribe(e2), this.subscribe(this.props);
-        } }, { key: "componentWillUnmount", value: function() {
-          this.unsubscribe(this.props);
-        } }, { key: "subscribe", value: function(e2) {
-          var t2 = e2.name, n = e2.on, r2 = e2.pool, o = e2.target;
-          instance.sub(t2, n, { pool: r2, target: o });
-        } }, { key: "unsubscribe", value: function(e2) {
-          var t2 = e2.name, n = e2.on, r2 = e2.pool, o = e2.target;
-          instance.unsub(t2, n, { pool: r2, target: o });
-        } }, { key: "render", value: function() {
-          return null;
-        } }]), t;
-      })();
-      _defineProperty2(EventStack$1, "defaultProps", { pool: "default", target: "document" }), EventStack$1.propTypes = {}, eventStack_production.instance = instance, eventStack_production.default = EventStack$1;
-      return eventStack_production;
-    }
-    var hasRequiredLib;
-    function requireLib() {
-      if (hasRequiredLib) return lib.exports;
-      hasRequiredLib = 1;
-      var stack;
-      {
-        stack = requireEventStack_production();
-      }
-      lib.exports = stack.default;
-      lib.exports.instance = stack.instance;
-      return lib.exports;
-    }
-    var libExports = requireLib();
-    const EventStack = /* @__PURE__ */ getDefaultExportFromCjs(libExports);
-    const eventStack = libExports.instance;
     function noop() {
     }
     var INFINITY = 1 / 0;
-    var createSet = !(Set$1 && 1 / setToArray(new Set$1([, -0]))[1] == INFINITY) ? noop : function(values2) {
-      return new Set$1(values2);
+    var createSet = !(Set$1 && 1 / setToArray(new Set$1([, -0]))[1] == INFINITY) ? noop : function(values) {
+      return new Set$1(values);
     };
     var LARGE_ARRAY_SIZE = 200;
     function baseUniq(array, iteratee, comparator) {
-      var index = -1, includes2 = arrayIncludes, length = array.length, isCommon = true, result = [], seen = result;
+      var index = -1, includes = arrayIncludes, length = array.length, isCommon = true, result = [], seen = result;
       if (length >= LARGE_ARRAY_SIZE) {
         var set = createSet(array);
         if (set) {
           return setToArray(set);
         }
         isCommon = false;
-        includes2 = cacheHas;
+        includes = cacheHas;
         seen = new SetCache();
       } else {
         seen = result;
@@ -45161,7 +44548,7 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
               }
             }
             result.push(value);
-          } else if (!includes2(seen, computed, comparator)) {
+          } else if (!includes(seen, computed, comparator)) {
             if (seen !== result) {
               seen.push(computed);
             }
@@ -45279,64 +44666,6 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
       if (props.href) return "a";
       return defaultProps.as || "div";
     }
-    function baseValues(object, props) {
-      return arrayMap(props, function(key) {
-        return object[key];
-      });
-    }
-    function values(object) {
-      return object == null ? [] : baseValues(object, keys(object));
-    }
-    var nativeMax$1 = Math.max;
-    function includes(collection, value, fromIndex, guard) {
-      collection = isArrayLike(collection) ? collection : values(collection);
-      fromIndex = fromIndex && true ? toInteger(fromIndex) : 0;
-      var length = collection.length;
-      if (fromIndex < 0) {
-        fromIndex = nativeMax$1(length + fromIndex, 0);
-      }
-      return isString(collection) ? fromIndex <= length && collection.indexOf(value, fromIndex) > -1 : !!length && baseIndexOf(collection, value, fromIndex) > -1;
-    }
-    var hasDocument = typeof document === "object" && document !== null;
-    var hasWindow = typeof window === "object" && window !== null && window.self === window;
-    var isBrowser = function isBrowser2() {
-      return !isNil(isBrowser2.override) ? isBrowser2.override : hasDocument && hasWindow;
-    };
-    var nativeMax = Math.max, nativeMin$1 = Math.min;
-    function baseInRange(number, start2, end2) {
-      return number >= nativeMin$1(start2, end2) && number < nativeMax(start2, end2);
-    }
-    function inRange(number, start2, end2) {
-      start2 = toFinite(start2);
-      if (end2 === void 0) {
-        end2 = start2;
-        start2 = 0;
-      } else {
-        end2 = toFinite(end2);
-      }
-      number = toNumber(number);
-      return baseInRange(number, start2, end2);
-    }
-    function head(array) {
-      return array && array.length ? array[0] : void 0;
-    }
-    var doesNodeContainClick = function doesNodeContainClick2(node, e) {
-      if (some([e, node], isNil)) return false;
-      if (e.target) {
-        invoke(e.target, "setAttribute", "data-suir-click-target", true);
-        if (document.querySelector("[data-suir-click-target=true]")) {
-          invoke(e.target, "removeAttribute", "data-suir-click-target");
-          return node.contains(e.target);
-        }
-      }
-      var clientX = e.clientX, clientY = e.clientY;
-      if (some([clientX, clientY], isNil)) return false;
-      var clientRects = node.getClientRects();
-      if (!node.offsetWidth || !node.offsetHeight || !clientRects || !clientRects.length) return false;
-      var _first2 = head(clientRects), top2 = _first2.top, bottom2 = _first2.bottom, left2 = _first2.left, right2 = _first2.right;
-      if (some([top2, bottom2, left2, right2], isNil)) return false;
-      return inRange(clientY, top2, bottom2 + 1e-3) && inRange(clientX, left2, right2 + 1e-3);
-    };
     function IconGroup(props) {
       var children = props.children, className = props.className, content = props.content, size = props.size;
       var classes = clsx(size, "icons", className);
@@ -45407,633 +44736,6 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
         name: value
       };
     });
-    var keyboardKey_1;
-    var hasRequiredKeyboardKey;
-    function requireKeyboardKey() {
-      if (hasRequiredKeyboardKey) return keyboardKey_1;
-      hasRequiredKeyboardKey = 1;
-      var isObject2 = function isObject3(val) {
-        return val !== null && !Array.isArray(val) && typeof val === "object";
-      };
-      var codes = {
-        // ----------------------------------------
-        // By Code
-        // ----------------------------------------
-        3: "Cancel",
-        6: "Help",
-        8: "Backspace",
-        9: "Tab",
-        12: "Clear",
-        13: "Enter",
-        16: "Shift",
-        17: "Control",
-        18: "Alt",
-        19: "Pause",
-        20: "CapsLock",
-        27: "Escape",
-        28: "Convert",
-        29: "NonConvert",
-        30: "Accept",
-        31: "ModeChange",
-        32: " ",
-        33: "PageUp",
-        34: "PageDown",
-        35: "End",
-        36: "Home",
-        37: "ArrowLeft",
-        38: "ArrowUp",
-        39: "ArrowRight",
-        40: "ArrowDown",
-        41: "Select",
-        42: "Print",
-        43: "Execute",
-        44: "PrintScreen",
-        45: "Insert",
-        46: "Delete",
-        48: ["0", ")"],
-        49: ["1", "!"],
-        50: ["2", "@"],
-        51: ["3", "#"],
-        52: ["4", "$"],
-        53: ["5", "%"],
-        54: ["6", "^"],
-        55: ["7", "&"],
-        56: ["8", "*"],
-        57: ["9", "("],
-        91: "OS",
-        93: "ContextMenu",
-        144: "NumLock",
-        145: "ScrollLock",
-        181: "VolumeMute",
-        182: "VolumeDown",
-        183: "VolumeUp",
-        186: [";", ":"],
-        187: ["=", "+"],
-        188: [",", "<"],
-        189: ["-", "_"],
-        190: [".", ">"],
-        191: ["/", "?"],
-        192: ["`", "~"],
-        219: ["[", "{"],
-        220: ["\\", "|"],
-        221: ["]", "}"],
-        222: ["'", '"'],
-        224: "Meta",
-        225: "AltGraph",
-        246: "Attn",
-        247: "CrSel",
-        248: "ExSel",
-        249: "EraseEof",
-        250: "Play",
-        251: "ZoomOut"
-      };
-      for (var i = 0; i < 24; i += 1) {
-        codes[112 + i] = "F" + (i + 1);
-      }
-      for (var j = 0; j < 26; j += 1) {
-        var n = j + 65;
-        codes[n] = [String.fromCharCode(n + 32), String.fromCharCode(n)];
-      }
-      var keyboardKey2 = {
-        codes,
-        /**
-         * Get the `keyCode` or `which` value from a keyboard event or `key` name.
-         * @param {string|object} eventOrKey A keyboard event-like object or `key` name.
-         * @param {string} [eventOrKey.key] If object, it must have one of these keys.
-         * @param {number} [eventOrKey.keyCode] If object, it must have one of these keys.
-         * @param {number} [eventOrKey.which] If object, it must have one of these keys.
-         * @returns {number|undefined}
-         */
-        getCode: function getCode(eventOrKey) {
-          if (isObject2(eventOrKey)) {
-            return eventOrKey.keyCode || eventOrKey.which || this[eventOrKey.key];
-          }
-          return this[eventOrKey];
-        },
-        /**
-         * Get the key name from a keyboard event, `keyCode`, or `which` value.
-         * @param {number|object} eventOrCode A keyboard event-like object or key code.
-         * @param {string} [eventOrCode.key] If object with a `key` name, it will be returned.
-         * @param {number} [eventOrCode.keyCode] If object, it must have one of these keys.
-         * @param {number} [eventOrCode.which] If object, it must have one of these keys.
-         * @param {boolean} [eventOrCode.shiftKey] If object, it must have one of these keys.
-         * @returns {string|undefined}
-         */
-        getKey: function getKey(eventOrCode) {
-          var isEvent = isObject2(eventOrCode);
-          if (isEvent && eventOrCode.key) {
-            return eventOrCode.key;
-          }
-          var name = codes[isEvent ? eventOrCode.keyCode || eventOrCode.which : eventOrCode];
-          if (Array.isArray(name)) {
-            if (isEvent) {
-              name = name[eventOrCode.shiftKey ? 1 : 0];
-            } else {
-              name = name[0];
-            }
-          }
-          return name;
-        },
-        // ----------------------------------------
-        // By Name
-        // ----------------------------------------
-        // declare these manually for static analysis
-        Cancel: 3,
-        Help: 6,
-        Backspace: 8,
-        Tab: 9,
-        Clear: 12,
-        Enter: 13,
-        Shift: 16,
-        Control: 17,
-        Alt: 18,
-        Pause: 19,
-        CapsLock: 20,
-        Escape: 27,
-        Convert: 28,
-        NonConvert: 29,
-        Accept: 30,
-        ModeChange: 31,
-        " ": 32,
-        PageUp: 33,
-        PageDown: 34,
-        End: 35,
-        Home: 36,
-        ArrowLeft: 37,
-        ArrowUp: 38,
-        ArrowRight: 39,
-        ArrowDown: 40,
-        Select: 41,
-        Print: 42,
-        Execute: 43,
-        PrintScreen: 44,
-        Insert: 45,
-        Delete: 46,
-        0: 48,
-        ")": 48,
-        1: 49,
-        "!": 49,
-        2: 50,
-        "@": 50,
-        3: 51,
-        "#": 51,
-        4: 52,
-        $: 52,
-        5: 53,
-        "%": 53,
-        6: 54,
-        "^": 54,
-        7: 55,
-        "&": 55,
-        8: 56,
-        "*": 56,
-        9: 57,
-        "(": 57,
-        a: 65,
-        A: 65,
-        b: 66,
-        B: 66,
-        c: 67,
-        C: 67,
-        d: 68,
-        D: 68,
-        e: 69,
-        E: 69,
-        f: 70,
-        F: 70,
-        g: 71,
-        G: 71,
-        h: 72,
-        H: 72,
-        i: 73,
-        I: 73,
-        j: 74,
-        J: 74,
-        k: 75,
-        K: 75,
-        l: 76,
-        L: 76,
-        m: 77,
-        M: 77,
-        n: 78,
-        N: 78,
-        o: 79,
-        O: 79,
-        p: 80,
-        P: 80,
-        q: 81,
-        Q: 81,
-        r: 82,
-        R: 82,
-        s: 83,
-        S: 83,
-        t: 84,
-        T: 84,
-        u: 85,
-        U: 85,
-        v: 86,
-        V: 86,
-        w: 87,
-        W: 87,
-        x: 88,
-        X: 88,
-        y: 89,
-        Y: 89,
-        z: 90,
-        Z: 90,
-        OS: 91,
-        ContextMenu: 93,
-        F1: 112,
-        F2: 113,
-        F3: 114,
-        F4: 115,
-        F5: 116,
-        F6: 117,
-        F7: 118,
-        F8: 119,
-        F9: 120,
-        F10: 121,
-        F11: 122,
-        F12: 123,
-        F13: 124,
-        F14: 125,
-        F15: 126,
-        F16: 127,
-        F17: 128,
-        F18: 129,
-        F19: 130,
-        F20: 131,
-        F21: 132,
-        F22: 133,
-        F23: 134,
-        F24: 135,
-        NumLock: 144,
-        ScrollLock: 145,
-        VolumeMute: 181,
-        VolumeDown: 182,
-        VolumeUp: 183,
-        ";": 186,
-        ":": 186,
-        "=": 187,
-        "+": 187,
-        ",": 188,
-        "<": 188,
-        "-": 189,
-        _: 189,
-        ".": 190,
-        ">": 190,
-        "/": 191,
-        "?": 191,
-        "`": 192,
-        "~": 192,
-        "[": 219,
-        "{": 219,
-        "\\": 220,
-        "|": 220,
-        "]": 221,
-        "}": 221,
-        "'": 222,
-        '"': 222,
-        Meta: 224,
-        AltGraph: 225,
-        Attn: 246,
-        CrSel: 247,
-        ExSel: 248,
-        EraseEof: 249,
-        Play: 250,
-        ZoomOut: 251
-      };
-      keyboardKey2.Spacebar = keyboardKey2[" "];
-      keyboardKey2.Digit0 = keyboardKey2["0"];
-      keyboardKey2.Digit1 = keyboardKey2["1"];
-      keyboardKey2.Digit2 = keyboardKey2["2"];
-      keyboardKey2.Digit3 = keyboardKey2["3"];
-      keyboardKey2.Digit4 = keyboardKey2["4"];
-      keyboardKey2.Digit5 = keyboardKey2["5"];
-      keyboardKey2.Digit6 = keyboardKey2["6"];
-      keyboardKey2.Digit7 = keyboardKey2["7"];
-      keyboardKey2.Digit8 = keyboardKey2["8"];
-      keyboardKey2.Digit9 = keyboardKey2["9"];
-      keyboardKey2.Tilde = keyboardKey2["~"];
-      keyboardKey2.GraveAccent = keyboardKey2["`"];
-      keyboardKey2.ExclamationPoint = keyboardKey2["!"];
-      keyboardKey2.AtSign = keyboardKey2["@"];
-      keyboardKey2.PoundSign = keyboardKey2["#"];
-      keyboardKey2.PercentSign = keyboardKey2["%"];
-      keyboardKey2.Caret = keyboardKey2["^"];
-      keyboardKey2.Ampersand = keyboardKey2["&"];
-      keyboardKey2.PlusSign = keyboardKey2["+"];
-      keyboardKey2.MinusSign = keyboardKey2["-"];
-      keyboardKey2.EqualsSign = keyboardKey2["="];
-      keyboardKey2.DivisionSign = keyboardKey2["/"];
-      keyboardKey2.MultiplicationSign = keyboardKey2["*"];
-      keyboardKey2.Comma = keyboardKey2[","];
-      keyboardKey2.Decimal = keyboardKey2["."];
-      keyboardKey2.Colon = keyboardKey2[":"];
-      keyboardKey2.Semicolon = keyboardKey2[";"];
-      keyboardKey2.Pipe = keyboardKey2["|"];
-      keyboardKey2.BackSlash = keyboardKey2["\\"];
-      keyboardKey2.QuestionMark = keyboardKey2["?"];
-      keyboardKey2.SingleQuote = keyboardKey2["'"];
-      keyboardKey2.DoubleQuote = keyboardKey2['"'];
-      keyboardKey2.LeftCurlyBrace = keyboardKey2["{"];
-      keyboardKey2.RightCurlyBrace = keyboardKey2["}"];
-      keyboardKey2.LeftParenthesis = keyboardKey2["("];
-      keyboardKey2.RightParenthesis = keyboardKey2[")"];
-      keyboardKey2.LeftAngleBracket = keyboardKey2["<"];
-      keyboardKey2.RightAngleBracket = keyboardKey2[">"];
-      keyboardKey2.LeftSquareBracket = keyboardKey2["["];
-      keyboardKey2.RightSquareBracket = keyboardKey2["]"];
-      keyboardKey_1 = keyboardKey2;
-      return keyboardKey_1;
-    }
-    var keyboardKeyExports = requireKeyboardKey();
-    const keyboardKey = /* @__PURE__ */ getDefaultExportFromCjs(keyboardKeyExports);
-    var PortalInner = /* @__PURE__ */ (function(_Component) {
-      _inheritsLoose(PortalInner2, _Component);
-      function PortalInner2() {
-        var _this;
-        for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
-          args[_key] = arguments[_key];
-        }
-        _this = _Component.call.apply(_Component, [this].concat(args)) || this;
-        _this.handleRef = function(c) {
-          handleRef(_this.props.innerRef, c);
-        };
-        return _this;
-      }
-      var _proto = PortalInner2.prototype;
-      _proto.componentDidMount = function componentDidMount() {
-        invoke(this.props, "onMount", null, this.props);
-      };
-      _proto.componentWillUnmount = function componentWillUnmount() {
-        invoke(this.props, "onUnmount", null, this.props);
-      };
-      _proto.render = function render() {
-        if (!isBrowser()) return null;
-        var _this$props = this.props, children = _this$props.children, _this$props$mountNode = _this$props.mountNode, mountNode = _this$props$mountNode === void 0 ? document.body : _this$props$mountNode;
-        return /* @__PURE__ */ reactDomExports.createPortal(/* @__PURE__ */ React.createElement(Ref, {
-          innerRef: this.handleRef
-        }, children), mountNode);
-      };
-      return PortalInner2;
-    })(reactExports.Component);
-    PortalInner.handledProps = ["children", "innerRef", "mountNode", "onMount", "onUnmount"];
-    PortalInner.propTypes = {};
-    var Portal = /* @__PURE__ */ (function(_Component) {
-      _inheritsLoose(Portal2, _Component);
-      function Portal2() {
-        var _this;
-        for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
-          args[_key] = arguments[_key];
-        }
-        _this = _Component.call.apply(_Component, [this].concat(args)) || this;
-        _this.contentRef = /* @__PURE__ */ React.createRef();
-        _this.triggerRef = /* @__PURE__ */ React.createRef();
-        _this.latestDocumentMouseDownEvent = null;
-        _this.handleDocumentMouseDown = function(e) {
-          _this.latestDocumentMouseDownEvent = e;
-        };
-        _this.handleDocumentClick = function(e) {
-          var closeOnDocumentClick = _this.props.closeOnDocumentClick;
-          var currentMouseDownEvent = _this.latestDocumentMouseDownEvent;
-          _this.latestDocumentMouseDownEvent = null;
-          if (!_this.contentRef.current || // no portal
-          doesNodeContainClick(_this.triggerRef.current, e) || // event happened in trigger (delegate to trigger handlers)
-          currentMouseDownEvent && doesNodeContainClick(_this.contentRef.current, currentMouseDownEvent) || // event originated in the portal but was ended outside
-          doesNodeContainClick(_this.contentRef.current, e)) {
-            return;
-          }
-          if (closeOnDocumentClick) {
-            _this.close(e);
-          }
-        };
-        _this.handleEscape = function(e) {
-          if (!_this.props.closeOnEscape) return;
-          if (keyboardKey.getCode(e) !== keyboardKey.Escape) return;
-          _this.close(e);
-        };
-        _this.handlePortalMouseLeave = function(e) {
-          var _this$props = _this.props, closeOnPortalMouseLeave = _this$props.closeOnPortalMouseLeave, mouseLeaveDelay = _this$props.mouseLeaveDelay;
-          if (!closeOnPortalMouseLeave) return;
-          if (e.target !== _this.contentRef.current) return;
-          _this.mouseLeaveTimer = _this.closeWithTimeout(e, mouseLeaveDelay);
-        };
-        _this.handlePortalMouseEnter = function() {
-          var closeOnPortalMouseLeave = _this.props.closeOnPortalMouseLeave;
-          if (!closeOnPortalMouseLeave) return;
-          clearTimeout(_this.mouseLeaveTimer);
-        };
-        _this.handleTriggerBlur = function(e) {
-          var _this$props2 = _this.props, trigger = _this$props2.trigger, closeOnTriggerBlur = _this$props2.closeOnTriggerBlur;
-          for (var _len2 = arguments.length, rest = new Array(_len2 > 1 ? _len2 - 1 : 0), _key2 = 1; _key2 < _len2; _key2++) {
-            rest[_key2 - 1] = arguments[_key2];
-          }
-          invoke.apply(void 0, [trigger, "props.onBlur", e].concat(rest));
-          var target = e.relatedTarget || document.activeElement;
-          var didFocusPortal = invoke(_this.contentRef.current, "contains", target);
-          if (!closeOnTriggerBlur || didFocusPortal) return;
-          _this.close(e);
-        };
-        _this.handleTriggerClick = function(e) {
-          var _this$props3 = _this.props, trigger = _this$props3.trigger, closeOnTriggerClick = _this$props3.closeOnTriggerClick, openOnTriggerClick = _this$props3.openOnTriggerClick;
-          var open = _this.state.open;
-          for (var _len3 = arguments.length, rest = new Array(_len3 > 1 ? _len3 - 1 : 0), _key3 = 1; _key3 < _len3; _key3++) {
-            rest[_key3 - 1] = arguments[_key3];
-          }
-          invoke.apply(void 0, [trigger, "props.onClick", e].concat(rest));
-          if (open && closeOnTriggerClick) {
-            _this.close(e);
-          } else if (!open && openOnTriggerClick) {
-            _this.open(e);
-          }
-        };
-        _this.handleTriggerFocus = function(e) {
-          var _this$props4 = _this.props, trigger = _this$props4.trigger, openOnTriggerFocus = _this$props4.openOnTriggerFocus;
-          for (var _len4 = arguments.length, rest = new Array(_len4 > 1 ? _len4 - 1 : 0), _key4 = 1; _key4 < _len4; _key4++) {
-            rest[_key4 - 1] = arguments[_key4];
-          }
-          invoke.apply(void 0, [trigger, "props.onFocus", e].concat(rest));
-          if (!openOnTriggerFocus) return;
-          _this.open(e);
-        };
-        _this.handleTriggerMouseLeave = function(e) {
-          clearTimeout(_this.mouseEnterTimer);
-          var _this$props5 = _this.props, trigger = _this$props5.trigger, closeOnTriggerMouseLeave = _this$props5.closeOnTriggerMouseLeave, mouseLeaveDelay = _this$props5.mouseLeaveDelay;
-          for (var _len5 = arguments.length, rest = new Array(_len5 > 1 ? _len5 - 1 : 0), _key5 = 1; _key5 < _len5; _key5++) {
-            rest[_key5 - 1] = arguments[_key5];
-          }
-          invoke.apply(void 0, [trigger, "props.onMouseLeave", e].concat(rest));
-          if (!closeOnTriggerMouseLeave) return;
-          _this.mouseLeaveTimer = _this.closeWithTimeout(e, mouseLeaveDelay);
-        };
-        _this.handleTriggerMouseEnter = function(e) {
-          clearTimeout(_this.mouseLeaveTimer);
-          var _this$props6 = _this.props, trigger = _this$props6.trigger, mouseEnterDelay = _this$props6.mouseEnterDelay, openOnTriggerMouseEnter = _this$props6.openOnTriggerMouseEnter;
-          for (var _len6 = arguments.length, rest = new Array(_len6 > 1 ? _len6 - 1 : 0), _key6 = 1; _key6 < _len6; _key6++) {
-            rest[_key6 - 1] = arguments[_key6];
-          }
-          invoke.apply(void 0, [trigger, "props.onMouseEnter", e].concat(rest));
-          if (!openOnTriggerMouseEnter) return;
-          _this.mouseEnterTimer = _this.openWithTimeout(e, mouseEnterDelay);
-        };
-        _this.open = function(e) {
-          invoke(_this.props, "onOpen", e, _extends({}, _this.props, {
-            open: true
-          }));
-          _this.setState({
-            open: true
-          });
-        };
-        _this.openWithTimeout = function(e, delay2) {
-          var eventClone = _extends({}, e);
-          return setTimeout(function() {
-            return _this.open(eventClone);
-          }, delay2 || 0);
-        };
-        _this.close = function(e) {
-          _this.setState({
-            open: false
-          });
-          invoke(_this.props, "onClose", e, _extends({}, _this.props, {
-            open: false
-          }));
-        };
-        _this.closeWithTimeout = function(e, delay2) {
-          var eventClone = _extends({}, e);
-          return setTimeout(function() {
-            return _this.close(eventClone);
-          }, delay2 || 0);
-        };
-        _this.handleMount = function() {
-          invoke(_this.props, "onMount", null, _this.props);
-        };
-        _this.handleUnmount = function() {
-          invoke(_this.props, "onUnmount", null, _this.props);
-        };
-        _this.handleTriggerRef = function(c) {
-          _this.triggerRef.current = c;
-          handleRef(_this.props.triggerRef, c);
-        };
-        return _this;
-      }
-      var _proto = Portal2.prototype;
-      _proto.componentWillUnmount = function componentWillUnmount() {
-        clearTimeout(this.mouseEnterTimer);
-        clearTimeout(this.mouseLeaveTimer);
-      };
-      _proto.render = function render() {
-        var _this$props7 = this.props, children = _this$props7.children, eventPool = _this$props7.eventPool, mountNode = _this$props7.mountNode, trigger = _this$props7.trigger;
-        var open = this.state.open;
-        return /* @__PURE__ */ React.createElement(React.Fragment, null, open && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(PortalInner, {
-          innerRef: this.contentRef,
-          mountNode,
-          onMount: this.handleMount,
-          onUnmount: this.handleUnmount
-        }, children), /* @__PURE__ */ React.createElement(EventStack, {
-          name: "mouseleave",
-          on: this.handlePortalMouseLeave,
-          pool: eventPool,
-          target: this.contentRef
-        }), /* @__PURE__ */ React.createElement(EventStack, {
-          name: "mouseenter",
-          on: this.handlePortalMouseEnter,
-          pool: eventPool,
-          target: this.contentRef
-        }), /* @__PURE__ */ React.createElement(EventStack, {
-          name: "mousedown",
-          on: this.handleDocumentMouseDown,
-          pool: eventPool
-        }), /* @__PURE__ */ React.createElement(EventStack, {
-          name: "click",
-          on: this.handleDocumentClick,
-          pool: eventPool
-        }), /* @__PURE__ */ React.createElement(EventStack, {
-          name: "keydown",
-          on: this.handleEscape,
-          pool: eventPool
-        })), trigger && /* @__PURE__ */ React.createElement(Ref, {
-          innerRef: this.handleTriggerRef
-        }, /* @__PURE__ */ React.cloneElement(trigger, {
-          onBlur: this.handleTriggerBlur,
-          onClick: this.handleTriggerClick,
-          onFocus: this.handleTriggerFocus,
-          onMouseLeave: this.handleTriggerMouseLeave,
-          onMouseEnter: this.handleTriggerMouseEnter
-        })));
-      };
-      return Portal2;
-    })(ModernAutoControlledComponent);
-    Portal.handledProps = ["children", "closeOnDocumentClick", "closeOnEscape", "closeOnPortalMouseLeave", "closeOnTriggerBlur", "closeOnTriggerClick", "closeOnTriggerMouseLeave", "defaultOpen", "eventPool", "mountNode", "mouseEnterDelay", "mouseLeaveDelay", "onClose", "onMount", "onOpen", "onUnmount", "open", "openOnTriggerClick", "openOnTriggerFocus", "openOnTriggerMouseEnter", "trigger", "triggerRef"];
-    Portal.propTypes = {};
-    Portal.defaultProps = {
-      closeOnDocumentClick: true,
-      closeOnEscape: true,
-      eventPool: "default",
-      openOnTriggerClick: true
-    };
-    Portal.autoControlledProps = ["open"];
-    Portal.Inner = PortalInner;
-    function arrayReduce(array, iteratee, accumulator, initAccum) {
-      var index = -1, length = array == null ? 0 : array.length;
-      if (initAccum && length) {
-        accumulator = array[++index];
-      }
-      while (++index < length) {
-        accumulator = iteratee(accumulator, array[index], index, array);
-      }
-      return accumulator;
-    }
-    function baseReduce(collection, iteratee, accumulator, initAccum, eachFunc) {
-      eachFunc(collection, function(value, index, collection2) {
-        accumulator = initAccum ? (initAccum = false, value) : iteratee(accumulator, value, index, collection2);
-      });
-      return accumulator;
-    }
-    function reduce(collection, iteratee, accumulator) {
-      var func = isArray(collection) ? arrayReduce : baseReduce, initAccum = arguments.length < 3;
-      return func(collection, baseIteratee(iteratee), accumulator, initAccum, baseEach);
-    }
-    var shallowequal;
-    var hasRequiredShallowequal;
-    function requireShallowequal() {
-      if (hasRequiredShallowequal) return shallowequal;
-      hasRequiredShallowequal = 1;
-      shallowequal = function shallowEqual2(objA, objB, compare, compareContext) {
-        var ret = compare ? compare.call(compareContext, objA, objB) : void 0;
-        if (ret !== void 0) {
-          return !!ret;
-        }
-        if (objA === objB) {
-          return true;
-        }
-        if (typeof objA !== "object" || !objA || typeof objB !== "object" || !objB) {
-          return false;
-        }
-        var keysA = Object.keys(objA);
-        var keysB = Object.keys(objB);
-        if (keysA.length !== keysB.length) {
-          return false;
-        }
-        var bHasOwnProperty = Object.prototype.hasOwnProperty.bind(objB);
-        for (var idx = 0; idx < keysA.length; idx++) {
-          var key = keysA[idx];
-          if (!bHasOwnProperty(key)) {
-            return false;
-          }
-          var valueA = objA[key];
-          var valueB = objB[key];
-          ret = compare ? compare.call(compareContext, valueA, valueB, key) : void 0;
-          if (ret === false || ret === void 0 && valueA !== valueB) {
-            return false;
-          }
-        }
-        return true;
-      };
-      return shallowequal;
-    }
-    var shallowequalExports = requireShallowequal();
-    const shallowEqual = /* @__PURE__ */ getDefaultExportFromCjs(shallowequalExports);
     function TableBody(props) {
       var children = props.children, className = props.className;
       var classes = clsx(className);
@@ -46179,1958 +44881,6 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
     Table.Header = TableHeader;
     Table.HeaderCell = TableHeaderCell;
     Table.Row = TableRow;
-    function isElement$1(value) {
-      return isObjectLike(value) && value.nodeType === 1 && !isPlainObject(value);
-    }
-    var ManagerReferenceNodeContext = reactExports.createContext();
-    reactExports.createContext();
-    var unwrapArray = function unwrapArray2(arg) {
-      return Array.isArray(arg) ? arg[0] : arg;
-    };
-    var safeInvoke = function safeInvoke2(fn) {
-      if (typeof fn === "function") {
-        for (var _len = arguments.length, args = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) {
-          args[_key - 1] = arguments[_key];
-        }
-        return fn.apply(void 0, args);
-      }
-    };
-    var setRef = function setRef2(ref, node) {
-      if (typeof ref === "function") {
-        return safeInvoke(ref, node);
-      } else if (ref != null) {
-        ref.current = node;
-      }
-    };
-    var fromEntries = function fromEntries2(entries) {
-      return entries.reduce(function(acc, _ref) {
-        var key = _ref[0], value = _ref[1];
-        acc[key] = value;
-        return acc;
-      }, {});
-    };
-    var useIsomorphicLayoutEffect = typeof window !== "undefined" && window.document && window.document.createElement ? reactExports.useLayoutEffect : reactExports.useEffect;
-    var top = "top";
-    var bottom = "bottom";
-    var right = "right";
-    var left = "left";
-    var auto = "auto";
-    var basePlacements = [top, bottom, right, left];
-    var start = "start";
-    var end = "end";
-    var clippingParents = "clippingParents";
-    var viewport = "viewport";
-    var popper = "popper";
-    var reference = "reference";
-    var variationPlacements = /* @__PURE__ */ basePlacements.reduce(function(acc, placement) {
-      return acc.concat([placement + "-" + start, placement + "-" + end]);
-    }, []);
-    var placements = /* @__PURE__ */ [].concat(basePlacements, [auto]).reduce(function(acc, placement) {
-      return acc.concat([placement, placement + "-" + start, placement + "-" + end]);
-    }, []);
-    var beforeRead = "beforeRead";
-    var read = "read";
-    var afterRead = "afterRead";
-    var beforeMain = "beforeMain";
-    var main = "main";
-    var afterMain = "afterMain";
-    var beforeWrite = "beforeWrite";
-    var write = "write";
-    var afterWrite = "afterWrite";
-    var modifierPhases = [beforeRead, read, afterRead, beforeMain, main, afterMain, beforeWrite, write, afterWrite];
-    function getNodeName(element) {
-      return element ? (element.nodeName || "").toLowerCase() : null;
-    }
-    function getWindow(node) {
-      if (node == null) {
-        return window;
-      }
-      if (node.toString() !== "[object Window]") {
-        var ownerDocument = node.ownerDocument;
-        return ownerDocument ? ownerDocument.defaultView || window : window;
-      }
-      return node;
-    }
-    function isElement(node) {
-      var OwnElement = getWindow(node).Element;
-      return node instanceof OwnElement || node instanceof Element;
-    }
-    function isHTMLElement(node) {
-      var OwnElement = getWindow(node).HTMLElement;
-      return node instanceof OwnElement || node instanceof HTMLElement;
-    }
-    function isShadowRoot(node) {
-      if (typeof ShadowRoot === "undefined") {
-        return false;
-      }
-      var OwnElement = getWindow(node).ShadowRoot;
-      return node instanceof OwnElement || node instanceof ShadowRoot;
-    }
-    function applyStyles(_ref) {
-      var state = _ref.state;
-      Object.keys(state.elements).forEach(function(name) {
-        var style = state.styles[name] || {};
-        var attributes = state.attributes[name] || {};
-        var element = state.elements[name];
-        if (!isHTMLElement(element) || !getNodeName(element)) {
-          return;
-        }
-        Object.assign(element.style, style);
-        Object.keys(attributes).forEach(function(name2) {
-          var value = attributes[name2];
-          if (value === false) {
-            element.removeAttribute(name2);
-          } else {
-            element.setAttribute(name2, value === true ? "" : value);
-          }
-        });
-      });
-    }
-    function effect$2(_ref2) {
-      var state = _ref2.state;
-      var initialStyles = {
-        popper: {
-          position: state.options.strategy,
-          left: "0",
-          top: "0",
-          margin: "0"
-        },
-        arrow: {
-          position: "absolute"
-        },
-        reference: {}
-      };
-      Object.assign(state.elements.popper.style, initialStyles.popper);
-      state.styles = initialStyles;
-      if (state.elements.arrow) {
-        Object.assign(state.elements.arrow.style, initialStyles.arrow);
-      }
-      return function() {
-        Object.keys(state.elements).forEach(function(name) {
-          var element = state.elements[name];
-          var attributes = state.attributes[name] || {};
-          var styleProperties = Object.keys(state.styles.hasOwnProperty(name) ? state.styles[name] : initialStyles[name]);
-          var style = styleProperties.reduce(function(style2, property2) {
-            style2[property2] = "";
-            return style2;
-          }, {});
-          if (!isHTMLElement(element) || !getNodeName(element)) {
-            return;
-          }
-          Object.assign(element.style, style);
-          Object.keys(attributes).forEach(function(attribute) {
-            element.removeAttribute(attribute);
-          });
-        });
-      };
-    }
-    const applyStyles$1 = {
-      name: "applyStyles",
-      enabled: true,
-      phase: "write",
-      fn: applyStyles,
-      effect: effect$2,
-      requires: ["computeStyles"]
-    };
-    function getBasePlacement(placement) {
-      return placement.split("-")[0];
-    }
-    var max = Math.max;
-    var min = Math.min;
-    var round$1 = Math.round;
-    function getUAString() {
-      var uaData = navigator.userAgentData;
-      if (uaData != null && uaData.brands && Array.isArray(uaData.brands)) {
-        return uaData.brands.map(function(item) {
-          return item.brand + "/" + item.version;
-        }).join(" ");
-      }
-      return navigator.userAgent;
-    }
-    function isLayoutViewport() {
-      return !/^((?!chrome|android).)*safari/i.test(getUAString());
-    }
-    function getBoundingClientRect(element, includeScale, isFixedStrategy) {
-      if (includeScale === void 0) {
-        includeScale = false;
-      }
-      if (isFixedStrategy === void 0) {
-        isFixedStrategy = false;
-      }
-      var clientRect = element.getBoundingClientRect();
-      var scaleX = 1;
-      var scaleY = 1;
-      if (includeScale && isHTMLElement(element)) {
-        scaleX = element.offsetWidth > 0 ? round$1(clientRect.width) / element.offsetWidth || 1 : 1;
-        scaleY = element.offsetHeight > 0 ? round$1(clientRect.height) / element.offsetHeight || 1 : 1;
-      }
-      var _ref = isElement(element) ? getWindow(element) : window, visualViewport = _ref.visualViewport;
-      var addVisualOffsets = !isLayoutViewport() && isFixedStrategy;
-      var x = (clientRect.left + (addVisualOffsets && visualViewport ? visualViewport.offsetLeft : 0)) / scaleX;
-      var y = (clientRect.top + (addVisualOffsets && visualViewport ? visualViewport.offsetTop : 0)) / scaleY;
-      var width = clientRect.width / scaleX;
-      var height = clientRect.height / scaleY;
-      return {
-        width,
-        height,
-        top: y,
-        right: x + width,
-        bottom: y + height,
-        left: x,
-        x,
-        y
-      };
-    }
-    function getLayoutRect(element) {
-      var clientRect = getBoundingClientRect(element);
-      var width = element.offsetWidth;
-      var height = element.offsetHeight;
-      if (Math.abs(clientRect.width - width) <= 1) {
-        width = clientRect.width;
-      }
-      if (Math.abs(clientRect.height - height) <= 1) {
-        height = clientRect.height;
-      }
-      return {
-        x: element.offsetLeft,
-        y: element.offsetTop,
-        width,
-        height
-      };
-    }
-    function contains(parent2, child) {
-      var rootNode = child.getRootNode && child.getRootNode();
-      if (parent2.contains(child)) {
-        return true;
-      } else if (rootNode && isShadowRoot(rootNode)) {
-        var next = child;
-        do {
-          if (next && parent2.isSameNode(next)) {
-            return true;
-          }
-          next = next.parentNode || next.host;
-        } while (next);
-      }
-      return false;
-    }
-    function getComputedStyle(element) {
-      return getWindow(element).getComputedStyle(element);
-    }
-    function isTableElement(element) {
-      return ["table", "td", "th"].indexOf(getNodeName(element)) >= 0;
-    }
-    function getDocumentElement(element) {
-      return ((isElement(element) ? element.ownerDocument : (
-        // $FlowFixMe[prop-missing]
-        element.document
-      )) || window.document).documentElement;
-    }
-    function getParentNode(element) {
-      if (getNodeName(element) === "html") {
-        return element;
-      }
-      return (
-        // this is a quicker (but less type safe) way to save quite some bytes from the bundle
-        // $FlowFixMe[incompatible-return]
-        // $FlowFixMe[prop-missing]
-        element.assignedSlot || // step into the shadow DOM of the parent of a slotted node
-        element.parentNode || // DOM Element detected
-        (isShadowRoot(element) ? element.host : null) || // ShadowRoot detected
-        // $FlowFixMe[incompatible-call]: HTMLElement is a Node
-        getDocumentElement(element)
-      );
-    }
-    function getTrueOffsetParent(element) {
-      if (!isHTMLElement(element) || // https://github.com/popperjs/popper-core/issues/837
-      getComputedStyle(element).position === "fixed") {
-        return null;
-      }
-      return element.offsetParent;
-    }
-    function getContainingBlock(element) {
-      var isFirefox = /firefox/i.test(getUAString());
-      var isIE = /Trident/i.test(getUAString());
-      if (isIE && isHTMLElement(element)) {
-        var elementCss = getComputedStyle(element);
-        if (elementCss.position === "fixed") {
-          return null;
-        }
-      }
-      var currentNode = getParentNode(element);
-      if (isShadowRoot(currentNode)) {
-        currentNode = currentNode.host;
-      }
-      while (isHTMLElement(currentNode) && ["html", "body"].indexOf(getNodeName(currentNode)) < 0) {
-        var css = getComputedStyle(currentNode);
-        if (css.transform !== "none" || css.perspective !== "none" || css.contain === "paint" || ["transform", "perspective"].indexOf(css.willChange) !== -1 || isFirefox && css.willChange === "filter" || isFirefox && css.filter && css.filter !== "none") {
-          return currentNode;
-        } else {
-          currentNode = currentNode.parentNode;
-        }
-      }
-      return null;
-    }
-    function getOffsetParent(element) {
-      var window2 = getWindow(element);
-      var offsetParent = getTrueOffsetParent(element);
-      while (offsetParent && isTableElement(offsetParent) && getComputedStyle(offsetParent).position === "static") {
-        offsetParent = getTrueOffsetParent(offsetParent);
-      }
-      if (offsetParent && (getNodeName(offsetParent) === "html" || getNodeName(offsetParent) === "body" && getComputedStyle(offsetParent).position === "static")) {
-        return window2;
-      }
-      return offsetParent || getContainingBlock(element) || window2;
-    }
-    function getMainAxisFromPlacement(placement) {
-      return ["top", "bottom"].indexOf(placement) >= 0 ? "x" : "y";
-    }
-    function within(min$1, value, max$1) {
-      return max(min$1, min(value, max$1));
-    }
-    function withinMaxClamp(min2, value, max2) {
-      var v = within(min2, value, max2);
-      return v > max2 ? max2 : v;
-    }
-    function getFreshSideObject() {
-      return {
-        top: 0,
-        right: 0,
-        bottom: 0,
-        left: 0
-      };
-    }
-    function mergePaddingObject(paddingObject) {
-      return Object.assign({}, getFreshSideObject(), paddingObject);
-    }
-    function expandToHashMap(value, keys2) {
-      return keys2.reduce(function(hashMap, key) {
-        hashMap[key] = value;
-        return hashMap;
-      }, {});
-    }
-    var toPaddingObject = function toPaddingObject2(padding, state) {
-      padding = typeof padding === "function" ? padding(Object.assign({}, state.rects, {
-        placement: state.placement
-      })) : padding;
-      return mergePaddingObject(typeof padding !== "number" ? padding : expandToHashMap(padding, basePlacements));
-    };
-    function arrow(_ref) {
-      var _state$modifiersData$;
-      var state = _ref.state, name = _ref.name, options = _ref.options;
-      var arrowElement = state.elements.arrow;
-      var popperOffsets2 = state.modifiersData.popperOffsets;
-      var basePlacement = getBasePlacement(state.placement);
-      var axis = getMainAxisFromPlacement(basePlacement);
-      var isVertical = [left, right].indexOf(basePlacement) >= 0;
-      var len = isVertical ? "height" : "width";
-      if (!arrowElement || !popperOffsets2) {
-        return;
-      }
-      var paddingObject = toPaddingObject(options.padding, state);
-      var arrowRect = getLayoutRect(arrowElement);
-      var minProp = axis === "y" ? top : left;
-      var maxProp = axis === "y" ? bottom : right;
-      var endDiff = state.rects.reference[len] + state.rects.reference[axis] - popperOffsets2[axis] - state.rects.popper[len];
-      var startDiff = popperOffsets2[axis] - state.rects.reference[axis];
-      var arrowOffsetParent = getOffsetParent(arrowElement);
-      var clientSize = arrowOffsetParent ? axis === "y" ? arrowOffsetParent.clientHeight || 0 : arrowOffsetParent.clientWidth || 0 : 0;
-      var centerToReference = endDiff / 2 - startDiff / 2;
-      var min2 = paddingObject[minProp];
-      var max2 = clientSize - arrowRect[len] - paddingObject[maxProp];
-      var center = clientSize / 2 - arrowRect[len] / 2 + centerToReference;
-      var offset2 = within(min2, center, max2);
-      var axisProp = axis;
-      state.modifiersData[name] = (_state$modifiersData$ = {}, _state$modifiersData$[axisProp] = offset2, _state$modifiersData$.centerOffset = offset2 - center, _state$modifiersData$);
-    }
-    function effect$1(_ref2) {
-      var state = _ref2.state, options = _ref2.options;
-      var _options$element = options.element, arrowElement = _options$element === void 0 ? "[data-popper-arrow]" : _options$element;
-      if (arrowElement == null) {
-        return;
-      }
-      if (typeof arrowElement === "string") {
-        arrowElement = state.elements.popper.querySelector(arrowElement);
-        if (!arrowElement) {
-          return;
-        }
-      }
-      if (!contains(state.elements.popper, arrowElement)) {
-        return;
-      }
-      state.elements.arrow = arrowElement;
-    }
-    const arrow$1 = {
-      name: "arrow",
-      enabled: true,
-      phase: "main",
-      fn: arrow,
-      effect: effect$1,
-      requires: ["popperOffsets"],
-      requiresIfExists: ["preventOverflow"]
-    };
-    function getVariation(placement) {
-      return placement.split("-")[1];
-    }
-    var unsetSides = {
-      top: "auto",
-      right: "auto",
-      bottom: "auto",
-      left: "auto"
-    };
-    function roundOffsetsByDPR(_ref, win) {
-      var x = _ref.x, y = _ref.y;
-      var dpr = win.devicePixelRatio || 1;
-      return {
-        x: round$1(x * dpr) / dpr || 0,
-        y: round$1(y * dpr) / dpr || 0
-      };
-    }
-    function mapToStyles(_ref2) {
-      var _Object$assign2;
-      var popper2 = _ref2.popper, popperRect = _ref2.popperRect, placement = _ref2.placement, variation = _ref2.variation, offsets = _ref2.offsets, position = _ref2.position, gpuAcceleration = _ref2.gpuAcceleration, adaptive = _ref2.adaptive, roundOffsets = _ref2.roundOffsets, isFixed = _ref2.isFixed;
-      var _offsets$x = offsets.x, x = _offsets$x === void 0 ? 0 : _offsets$x, _offsets$y = offsets.y, y = _offsets$y === void 0 ? 0 : _offsets$y;
-      var _ref3 = typeof roundOffsets === "function" ? roundOffsets({
-        x,
-        y
-      }) : {
-        x,
-        y
-      };
-      x = _ref3.x;
-      y = _ref3.y;
-      var hasX = offsets.hasOwnProperty("x");
-      var hasY = offsets.hasOwnProperty("y");
-      var sideX = left;
-      var sideY = top;
-      var win = window;
-      if (adaptive) {
-        var offsetParent = getOffsetParent(popper2);
-        var heightProp = "clientHeight";
-        var widthProp = "clientWidth";
-        if (offsetParent === getWindow(popper2)) {
-          offsetParent = getDocumentElement(popper2);
-          if (getComputedStyle(offsetParent).position !== "static" && position === "absolute") {
-            heightProp = "scrollHeight";
-            widthProp = "scrollWidth";
-          }
-        }
-        offsetParent = offsetParent;
-        if (placement === top || (placement === left || placement === right) && variation === end) {
-          sideY = bottom;
-          var offsetY = isFixed && offsetParent === win && win.visualViewport ? win.visualViewport.height : (
-            // $FlowFixMe[prop-missing]
-            offsetParent[heightProp]
-          );
-          y -= offsetY - popperRect.height;
-          y *= gpuAcceleration ? 1 : -1;
-        }
-        if (placement === left || (placement === top || placement === bottom) && variation === end) {
-          sideX = right;
-          var offsetX = isFixed && offsetParent === win && win.visualViewport ? win.visualViewport.width : (
-            // $FlowFixMe[prop-missing]
-            offsetParent[widthProp]
-          );
-          x -= offsetX - popperRect.width;
-          x *= gpuAcceleration ? 1 : -1;
-        }
-      }
-      var commonStyles = Object.assign({
-        position
-      }, adaptive && unsetSides);
-      var _ref4 = roundOffsets === true ? roundOffsetsByDPR({
-        x,
-        y
-      }, getWindow(popper2)) : {
-        x,
-        y
-      };
-      x = _ref4.x;
-      y = _ref4.y;
-      if (gpuAcceleration) {
-        var _Object$assign;
-        return Object.assign({}, commonStyles, (_Object$assign = {}, _Object$assign[sideY] = hasY ? "0" : "", _Object$assign[sideX] = hasX ? "0" : "", _Object$assign.transform = (win.devicePixelRatio || 1) <= 1 ? "translate(" + x + "px, " + y + "px)" : "translate3d(" + x + "px, " + y + "px, 0)", _Object$assign));
-      }
-      return Object.assign({}, commonStyles, (_Object$assign2 = {}, _Object$assign2[sideY] = hasY ? y + "px" : "", _Object$assign2[sideX] = hasX ? x + "px" : "", _Object$assign2.transform = "", _Object$assign2));
-    }
-    function computeStyles(_ref5) {
-      var state = _ref5.state, options = _ref5.options;
-      var _options$gpuAccelerat = options.gpuAcceleration, gpuAcceleration = _options$gpuAccelerat === void 0 ? true : _options$gpuAccelerat, _options$adaptive = options.adaptive, adaptive = _options$adaptive === void 0 ? true : _options$adaptive, _options$roundOffsets = options.roundOffsets, roundOffsets = _options$roundOffsets === void 0 ? true : _options$roundOffsets;
-      var commonStyles = {
-        placement: getBasePlacement(state.placement),
-        variation: getVariation(state.placement),
-        popper: state.elements.popper,
-        popperRect: state.rects.popper,
-        gpuAcceleration,
-        isFixed: state.options.strategy === "fixed"
-      };
-      if (state.modifiersData.popperOffsets != null) {
-        state.styles.popper = Object.assign({}, state.styles.popper, mapToStyles(Object.assign({}, commonStyles, {
-          offsets: state.modifiersData.popperOffsets,
-          position: state.options.strategy,
-          adaptive,
-          roundOffsets
-        })));
-      }
-      if (state.modifiersData.arrow != null) {
-        state.styles.arrow = Object.assign({}, state.styles.arrow, mapToStyles(Object.assign({}, commonStyles, {
-          offsets: state.modifiersData.arrow,
-          position: "absolute",
-          adaptive: false,
-          roundOffsets
-        })));
-      }
-      state.attributes.popper = Object.assign({}, state.attributes.popper, {
-        "data-popper-placement": state.placement
-      });
-    }
-    const computeStyles$1 = {
-      name: "computeStyles",
-      enabled: true,
-      phase: "beforeWrite",
-      fn: computeStyles,
-      data: {}
-    };
-    var passive = {
-      passive: true
-    };
-    function effect(_ref) {
-      var state = _ref.state, instance = _ref.instance, options = _ref.options;
-      var _options$scroll = options.scroll, scroll = _options$scroll === void 0 ? true : _options$scroll, _options$resize = options.resize, resize = _options$resize === void 0 ? true : _options$resize;
-      var window2 = getWindow(state.elements.popper);
-      var scrollParents = [].concat(state.scrollParents.reference, state.scrollParents.popper);
-      if (scroll) {
-        scrollParents.forEach(function(scrollParent) {
-          scrollParent.addEventListener("scroll", instance.update, passive);
-        });
-      }
-      if (resize) {
-        window2.addEventListener("resize", instance.update, passive);
-      }
-      return function() {
-        if (scroll) {
-          scrollParents.forEach(function(scrollParent) {
-            scrollParent.removeEventListener("scroll", instance.update, passive);
-          });
-        }
-        if (resize) {
-          window2.removeEventListener("resize", instance.update, passive);
-        }
-      };
-    }
-    const eventListeners = {
-      name: "eventListeners",
-      enabled: true,
-      phase: "write",
-      fn: function fn() {
-      },
-      effect,
-      data: {}
-    };
-    var hash$1 = {
-      left: "right",
-      right: "left",
-      bottom: "top",
-      top: "bottom"
-    };
-    function getOppositePlacement(placement) {
-      return placement.replace(/left|right|bottom|top/g, function(matched) {
-        return hash$1[matched];
-      });
-    }
-    var hash = {
-      start: "end",
-      end: "start"
-    };
-    function getOppositeVariationPlacement(placement) {
-      return placement.replace(/start|end/g, function(matched) {
-        return hash[matched];
-      });
-    }
-    function getWindowScroll(node) {
-      var win = getWindow(node);
-      var scrollLeft = win.pageXOffset;
-      var scrollTop = win.pageYOffset;
-      return {
-        scrollLeft,
-        scrollTop
-      };
-    }
-    function getWindowScrollBarX(element) {
-      return getBoundingClientRect(getDocumentElement(element)).left + getWindowScroll(element).scrollLeft;
-    }
-    function getViewportRect(element, strategy) {
-      var win = getWindow(element);
-      var html = getDocumentElement(element);
-      var visualViewport = win.visualViewport;
-      var width = html.clientWidth;
-      var height = html.clientHeight;
-      var x = 0;
-      var y = 0;
-      if (visualViewport) {
-        width = visualViewport.width;
-        height = visualViewport.height;
-        var layoutViewport = isLayoutViewport();
-        if (layoutViewport || !layoutViewport && strategy === "fixed") {
-          x = visualViewport.offsetLeft;
-          y = visualViewport.offsetTop;
-        }
-      }
-      return {
-        width,
-        height,
-        x: x + getWindowScrollBarX(element),
-        y
-      };
-    }
-    function getDocumentRect(element) {
-      var _element$ownerDocumen;
-      var html = getDocumentElement(element);
-      var winScroll = getWindowScroll(element);
-      var body = (_element$ownerDocumen = element.ownerDocument) == null ? void 0 : _element$ownerDocumen.body;
-      var width = max(html.scrollWidth, html.clientWidth, body ? body.scrollWidth : 0, body ? body.clientWidth : 0);
-      var height = max(html.scrollHeight, html.clientHeight, body ? body.scrollHeight : 0, body ? body.clientHeight : 0);
-      var x = -winScroll.scrollLeft + getWindowScrollBarX(element);
-      var y = -winScroll.scrollTop;
-      if (getComputedStyle(body || html).direction === "rtl") {
-        x += max(html.clientWidth, body ? body.clientWidth : 0) - width;
-      }
-      return {
-        width,
-        height,
-        x,
-        y
-      };
-    }
-    function isScrollParent(element) {
-      var _getComputedStyle = getComputedStyle(element), overflow = _getComputedStyle.overflow, overflowX = _getComputedStyle.overflowX, overflowY = _getComputedStyle.overflowY;
-      return /auto|scroll|overlay|hidden/.test(overflow + overflowY + overflowX);
-    }
-    function getScrollParent(node) {
-      if (["html", "body", "#document"].indexOf(getNodeName(node)) >= 0) {
-        return node.ownerDocument.body;
-      }
-      if (isHTMLElement(node) && isScrollParent(node)) {
-        return node;
-      }
-      return getScrollParent(getParentNode(node));
-    }
-    function listScrollParents(element, list) {
-      var _element$ownerDocumen;
-      if (list === void 0) {
-        list = [];
-      }
-      var scrollParent = getScrollParent(element);
-      var isBody = scrollParent === ((_element$ownerDocumen = element.ownerDocument) == null ? void 0 : _element$ownerDocumen.body);
-      var win = getWindow(scrollParent);
-      var target = isBody ? [win].concat(win.visualViewport || [], isScrollParent(scrollParent) ? scrollParent : []) : scrollParent;
-      var updatedList = list.concat(target);
-      return isBody ? updatedList : (
-        // $FlowFixMe[incompatible-call]: isBody tells us target will be an HTMLElement here
-        updatedList.concat(listScrollParents(getParentNode(target)))
-      );
-    }
-    function rectToClientRect(rect) {
-      return Object.assign({}, rect, {
-        left: rect.x,
-        top: rect.y,
-        right: rect.x + rect.width,
-        bottom: rect.y + rect.height
-      });
-    }
-    function getInnerBoundingClientRect(element, strategy) {
-      var rect = getBoundingClientRect(element, false, strategy === "fixed");
-      rect.top = rect.top + element.clientTop;
-      rect.left = rect.left + element.clientLeft;
-      rect.bottom = rect.top + element.clientHeight;
-      rect.right = rect.left + element.clientWidth;
-      rect.width = element.clientWidth;
-      rect.height = element.clientHeight;
-      rect.x = rect.left;
-      rect.y = rect.top;
-      return rect;
-    }
-    function getClientRectFromMixedType(element, clippingParent, strategy) {
-      return clippingParent === viewport ? rectToClientRect(getViewportRect(element, strategy)) : isElement(clippingParent) ? getInnerBoundingClientRect(clippingParent, strategy) : rectToClientRect(getDocumentRect(getDocumentElement(element)));
-    }
-    function getClippingParents(element) {
-      var clippingParents2 = listScrollParents(getParentNode(element));
-      var canEscapeClipping = ["absolute", "fixed"].indexOf(getComputedStyle(element).position) >= 0;
-      var clipperElement = canEscapeClipping && isHTMLElement(element) ? getOffsetParent(element) : element;
-      if (!isElement(clipperElement)) {
-        return [];
-      }
-      return clippingParents2.filter(function(clippingParent) {
-        return isElement(clippingParent) && contains(clippingParent, clipperElement) && getNodeName(clippingParent) !== "body";
-      });
-    }
-    function getClippingRect(element, boundary, rootBoundary, strategy) {
-      var mainClippingParents = boundary === "clippingParents" ? getClippingParents(element) : [].concat(boundary);
-      var clippingParents2 = [].concat(mainClippingParents, [rootBoundary]);
-      var firstClippingParent = clippingParents2[0];
-      var clippingRect = clippingParents2.reduce(function(accRect, clippingParent) {
-        var rect = getClientRectFromMixedType(element, clippingParent, strategy);
-        accRect.top = max(rect.top, accRect.top);
-        accRect.right = min(rect.right, accRect.right);
-        accRect.bottom = min(rect.bottom, accRect.bottom);
-        accRect.left = max(rect.left, accRect.left);
-        return accRect;
-      }, getClientRectFromMixedType(element, firstClippingParent, strategy));
-      clippingRect.width = clippingRect.right - clippingRect.left;
-      clippingRect.height = clippingRect.bottom - clippingRect.top;
-      clippingRect.x = clippingRect.left;
-      clippingRect.y = clippingRect.top;
-      return clippingRect;
-    }
-    function computeOffsets(_ref) {
-      var reference2 = _ref.reference, element = _ref.element, placement = _ref.placement;
-      var basePlacement = placement ? getBasePlacement(placement) : null;
-      var variation = placement ? getVariation(placement) : null;
-      var commonX = reference2.x + reference2.width / 2 - element.width / 2;
-      var commonY = reference2.y + reference2.height / 2 - element.height / 2;
-      var offsets;
-      switch (basePlacement) {
-        case top:
-          offsets = {
-            x: commonX,
-            y: reference2.y - element.height
-          };
-          break;
-        case bottom:
-          offsets = {
-            x: commonX,
-            y: reference2.y + reference2.height
-          };
-          break;
-        case right:
-          offsets = {
-            x: reference2.x + reference2.width,
-            y: commonY
-          };
-          break;
-        case left:
-          offsets = {
-            x: reference2.x - element.width,
-            y: commonY
-          };
-          break;
-        default:
-          offsets = {
-            x: reference2.x,
-            y: reference2.y
-          };
-      }
-      var mainAxis = basePlacement ? getMainAxisFromPlacement(basePlacement) : null;
-      if (mainAxis != null) {
-        var len = mainAxis === "y" ? "height" : "width";
-        switch (variation) {
-          case start:
-            offsets[mainAxis] = offsets[mainAxis] - (reference2[len] / 2 - element[len] / 2);
-            break;
-          case end:
-            offsets[mainAxis] = offsets[mainAxis] + (reference2[len] / 2 - element[len] / 2);
-            break;
-        }
-      }
-      return offsets;
-    }
-    function detectOverflow(state, options) {
-      if (options === void 0) {
-        options = {};
-      }
-      var _options = options, _options$placement = _options.placement, placement = _options$placement === void 0 ? state.placement : _options$placement, _options$strategy = _options.strategy, strategy = _options$strategy === void 0 ? state.strategy : _options$strategy, _options$boundary = _options.boundary, boundary = _options$boundary === void 0 ? clippingParents : _options$boundary, _options$rootBoundary = _options.rootBoundary, rootBoundary = _options$rootBoundary === void 0 ? viewport : _options$rootBoundary, _options$elementConte = _options.elementContext, elementContext = _options$elementConte === void 0 ? popper : _options$elementConte, _options$altBoundary = _options.altBoundary, altBoundary = _options$altBoundary === void 0 ? false : _options$altBoundary, _options$padding = _options.padding, padding = _options$padding === void 0 ? 0 : _options$padding;
-      var paddingObject = mergePaddingObject(typeof padding !== "number" ? padding : expandToHashMap(padding, basePlacements));
-      var altContext = elementContext === popper ? reference : popper;
-      var popperRect = state.rects.popper;
-      var element = state.elements[altBoundary ? altContext : elementContext];
-      var clippingClientRect = getClippingRect(isElement(element) ? element : element.contextElement || getDocumentElement(state.elements.popper), boundary, rootBoundary, strategy);
-      var referenceClientRect = getBoundingClientRect(state.elements.reference);
-      var popperOffsets2 = computeOffsets({
-        reference: referenceClientRect,
-        element: popperRect,
-        placement
-      });
-      var popperClientRect = rectToClientRect(Object.assign({}, popperRect, popperOffsets2));
-      var elementClientRect = elementContext === popper ? popperClientRect : referenceClientRect;
-      var overflowOffsets = {
-        top: clippingClientRect.top - elementClientRect.top + paddingObject.top,
-        bottom: elementClientRect.bottom - clippingClientRect.bottom + paddingObject.bottom,
-        left: clippingClientRect.left - elementClientRect.left + paddingObject.left,
-        right: elementClientRect.right - clippingClientRect.right + paddingObject.right
-      };
-      var offsetData = state.modifiersData.offset;
-      if (elementContext === popper && offsetData) {
-        var offset2 = offsetData[placement];
-        Object.keys(overflowOffsets).forEach(function(key) {
-          var multiply = [right, bottom].indexOf(key) >= 0 ? 1 : -1;
-          var axis = [top, bottom].indexOf(key) >= 0 ? "y" : "x";
-          overflowOffsets[key] += offset2[axis] * multiply;
-        });
-      }
-      return overflowOffsets;
-    }
-    function computeAutoPlacement(state, options) {
-      if (options === void 0) {
-        options = {};
-      }
-      var _options = options, placement = _options.placement, boundary = _options.boundary, rootBoundary = _options.rootBoundary, padding = _options.padding, flipVariations = _options.flipVariations, _options$allowedAutoP = _options.allowedAutoPlacements, allowedAutoPlacements = _options$allowedAutoP === void 0 ? placements : _options$allowedAutoP;
-      var variation = getVariation(placement);
-      var placements$1 = variation ? flipVariations ? variationPlacements : variationPlacements.filter(function(placement2) {
-        return getVariation(placement2) === variation;
-      }) : basePlacements;
-      var allowedPlacements = placements$1.filter(function(placement2) {
-        return allowedAutoPlacements.indexOf(placement2) >= 0;
-      });
-      if (allowedPlacements.length === 0) {
-        allowedPlacements = placements$1;
-      }
-      var overflows = allowedPlacements.reduce(function(acc, placement2) {
-        acc[placement2] = detectOverflow(state, {
-          placement: placement2,
-          boundary,
-          rootBoundary,
-          padding
-        })[getBasePlacement(placement2)];
-        return acc;
-      }, {});
-      return Object.keys(overflows).sort(function(a, b) {
-        return overflows[a] - overflows[b];
-      });
-    }
-    function getExpandedFallbackPlacements(placement) {
-      if (getBasePlacement(placement) === auto) {
-        return [];
-      }
-      var oppositePlacement = getOppositePlacement(placement);
-      return [getOppositeVariationPlacement(placement), oppositePlacement, getOppositeVariationPlacement(oppositePlacement)];
-    }
-    function flip(_ref) {
-      var state = _ref.state, options = _ref.options, name = _ref.name;
-      if (state.modifiersData[name]._skip) {
-        return;
-      }
-      var _options$mainAxis = options.mainAxis, checkMainAxis = _options$mainAxis === void 0 ? true : _options$mainAxis, _options$altAxis = options.altAxis, checkAltAxis = _options$altAxis === void 0 ? true : _options$altAxis, specifiedFallbackPlacements = options.fallbackPlacements, padding = options.padding, boundary = options.boundary, rootBoundary = options.rootBoundary, altBoundary = options.altBoundary, _options$flipVariatio = options.flipVariations, flipVariations = _options$flipVariatio === void 0 ? true : _options$flipVariatio, allowedAutoPlacements = options.allowedAutoPlacements;
-      var preferredPlacement = state.options.placement;
-      var basePlacement = getBasePlacement(preferredPlacement);
-      var isBasePlacement = basePlacement === preferredPlacement;
-      var fallbackPlacements = specifiedFallbackPlacements || (isBasePlacement || !flipVariations ? [getOppositePlacement(preferredPlacement)] : getExpandedFallbackPlacements(preferredPlacement));
-      var placements2 = [preferredPlacement].concat(fallbackPlacements).reduce(function(acc, placement2) {
-        return acc.concat(getBasePlacement(placement2) === auto ? computeAutoPlacement(state, {
-          placement: placement2,
-          boundary,
-          rootBoundary,
-          padding,
-          flipVariations,
-          allowedAutoPlacements
-        }) : placement2);
-      }, []);
-      var referenceRect = state.rects.reference;
-      var popperRect = state.rects.popper;
-      var checksMap = /* @__PURE__ */ new Map();
-      var makeFallbackChecks = true;
-      var firstFittingPlacement = placements2[0];
-      for (var i = 0; i < placements2.length; i++) {
-        var placement = placements2[i];
-        var _basePlacement = getBasePlacement(placement);
-        var isStartVariation = getVariation(placement) === start;
-        var isVertical = [top, bottom].indexOf(_basePlacement) >= 0;
-        var len = isVertical ? "width" : "height";
-        var overflow = detectOverflow(state, {
-          placement,
-          boundary,
-          rootBoundary,
-          altBoundary,
-          padding
-        });
-        var mainVariationSide = isVertical ? isStartVariation ? right : left : isStartVariation ? bottom : top;
-        if (referenceRect[len] > popperRect[len]) {
-          mainVariationSide = getOppositePlacement(mainVariationSide);
-        }
-        var altVariationSide = getOppositePlacement(mainVariationSide);
-        var checks = [];
-        if (checkMainAxis) {
-          checks.push(overflow[_basePlacement] <= 0);
-        }
-        if (checkAltAxis) {
-          checks.push(overflow[mainVariationSide] <= 0, overflow[altVariationSide] <= 0);
-        }
-        if (checks.every(function(check) {
-          return check;
-        })) {
-          firstFittingPlacement = placement;
-          makeFallbackChecks = false;
-          break;
-        }
-        checksMap.set(placement, checks);
-      }
-      if (makeFallbackChecks) {
-        var numberOfChecks = flipVariations ? 3 : 1;
-        var _loop = function _loop2(_i2) {
-          var fittingPlacement = placements2.find(function(placement2) {
-            var checks2 = checksMap.get(placement2);
-            if (checks2) {
-              return checks2.slice(0, _i2).every(function(check) {
-                return check;
-              });
-            }
-          });
-          if (fittingPlacement) {
-            firstFittingPlacement = fittingPlacement;
-            return "break";
-          }
-        };
-        for (var _i = numberOfChecks; _i > 0; _i--) {
-          var _ret = _loop(_i);
-          if (_ret === "break") break;
-        }
-      }
-      if (state.placement !== firstFittingPlacement) {
-        state.modifiersData[name]._skip = true;
-        state.placement = firstFittingPlacement;
-        state.reset = true;
-      }
-    }
-    const flip$1 = {
-      name: "flip",
-      enabled: true,
-      phase: "main",
-      fn: flip,
-      requiresIfExists: ["offset"],
-      data: {
-        _skip: false
-      }
-    };
-    function getSideOffsets(overflow, rect, preventedOffsets) {
-      if (preventedOffsets === void 0) {
-        preventedOffsets = {
-          x: 0,
-          y: 0
-        };
-      }
-      return {
-        top: overflow.top - rect.height - preventedOffsets.y,
-        right: overflow.right - rect.width + preventedOffsets.x,
-        bottom: overflow.bottom - rect.height + preventedOffsets.y,
-        left: overflow.left - rect.width - preventedOffsets.x
-      };
-    }
-    function isAnySideFullyClipped(overflow) {
-      return [top, right, bottom, left].some(function(side) {
-        return overflow[side] >= 0;
-      });
-    }
-    function hide(_ref) {
-      var state = _ref.state, name = _ref.name;
-      var referenceRect = state.rects.reference;
-      var popperRect = state.rects.popper;
-      var preventedOffsets = state.modifiersData.preventOverflow;
-      var referenceOverflow = detectOverflow(state, {
-        elementContext: "reference"
-      });
-      var popperAltOverflow = detectOverflow(state, {
-        altBoundary: true
-      });
-      var referenceClippingOffsets = getSideOffsets(referenceOverflow, referenceRect);
-      var popperEscapeOffsets = getSideOffsets(popperAltOverflow, popperRect, preventedOffsets);
-      var isReferenceHidden = isAnySideFullyClipped(referenceClippingOffsets);
-      var hasPopperEscaped = isAnySideFullyClipped(popperEscapeOffsets);
-      state.modifiersData[name] = {
-        referenceClippingOffsets,
-        popperEscapeOffsets,
-        isReferenceHidden,
-        hasPopperEscaped
-      };
-      state.attributes.popper = Object.assign({}, state.attributes.popper, {
-        "data-popper-reference-hidden": isReferenceHidden,
-        "data-popper-escaped": hasPopperEscaped
-      });
-    }
-    const hide$1 = {
-      name: "hide",
-      enabled: true,
-      phase: "main",
-      requiresIfExists: ["preventOverflow"],
-      fn: hide
-    };
-    function distanceAndSkiddingToXY(placement, rects, offset2) {
-      var basePlacement = getBasePlacement(placement);
-      var invertDistance = [left, top].indexOf(basePlacement) >= 0 ? -1 : 1;
-      var _ref = typeof offset2 === "function" ? offset2(Object.assign({}, rects, {
-        placement
-      })) : offset2, skidding = _ref[0], distance = _ref[1];
-      skidding = skidding || 0;
-      distance = (distance || 0) * invertDistance;
-      return [left, right].indexOf(basePlacement) >= 0 ? {
-        x: distance,
-        y: skidding
-      } : {
-        x: skidding,
-        y: distance
-      };
-    }
-    function offset(_ref2) {
-      var state = _ref2.state, options = _ref2.options, name = _ref2.name;
-      var _options$offset = options.offset, offset2 = _options$offset === void 0 ? [0, 0] : _options$offset;
-      var data2 = placements.reduce(function(acc, placement) {
-        acc[placement] = distanceAndSkiddingToXY(placement, state.rects, offset2);
-        return acc;
-      }, {});
-      var _data$state$placement = data2[state.placement], x = _data$state$placement.x, y = _data$state$placement.y;
-      if (state.modifiersData.popperOffsets != null) {
-        state.modifiersData.popperOffsets.x += x;
-        state.modifiersData.popperOffsets.y += y;
-      }
-      state.modifiersData[name] = data2;
-    }
-    const offset$1 = {
-      name: "offset",
-      enabled: true,
-      phase: "main",
-      requires: ["popperOffsets"],
-      fn: offset
-    };
-    function popperOffsets(_ref) {
-      var state = _ref.state, name = _ref.name;
-      state.modifiersData[name] = computeOffsets({
-        reference: state.rects.reference,
-        element: state.rects.popper,
-        placement: state.placement
-      });
-    }
-    const popperOffsets$1 = {
-      name: "popperOffsets",
-      enabled: true,
-      phase: "read",
-      fn: popperOffsets,
-      data: {}
-    };
-    function getAltAxis(axis) {
-      return axis === "x" ? "y" : "x";
-    }
-    function preventOverflow(_ref) {
-      var state = _ref.state, options = _ref.options, name = _ref.name;
-      var _options$mainAxis = options.mainAxis, checkMainAxis = _options$mainAxis === void 0 ? true : _options$mainAxis, _options$altAxis = options.altAxis, checkAltAxis = _options$altAxis === void 0 ? false : _options$altAxis, boundary = options.boundary, rootBoundary = options.rootBoundary, altBoundary = options.altBoundary, padding = options.padding, _options$tether = options.tether, tether = _options$tether === void 0 ? true : _options$tether, _options$tetherOffset = options.tetherOffset, tetherOffset = _options$tetherOffset === void 0 ? 0 : _options$tetherOffset;
-      var overflow = detectOverflow(state, {
-        boundary,
-        rootBoundary,
-        padding,
-        altBoundary
-      });
-      var basePlacement = getBasePlacement(state.placement);
-      var variation = getVariation(state.placement);
-      var isBasePlacement = !variation;
-      var mainAxis = getMainAxisFromPlacement(basePlacement);
-      var altAxis = getAltAxis(mainAxis);
-      var popperOffsets2 = state.modifiersData.popperOffsets;
-      var referenceRect = state.rects.reference;
-      var popperRect = state.rects.popper;
-      var tetherOffsetValue = typeof tetherOffset === "function" ? tetherOffset(Object.assign({}, state.rects, {
-        placement: state.placement
-      })) : tetherOffset;
-      var normalizedTetherOffsetValue = typeof tetherOffsetValue === "number" ? {
-        mainAxis: tetherOffsetValue,
-        altAxis: tetherOffsetValue
-      } : Object.assign({
-        mainAxis: 0,
-        altAxis: 0
-      }, tetherOffsetValue);
-      var offsetModifierState = state.modifiersData.offset ? state.modifiersData.offset[state.placement] : null;
-      var data2 = {
-        x: 0,
-        y: 0
-      };
-      if (!popperOffsets2) {
-        return;
-      }
-      if (checkMainAxis) {
-        var _offsetModifierState$;
-        var mainSide = mainAxis === "y" ? top : left;
-        var altSide = mainAxis === "y" ? bottom : right;
-        var len = mainAxis === "y" ? "height" : "width";
-        var offset2 = popperOffsets2[mainAxis];
-        var min$1 = offset2 + overflow[mainSide];
-        var max$1 = offset2 - overflow[altSide];
-        var additive = tether ? -popperRect[len] / 2 : 0;
-        var minLen = variation === start ? referenceRect[len] : popperRect[len];
-        var maxLen = variation === start ? -popperRect[len] : -referenceRect[len];
-        var arrowElement = state.elements.arrow;
-        var arrowRect = tether && arrowElement ? getLayoutRect(arrowElement) : {
-          width: 0,
-          height: 0
-        };
-        var arrowPaddingObject = state.modifiersData["arrow#persistent"] ? state.modifiersData["arrow#persistent"].padding : getFreshSideObject();
-        var arrowPaddingMin = arrowPaddingObject[mainSide];
-        var arrowPaddingMax = arrowPaddingObject[altSide];
-        var arrowLen = within(0, referenceRect[len], arrowRect[len]);
-        var minOffset = isBasePlacement ? referenceRect[len] / 2 - additive - arrowLen - arrowPaddingMin - normalizedTetherOffsetValue.mainAxis : minLen - arrowLen - arrowPaddingMin - normalizedTetherOffsetValue.mainAxis;
-        var maxOffset = isBasePlacement ? -referenceRect[len] / 2 + additive + arrowLen + arrowPaddingMax + normalizedTetherOffsetValue.mainAxis : maxLen + arrowLen + arrowPaddingMax + normalizedTetherOffsetValue.mainAxis;
-        var arrowOffsetParent = state.elements.arrow && getOffsetParent(state.elements.arrow);
-        var clientOffset = arrowOffsetParent ? mainAxis === "y" ? arrowOffsetParent.clientTop || 0 : arrowOffsetParent.clientLeft || 0 : 0;
-        var offsetModifierValue = (_offsetModifierState$ = offsetModifierState == null ? void 0 : offsetModifierState[mainAxis]) != null ? _offsetModifierState$ : 0;
-        var tetherMin = offset2 + minOffset - offsetModifierValue - clientOffset;
-        var tetherMax = offset2 + maxOffset - offsetModifierValue;
-        var preventedOffset = within(tether ? min(min$1, tetherMin) : min$1, offset2, tether ? max(max$1, tetherMax) : max$1);
-        popperOffsets2[mainAxis] = preventedOffset;
-        data2[mainAxis] = preventedOffset - offset2;
-      }
-      if (checkAltAxis) {
-        var _offsetModifierState$2;
-        var _mainSide = mainAxis === "x" ? top : left;
-        var _altSide = mainAxis === "x" ? bottom : right;
-        var _offset = popperOffsets2[altAxis];
-        var _len = altAxis === "y" ? "height" : "width";
-        var _min = _offset + overflow[_mainSide];
-        var _max = _offset - overflow[_altSide];
-        var isOriginSide = [top, left].indexOf(basePlacement) !== -1;
-        var _offsetModifierValue = (_offsetModifierState$2 = offsetModifierState == null ? void 0 : offsetModifierState[altAxis]) != null ? _offsetModifierState$2 : 0;
-        var _tetherMin = isOriginSide ? _min : _offset - referenceRect[_len] - popperRect[_len] - _offsetModifierValue + normalizedTetherOffsetValue.altAxis;
-        var _tetherMax = isOriginSide ? _offset + referenceRect[_len] + popperRect[_len] - _offsetModifierValue - normalizedTetherOffsetValue.altAxis : _max;
-        var _preventedOffset = tether && isOriginSide ? withinMaxClamp(_tetherMin, _offset, _tetherMax) : within(tether ? _tetherMin : _min, _offset, tether ? _tetherMax : _max);
-        popperOffsets2[altAxis] = _preventedOffset;
-        data2[altAxis] = _preventedOffset - _offset;
-      }
-      state.modifiersData[name] = data2;
-    }
-    const preventOverflow$1 = {
-      name: "preventOverflow",
-      enabled: true,
-      phase: "main",
-      fn: preventOverflow,
-      requiresIfExists: ["offset"]
-    };
-    function getHTMLElementScroll(element) {
-      return {
-        scrollLeft: element.scrollLeft,
-        scrollTop: element.scrollTop
-      };
-    }
-    function getNodeScroll(node) {
-      if (node === getWindow(node) || !isHTMLElement(node)) {
-        return getWindowScroll(node);
-      } else {
-        return getHTMLElementScroll(node);
-      }
-    }
-    function isElementScaled(element) {
-      var rect = element.getBoundingClientRect();
-      var scaleX = round$1(rect.width) / element.offsetWidth || 1;
-      var scaleY = round$1(rect.height) / element.offsetHeight || 1;
-      return scaleX !== 1 || scaleY !== 1;
-    }
-    function getCompositeRect(elementOrVirtualElement, offsetParent, isFixed) {
-      if (isFixed === void 0) {
-        isFixed = false;
-      }
-      var isOffsetParentAnElement = isHTMLElement(offsetParent);
-      var offsetParentIsScaled = isHTMLElement(offsetParent) && isElementScaled(offsetParent);
-      var documentElement = getDocumentElement(offsetParent);
-      var rect = getBoundingClientRect(elementOrVirtualElement, offsetParentIsScaled, isFixed);
-      var scroll = {
-        scrollLeft: 0,
-        scrollTop: 0
-      };
-      var offsets = {
-        x: 0,
-        y: 0
-      };
-      if (isOffsetParentAnElement || !isOffsetParentAnElement && !isFixed) {
-        if (getNodeName(offsetParent) !== "body" || // https://github.com/popperjs/popper-core/issues/1078
-        isScrollParent(documentElement)) {
-          scroll = getNodeScroll(offsetParent);
-        }
-        if (isHTMLElement(offsetParent)) {
-          offsets = getBoundingClientRect(offsetParent, true);
-          offsets.x += offsetParent.clientLeft;
-          offsets.y += offsetParent.clientTop;
-        } else if (documentElement) {
-          offsets.x = getWindowScrollBarX(documentElement);
-        }
-      }
-      return {
-        x: rect.left + scroll.scrollLeft - offsets.x,
-        y: rect.top + scroll.scrollTop - offsets.y,
-        width: rect.width,
-        height: rect.height
-      };
-    }
-    function order(modifiers) {
-      var map2 = /* @__PURE__ */ new Map();
-      var visited = /* @__PURE__ */ new Set();
-      var result = [];
-      modifiers.forEach(function(modifier) {
-        map2.set(modifier.name, modifier);
-      });
-      function sort(modifier) {
-        visited.add(modifier.name);
-        var requires = [].concat(modifier.requires || [], modifier.requiresIfExists || []);
-        requires.forEach(function(dep) {
-          if (!visited.has(dep)) {
-            var depModifier = map2.get(dep);
-            if (depModifier) {
-              sort(depModifier);
-            }
-          }
-        });
-        result.push(modifier);
-      }
-      modifiers.forEach(function(modifier) {
-        if (!visited.has(modifier.name)) {
-          sort(modifier);
-        }
-      });
-      return result;
-    }
-    function orderModifiers(modifiers) {
-      var orderedModifiers = order(modifiers);
-      return modifierPhases.reduce(function(acc, phase) {
-        return acc.concat(orderedModifiers.filter(function(modifier) {
-          return modifier.phase === phase;
-        }));
-      }, []);
-    }
-    function debounce(fn) {
-      var pending;
-      return function() {
-        if (!pending) {
-          pending = new Promise(function(resolve) {
-            Promise.resolve().then(function() {
-              pending = void 0;
-              resolve(fn());
-            });
-          });
-        }
-        return pending;
-      };
-    }
-    function mergeByName(modifiers) {
-      var merged = modifiers.reduce(function(merged2, current) {
-        var existing = merged2[current.name];
-        merged2[current.name] = existing ? Object.assign({}, existing, current, {
-          options: Object.assign({}, existing.options, current.options),
-          data: Object.assign({}, existing.data, current.data)
-        }) : current;
-        return merged2;
-      }, {});
-      return Object.keys(merged).map(function(key) {
-        return merged[key];
-      });
-    }
-    var DEFAULT_OPTIONS = {
-      placement: "bottom",
-      modifiers: [],
-      strategy: "absolute"
-    };
-    function areValidElements() {
-      for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
-        args[_key] = arguments[_key];
-      }
-      return !args.some(function(element) {
-        return !(element && typeof element.getBoundingClientRect === "function");
-      });
-    }
-    function popperGenerator(generatorOptions) {
-      if (generatorOptions === void 0) {
-        generatorOptions = {};
-      }
-      var _generatorOptions = generatorOptions, _generatorOptions$def = _generatorOptions.defaultModifiers, defaultModifiers2 = _generatorOptions$def === void 0 ? [] : _generatorOptions$def, _generatorOptions$def2 = _generatorOptions.defaultOptions, defaultOptions = _generatorOptions$def2 === void 0 ? DEFAULT_OPTIONS : _generatorOptions$def2;
-      return function createPopper2(reference2, popper2, options) {
-        if (options === void 0) {
-          options = defaultOptions;
-        }
-        var state = {
-          placement: "bottom",
-          orderedModifiers: [],
-          options: Object.assign({}, DEFAULT_OPTIONS, defaultOptions),
-          modifiersData: {},
-          elements: {
-            reference: reference2,
-            popper: popper2
-          },
-          attributes: {},
-          styles: {}
-        };
-        var effectCleanupFns = [];
-        var isDestroyed = false;
-        var instance = {
-          state,
-          setOptions: function setOptions(setOptionsAction) {
-            var options2 = typeof setOptionsAction === "function" ? setOptionsAction(state.options) : setOptionsAction;
-            cleanupModifierEffects();
-            state.options = Object.assign({}, defaultOptions, state.options, options2);
-            state.scrollParents = {
-              reference: isElement(reference2) ? listScrollParents(reference2) : reference2.contextElement ? listScrollParents(reference2.contextElement) : [],
-              popper: listScrollParents(popper2)
-            };
-            var orderedModifiers = orderModifiers(mergeByName([].concat(defaultModifiers2, state.options.modifiers)));
-            state.orderedModifiers = orderedModifiers.filter(function(m) {
-              return m.enabled;
-            });
-            runModifierEffects();
-            return instance.update();
-          },
-          // Sync update – it will always be executed, even if not necessary. This
-          // is useful for low frequency updates where sync behavior simplifies the
-          // logic.
-          // For high frequency updates (e.g. `resize` and `scroll` events), always
-          // prefer the async Popper#update method
-          forceUpdate: function forceUpdate() {
-            if (isDestroyed) {
-              return;
-            }
-            var _state$elements = state.elements, reference3 = _state$elements.reference, popper3 = _state$elements.popper;
-            if (!areValidElements(reference3, popper3)) {
-              return;
-            }
-            state.rects = {
-              reference: getCompositeRect(reference3, getOffsetParent(popper3), state.options.strategy === "fixed"),
-              popper: getLayoutRect(popper3)
-            };
-            state.reset = false;
-            state.placement = state.options.placement;
-            state.orderedModifiers.forEach(function(modifier) {
-              return state.modifiersData[modifier.name] = Object.assign({}, modifier.data);
-            });
-            for (var index = 0; index < state.orderedModifiers.length; index++) {
-              if (state.reset === true) {
-                state.reset = false;
-                index = -1;
-                continue;
-              }
-              var _state$orderedModifie = state.orderedModifiers[index], fn = _state$orderedModifie.fn, _state$orderedModifie2 = _state$orderedModifie.options, _options = _state$orderedModifie2 === void 0 ? {} : _state$orderedModifie2, name = _state$orderedModifie.name;
-              if (typeof fn === "function") {
-                state = fn({
-                  state,
-                  options: _options,
-                  name,
-                  instance
-                }) || state;
-              }
-            }
-          },
-          // Async and optimistically optimized update – it will not be executed if
-          // not necessary (debounced to run at most once-per-tick)
-          update: debounce(function() {
-            return new Promise(function(resolve) {
-              instance.forceUpdate();
-              resolve(state);
-            });
-          }),
-          destroy: function destroy() {
-            cleanupModifierEffects();
-            isDestroyed = true;
-          }
-        };
-        if (!areValidElements(reference2, popper2)) {
-          return instance;
-        }
-        instance.setOptions(options).then(function(state2) {
-          if (!isDestroyed && options.onFirstUpdate) {
-            options.onFirstUpdate(state2);
-          }
-        });
-        function runModifierEffects() {
-          state.orderedModifiers.forEach(function(_ref) {
-            var name = _ref.name, _ref$options = _ref.options, options2 = _ref$options === void 0 ? {} : _ref$options, effect2 = _ref.effect;
-            if (typeof effect2 === "function") {
-              var cleanupFn = effect2({
-                state,
-                name,
-                instance,
-                options: options2
-              });
-              var noopFn = function noopFn2() {
-              };
-              effectCleanupFns.push(cleanupFn || noopFn);
-            }
-          });
-        }
-        function cleanupModifierEffects() {
-          effectCleanupFns.forEach(function(fn) {
-            return fn();
-          });
-          effectCleanupFns = [];
-        }
-        return instance;
-      };
-    }
-    var defaultModifiers = [eventListeners, popperOffsets$1, computeStyles$1, applyStyles$1, offset$1, flip$1, preventOverflow$1, arrow$1, hide$1];
-    var createPopper = /* @__PURE__ */ popperGenerator({
-      defaultModifiers
-    });
-    var reactFastCompare;
-    var hasRequiredReactFastCompare;
-    function requireReactFastCompare() {
-      if (hasRequiredReactFastCompare) return reactFastCompare;
-      hasRequiredReactFastCompare = 1;
-      var hasElementType = typeof Element !== "undefined";
-      var hasMap = typeof Map === "function";
-      var hasSet = typeof Set === "function";
-      var hasArrayBuffer = typeof ArrayBuffer === "function" && !!ArrayBuffer.isView;
-      function equal(a, b) {
-        if (a === b) return true;
-        if (a && b && typeof a == "object" && typeof b == "object") {
-          if (a.constructor !== b.constructor) return false;
-          var length, i, keys2;
-          if (Array.isArray(a)) {
-            length = a.length;
-            if (length != b.length) return false;
-            for (i = length; i-- !== 0; )
-              if (!equal(a[i], b[i])) return false;
-            return true;
-          }
-          var it;
-          if (hasMap && a instanceof Map && b instanceof Map) {
-            if (a.size !== b.size) return false;
-            it = a.entries();
-            while (!(i = it.next()).done)
-              if (!b.has(i.value[0])) return false;
-            it = a.entries();
-            while (!(i = it.next()).done)
-              if (!equal(i.value[1], b.get(i.value[0]))) return false;
-            return true;
-          }
-          if (hasSet && a instanceof Set && b instanceof Set) {
-            if (a.size !== b.size) return false;
-            it = a.entries();
-            while (!(i = it.next()).done)
-              if (!b.has(i.value[0])) return false;
-            return true;
-          }
-          if (hasArrayBuffer && ArrayBuffer.isView(a) && ArrayBuffer.isView(b)) {
-            length = a.length;
-            if (length != b.length) return false;
-            for (i = length; i-- !== 0; )
-              if (a[i] !== b[i]) return false;
-            return true;
-          }
-          if (a.constructor === RegExp) return a.source === b.source && a.flags === b.flags;
-          if (a.valueOf !== Object.prototype.valueOf && typeof a.valueOf === "function" && typeof b.valueOf === "function") return a.valueOf() === b.valueOf();
-          if (a.toString !== Object.prototype.toString && typeof a.toString === "function" && typeof b.toString === "function") return a.toString() === b.toString();
-          keys2 = Object.keys(a);
-          length = keys2.length;
-          if (length !== Object.keys(b).length) return false;
-          for (i = length; i-- !== 0; )
-            if (!Object.prototype.hasOwnProperty.call(b, keys2[i])) return false;
-          if (hasElementType && a instanceof Element) return false;
-          for (i = length; i-- !== 0; ) {
-            if ((keys2[i] === "_owner" || keys2[i] === "__v" || keys2[i] === "__o") && a.$$typeof) {
-              continue;
-            }
-            if (!equal(a[keys2[i]], b[keys2[i]])) return false;
-          }
-          return true;
-        }
-        return a !== a && b !== b;
-      }
-      reactFastCompare = function isEqual2(a, b) {
-        try {
-          return equal(a, b);
-        } catch (error) {
-          if ((error.message || "").match(/stack|recursion/i)) {
-            console.warn("react-fast-compare cannot handle circular refs");
-            return false;
-          }
-          throw error;
-        }
-      };
-      return reactFastCompare;
-    }
-    var reactFastCompareExports = requireReactFastCompare();
-    const isEqual = /* @__PURE__ */ getDefaultExportFromCjs(reactFastCompareExports);
-    var EMPTY_MODIFIERS$1 = [];
-    var usePopper = function usePopper2(referenceElement, popperElement, options) {
-      if (options === void 0) {
-        options = {};
-      }
-      var prevOptions = reactExports.useRef(null);
-      var optionsWithDefaults = {
-        onFirstUpdate: options.onFirstUpdate,
-        placement: options.placement || "bottom",
-        strategy: options.strategy || "absolute",
-        modifiers: options.modifiers || EMPTY_MODIFIERS$1
-      };
-      var _React$useState = reactExports.useState({
-        styles: {
-          popper: {
-            position: optionsWithDefaults.strategy,
-            left: "0",
-            top: "0"
-          },
-          arrow: {
-            position: "absolute"
-          }
-        },
-        attributes: {}
-      }), state = _React$useState[0], setState = _React$useState[1];
-      var updateStateModifier = reactExports.useMemo(function() {
-        return {
-          name: "updateState",
-          enabled: true,
-          phase: "write",
-          fn: function fn(_ref) {
-            var state2 = _ref.state;
-            var elements = Object.keys(state2.elements);
-            reactDomExports.flushSync(function() {
-              setState({
-                styles: fromEntries(elements.map(function(element) {
-                  return [element, state2.styles[element] || {}];
-                })),
-                attributes: fromEntries(elements.map(function(element) {
-                  return [element, state2.attributes[element]];
-                }))
-              });
-            });
-          },
-          requires: ["computeStyles"]
-        };
-      }, []);
-      var popperOptions = reactExports.useMemo(function() {
-        var newOptions = {
-          onFirstUpdate: optionsWithDefaults.onFirstUpdate,
-          placement: optionsWithDefaults.placement,
-          strategy: optionsWithDefaults.strategy,
-          modifiers: [].concat(optionsWithDefaults.modifiers, [updateStateModifier, {
-            name: "applyStyles",
-            enabled: false
-          }])
-        };
-        if (isEqual(prevOptions.current, newOptions)) {
-          return prevOptions.current || newOptions;
-        } else {
-          prevOptions.current = newOptions;
-          return newOptions;
-        }
-      }, [optionsWithDefaults.onFirstUpdate, optionsWithDefaults.placement, optionsWithDefaults.strategy, optionsWithDefaults.modifiers, updateStateModifier]);
-      var popperInstanceRef = reactExports.useRef();
-      useIsomorphicLayoutEffect(function() {
-        if (popperInstanceRef.current) {
-          popperInstanceRef.current.setOptions(popperOptions);
-        }
-      }, [popperOptions]);
-      useIsomorphicLayoutEffect(function() {
-        if (referenceElement == null || popperElement == null) {
-          return;
-        }
-        var createPopper$1 = options.createPopper || createPopper;
-        var popperInstance = createPopper$1(referenceElement, popperElement, popperOptions);
-        popperInstanceRef.current = popperInstance;
-        return function() {
-          popperInstance.destroy();
-          popperInstanceRef.current = null;
-        };
-      }, [referenceElement, popperElement, options.createPopper]);
-      return {
-        state: popperInstanceRef.current ? popperInstanceRef.current.state : null,
-        styles: state.styles,
-        attributes: state.attributes,
-        update: popperInstanceRef.current ? popperInstanceRef.current.update : null,
-        forceUpdate: popperInstanceRef.current ? popperInstanceRef.current.forceUpdate : null
-      };
-    };
-    var NOOP = function NOOP2() {
-      return void 0;
-    };
-    var NOOP_PROMISE = function NOOP_PROMISE2() {
-      return Promise.resolve(null);
-    };
-    var EMPTY_MODIFIERS = [];
-    function Popper(_ref) {
-      var _ref$placement = _ref.placement, placement = _ref$placement === void 0 ? "bottom" : _ref$placement, _ref$strategy = _ref.strategy, strategy = _ref$strategy === void 0 ? "absolute" : _ref$strategy, _ref$modifiers = _ref.modifiers, modifiers = _ref$modifiers === void 0 ? EMPTY_MODIFIERS : _ref$modifiers, referenceElement = _ref.referenceElement, onFirstUpdate = _ref.onFirstUpdate, innerRef = _ref.innerRef, children = _ref.children;
-      var referenceNode = reactExports.useContext(ManagerReferenceNodeContext);
-      var _React$useState = reactExports.useState(null), popperElement = _React$useState[0], setPopperElement = _React$useState[1];
-      var _React$useState2 = reactExports.useState(null), arrowElement = _React$useState2[0], setArrowElement = _React$useState2[1];
-      reactExports.useEffect(function() {
-        setRef(innerRef, popperElement);
-      }, [innerRef, popperElement]);
-      var options = reactExports.useMemo(function() {
-        return {
-          placement,
-          strategy,
-          onFirstUpdate,
-          modifiers: [].concat(modifiers, [{
-            name: "arrow",
-            enabled: arrowElement != null,
-            options: {
-              element: arrowElement
-            }
-          }])
-        };
-      }, [placement, strategy, onFirstUpdate, modifiers, arrowElement]);
-      var _usePopper = usePopper(referenceElement || referenceNode, popperElement, options), state = _usePopper.state, styles = _usePopper.styles, forceUpdate = _usePopper.forceUpdate, update = _usePopper.update;
-      var childrenProps = reactExports.useMemo(function() {
-        return {
-          ref: setPopperElement,
-          style: styles.popper,
-          placement: state ? state.placement : placement,
-          hasPopperEscaped: state && state.modifiersData.hide ? state.modifiersData.hide.hasPopperEscaped : null,
-          isReferenceHidden: state && state.modifiersData.hide ? state.modifiersData.hide.isReferenceHidden : null,
-          arrowProps: {
-            style: styles.arrow,
-            ref: setArrowElement
-          },
-          forceUpdate: forceUpdate || NOOP,
-          update: update || NOOP_PROMISE
-        };
-      }, [setPopperElement, setArrowElement, placement, state, styles, update, forceUpdate]);
-      return unwrapArray(children)(childrenProps);
-    }
-    function baseInverter(object, setter, iteratee, accumulator) {
-      baseForOwn(object, function(value, key, object2) {
-        setter(accumulator, iteratee(value), key, object2);
-      });
-      return accumulator;
-    }
-    function createInverter(setter, toIteratee) {
-      return function(object, iteratee) {
-        return baseInverter(object, setter, toIteratee(iteratee), {});
-      };
-    }
-    var objectProto = Object.prototype;
-    var nativeObjectToString = objectProto.toString;
-    var invert = createInverter(function(result, value, key) {
-      if (value != null && typeof value.toString != "function") {
-        value = nativeObjectToString.call(value);
-      }
-      result[value] = key;
-    }, constant(identity));
-    var positionsMapping = {
-      "top center": "top",
-      "top left": "top-start",
-      "top right": "top-end",
-      "bottom center": "bottom",
-      "bottom left": "bottom-start",
-      "bottom right": "bottom-end",
-      "right center": "right",
-      "left center": "left"
-    };
-    keys(positionsMapping);
-    var placementMapping = invert(positionsMapping);
-    function _typeof(o) {
-      "@babel/helpers - typeof";
-      return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o2) {
-        return typeof o2;
-      } : function(o2) {
-        return o2 && "function" == typeof Symbol && o2.constructor === Symbol && o2 !== Symbol.prototype ? "symbol" : typeof o2;
-      }, _typeof(o);
-    }
-    function toPrimitive(t, r2) {
-      if ("object" != _typeof(t) || !t) return t;
-      var e = t[Symbol.toPrimitive];
-      if (void 0 !== e) {
-        var i = e.call(t, r2);
-        if ("object" != _typeof(i)) return i;
-        throw new TypeError("@@toPrimitive must return a primitive value.");
-      }
-      return String(t);
-    }
-    function toPropertyKey(t) {
-      var i = toPrimitive(t, "string");
-      return "symbol" == _typeof(i) ? i : i + "";
-    }
-    function _defineProperties(e, r2) {
-      for (var t = 0; t < r2.length; t++) {
-        var o = r2[t];
-        o.enumerable = o.enumerable || false, o.configurable = true, "value" in o && (o.writable = true), Object.defineProperty(e, toPropertyKey(o.key), o);
-      }
-    }
-    function _createClass(e, r2, t) {
-      return r2 && _defineProperties(e.prototype, r2), Object.defineProperty(e, "prototype", {
-        writable: false
-      }), e;
-    }
-    var ReferenceProxy = /* @__PURE__ */ (function() {
-      function ReferenceProxy2(refObject) {
-        this.ref = refObject;
-      }
-      var _proto = ReferenceProxy2.prototype;
-      _proto.getBoundingClientRect = function getBoundingClientRect2() {
-        return invoke(this.ref.current, "getBoundingClientRect") || {};
-      };
-      _createClass(ReferenceProxy2, [{
-        key: "clientWidth",
-        get: function get2() {
-          return this.getBoundingClientRect().width;
-        }
-      }, {
-        key: "clientHeight",
-        get: function get2() {
-          return this.getBoundingClientRect().height;
-        }
-      }, {
-        key: "parentNode",
-        get: function get2() {
-          return this.ref.current ? this.ref.current.parentNode : void 0;
-        }
-      }, {
-        key: "contextElement",
-        get: function get2() {
-          return this.ref.current;
-        }
-      }]);
-      return ReferenceProxy2;
-    })();
-    var createReferenceProxy = memoize(function(reference2) {
-      return new ReferenceProxy(isRefObject(reference2) ? reference2 : {
-        current: reference2
-      });
-    });
-    function PopupContent(props) {
-      var children = props.children, className = props.className, content = props.content;
-      var classes = clsx("content", className);
-      var rest = getUnhandledProps(PopupContent, props);
-      var ElementType = getElementType(PopupContent, props);
-      return /* @__PURE__ */ React.createElement(ElementType, _extends({}, rest, {
-        className: classes
-      }), isNil$1(children) ? content : children);
-    }
-    PopupContent.handledProps = ["as", "children", "className", "content"];
-    PopupContent.propTypes = {};
-    PopupContent.create = createShorthandFactory(PopupContent, function(children) {
-      return {
-        children
-      };
-    });
-    function PopupHeader(props) {
-      var children = props.children, className = props.className, content = props.content;
-      var classes = clsx("header", className);
-      var rest = getUnhandledProps(PopupHeader, props);
-      var ElementType = getElementType(PopupHeader, props);
-      return /* @__PURE__ */ React.createElement(ElementType, _extends({}, rest, {
-        className: classes
-      }), isNil$1(children) ? content : children);
-    }
-    PopupHeader.handledProps = ["as", "children", "className", "content"];
-    PopupHeader.propTypes = {};
-    PopupHeader.create = createShorthandFactory(PopupHeader, function(children) {
-      return {
-        children
-      };
-    });
-    var Popup = /* @__PURE__ */ (function(_Component) {
-      _inheritsLoose(Popup2, _Component);
-      function Popup2() {
-        var _this;
-        for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
-          args[_key] = arguments[_key];
-        }
-        _this = _Component.call.apply(_Component, [this].concat(args)) || this;
-        _this.state = {};
-        _this.open = false;
-        _this.zIndexWasSynced = false;
-        _this.triggerRef = /* @__PURE__ */ React.createRef();
-        _this.elementRef = /* @__PURE__ */ React.createRef();
-        _this.getPortalProps = function() {
-          var portalProps = {};
-          var _this$props = _this.props, on = _this$props.on, hoverable = _this$props.hoverable;
-          var normalizedOn = isArray(on) ? on : [on];
-          if (hoverable) {
-            portalProps.closeOnPortalMouseLeave = true;
-            portalProps.mouseLeaveDelay = 300;
-          }
-          if (includes(normalizedOn, "hover")) {
-            portalProps.openOnTriggerClick = false;
-            portalProps.closeOnTriggerClick = false;
-            portalProps.openOnTriggerMouseEnter = true;
-            portalProps.closeOnTriggerMouseLeave = true;
-            portalProps.mouseLeaveDelay = 70;
-            portalProps.mouseEnterDelay = 50;
-          }
-          if (includes(normalizedOn, "click")) {
-            portalProps.openOnTriggerClick = true;
-            portalProps.closeOnTriggerClick = true;
-            portalProps.closeOnDocumentClick = true;
-          }
-          if (includes(normalizedOn, "focus")) {
-            portalProps.openOnTriggerFocus = true;
-            portalProps.closeOnTriggerBlur = true;
-          }
-          return portalProps;
-        };
-        _this.hideOnScroll = function(e) {
-          if (isElement$1(e.target) && _this.elementRef.current.contains(e.target)) {
-            return;
-          }
-          _this.setState({
-            closed: true
-          });
-          eventStack.unsub("scroll", _this.hideOnScroll, {
-            target: window
-          });
-          _this.timeoutId = setTimeout(function() {
-            _this.setState({
-              closed: false
-            });
-          }, 50);
-          _this.handleClose(e);
-        };
-        _this.handleClose = function(e) {
-          invoke(_this.props, "onClose", e, _extends({}, _this.props, {
-            open: false
-          }));
-        };
-        _this.handleOpen = function(e) {
-          invoke(_this.props, "onOpen", e, _extends({}, _this.props, {
-            open: true
-          }));
-        };
-        _this.handlePortalMount = function(e) {
-          invoke(_this.props, "onMount", e, _this.props);
-        };
-        _this.handlePortalUnmount = function(e) {
-          _this.positionUpdate = null;
-          invoke(_this.props, "onUnmount", e, _this.props);
-        };
-        _this.renderContent = function(_ref) {
-          var popperPlacement = _ref.placement, popperRef = _ref.ref, update = _ref.update, popperStyle = _ref.style;
-          var _this$props2 = _this.props, basic = _this$props2.basic, children = _this$props2.children, className = _this$props2.className, content = _this$props2.content, hideOnScroll = _this$props2.hideOnScroll, flowing = _this$props2.flowing, header = _this$props2.header, inverted = _this$props2.inverted, popper2 = _this$props2.popper, size = _this$props2.size, style = _this$props2.style, wide = _this$props2.wide;
-          var contentRestProps = _this.state.contentRestProps;
-          _this.positionUpdate = update;
-          var classes = clsx("ui", placementMapping[popperPlacement], size, useKeyOrValueAndKey(wide, "wide"), useKeyOnly(basic, "basic"), useKeyOnly(flowing, "flowing"), useKeyOnly(inverted, "inverted"), "popup transition visible", className);
-          var ElementType = getElementType(Popup2, _this.props);
-          var styles = _extends({
-            // Heads up! We need default styles to get working correctly `flowing`
-            left: "auto",
-            right: "auto",
-            // This is required to be properly positioned inside wrapping `div`
-            position: "initial"
-          }, style);
-          var innerElement = /* @__PURE__ */ React.createElement(ElementType, _extends({}, contentRestProps, {
-            className: classes,
-            style: styles,
-            ref: _this.elementRef
-          }), isNil$1(children) ? /* @__PURE__ */ React.createElement(React.Fragment, null, PopupHeader.create(header, {
-            autoGenerateKey: false
-          }), PopupContent.create(content, {
-            autoGenerateKey: false
-          })) : children, hideOnScroll && /* @__PURE__ */ React.createElement(EventStack, {
-            on: _this.hideOnScroll,
-            name: "scroll",
-            target: "window"
-          }));
-          return createHTMLDivision(popper2 || {}, {
-            overrideProps: {
-              children: innerElement,
-              ref: popperRef,
-              style: _extends({
-                // Fixes layout for floated elements
-                // https://github.com/Semantic-Org/Semantic-UI-React/issues/4092
-                display: "flex"
-              }, popperStyle)
-            }
-          });
-        };
-        return _this;
-      }
-      Popup2.getDerivedStateFromProps = function getDerivedStateFromProps(props, state) {
-        if (state.closed || state.disabled) return {};
-        var unhandledProps = getUnhandledProps(Popup2, props);
-        var contentRestProps = reduce(unhandledProps, function(acc, val, key) {
-          if (!includes(Portal.handledProps, key)) acc[key] = val;
-          return acc;
-        }, {});
-        var portalRestProps = pick(unhandledProps, Portal.handledProps);
-        return {
-          contentRestProps,
-          portalRestProps
-        };
-      };
-      var _proto = Popup2.prototype;
-      _proto.componentDidUpdate = function componentDidUpdate(prevProps) {
-        var depsEqual = shallowEqual(this.props.popperDependencies, prevProps.popperDependencies);
-        if (!depsEqual) {
-          this.handleUpdate();
-        }
-      };
-      _proto.componentWillUnmount = function componentWillUnmount() {
-        clearTimeout(this.timeoutId);
-      };
-      _proto.handleUpdate = function handleUpdate() {
-        if (this.positionUpdate) this.positionUpdate();
-      };
-      _proto.render = function render() {
-        var _this2 = this;
-        var _this$props3 = this.props, context = _this$props3.context, disabled = _this$props3.disabled, eventsEnabled = _this$props3.eventsEnabled, offset2 = _this$props3.offset, pinned = _this$props3.pinned, popper2 = _this$props3.popper, popperModifiers = _this$props3.popperModifiers, position = _this$props3.position, positionFixed = _this$props3.positionFixed, trigger = _this$props3.trigger;
-        var _this$state = this.state, closed = _this$state.closed, portalRestProps = _this$state.portalRestProps;
-        if (closed || disabled) {
-          return trigger;
-        }
-        var modifiers = [{
-          name: "arrow",
-          enabled: false
-        }, {
-          name: "eventListeners",
-          options: {
-            scroll: !!eventsEnabled,
-            resize: !!eventsEnabled
-          }
-        }, {
-          name: "flip",
-          enabled: !pinned
-        }, {
-          name: "preventOverflow",
-          enabled: !!offset2
-        }, {
-          name: "offset",
-          enabled: !!offset2,
-          options: {
-            offset: offset2
-          }
-        }].concat(popperModifiers, [
-          // We are syncing zIndex from `.ui.popup.content` to avoid layering issues as in SUIR we are using an additional
-          // `div` for Popper.js
-          // https://github.com/Semantic-Org/Semantic-UI-React/issues/4083
-          {
-            name: "syncZIndex",
-            enabled: true,
-            phase: "beforeRead",
-            fn: function fn(_ref2) {
-              var _popper$style;
-              var state = _ref2.state;
-              if (_this2.zIndexWasSynced) {
-                return;
-              }
-              var definedZIndex = popper2 == null ? void 0 : (_popper$style = popper2.style) == null ? void 0 : _popper$style.zIndex;
-              if (isUndefined(definedZIndex)) {
-                state.elements.popper.style.zIndex = window.getComputedStyle(state.elements.popper.firstChild).zIndex;
-              }
-              _this2.zIndexWasSynced = true;
-            },
-            effect: function effect2() {
-              return function() {
-                _this2.zIndexWasSynced = false;
-              };
-            }
-          }
-        ]);
-        var referenceElement = createReferenceProxy(isNil(context) ? this.triggerRef : context);
-        var mergedPortalProps = _extends({}, this.getPortalProps(), portalRestProps);
-        return /* @__PURE__ */ React.createElement(Portal, _extends({}, mergedPortalProps, {
-          onClose: this.handleClose,
-          onMount: this.handlePortalMount,
-          onOpen: this.handleOpen,
-          onUnmount: this.handlePortalUnmount,
-          trigger,
-          triggerRef: this.triggerRef
-        }), /* @__PURE__ */ React.createElement(Popper, {
-          modifiers,
-          placement: positionsMapping[position],
-          strategy: positionFixed ? "fixed" : null,
-          referenceElement
-        }, this.renderContent));
-      };
-      return Popup2;
-    })(reactExports.Component);
-    Popup.handledProps = ["as", "basic", "children", "className", "content", "context", "disabled", "eventsEnabled", "flowing", "header", "hideOnScroll", "hoverable", "inverted", "offset", "on", "onClose", "onMount", "onOpen", "onUnmount", "pinned", "popper", "popperDependencies", "popperModifiers", "position", "positionFixed", "size", "style", "trigger", "wide"];
-    Popup.propTypes = {};
-    Popup.defaultProps = {
-      disabled: false,
-      eventsEnabled: true,
-      on: ["click", "hover"],
-      pinned: false,
-      popperModifiers: [],
-      position: "top left"
-    };
-    Popup.Content = PopupContent;
-    Popup.Header = PopupHeader;
     var nativeIsFinite = root.isFinite, nativeMin = Math.min;
     function createRound(methodName) {
       var func = Math[methodName];
@@ -48518,16 +45268,5517 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
         }
       );
     }
-    function Bonus$1({ user }) {
+    var lodash$1 = { exports: {} };
+    var lodash = lodash$1.exports;
+    var hasRequiredLodash;
+    function requireLodash() {
+      if (hasRequiredLodash) return lodash$1.exports;
+      hasRequiredLodash = 1;
+      (function(module2, exports2) {
+        (function() {
+          var undefined$1;
+          var VERSION = "4.18.1";
+          var LARGE_ARRAY_SIZE2 = 200;
+          var CORE_ERROR_TEXT = "Unsupported core-js use. Try https://npms.io/search?q=ponyfill.", FUNC_ERROR_TEXT2 = "Expected a function", INVALID_TEMPL_VAR_ERROR_TEXT = "Invalid `variable` option passed into `_.template`", INVALID_TEMPL_IMPORTS_ERROR_TEXT = "Invalid `imports` option passed into `_.template`";
+          var HASH_UNDEFINED2 = "__lodash_hash_undefined__";
+          var MAX_MEMOIZE_SIZE2 = 500;
+          var PLACEHOLDER = "__lodash_placeholder__";
+          var CLONE_DEEP_FLAG = 1, CLONE_FLAT_FLAG = 2, CLONE_SYMBOLS_FLAG = 4;
+          var COMPARE_PARTIAL_FLAG2 = 1, COMPARE_UNORDERED_FLAG2 = 2;
+          var WRAP_BIND_FLAG = 1, WRAP_BIND_KEY_FLAG = 2, WRAP_CURRY_BOUND_FLAG = 4, WRAP_CURRY_FLAG = 8, WRAP_CURRY_RIGHT_FLAG = 16, WRAP_PARTIAL_FLAG = 32, WRAP_PARTIAL_RIGHT_FLAG = 64, WRAP_ARY_FLAG = 128, WRAP_REARG_FLAG = 256, WRAP_FLIP_FLAG = 512;
+          var DEFAULT_TRUNC_LENGTH = 30, DEFAULT_TRUNC_OMISSION = "...";
+          var HOT_COUNT2 = 800, HOT_SPAN2 = 16;
+          var LAZY_FILTER_FLAG = 1, LAZY_MAP_FLAG = 2, LAZY_WHILE_FLAG = 3;
+          var INFINITY2 = 1 / 0, MAX_SAFE_INTEGER2 = 9007199254740991, MAX_INTEGER2 = 17976931348623157e292, NAN2 = 0 / 0;
+          var MAX_ARRAY_LENGTH = 4294967295, MAX_ARRAY_INDEX = MAX_ARRAY_LENGTH - 1, HALF_MAX_ARRAY_LENGTH = MAX_ARRAY_LENGTH >>> 1;
+          var wrapFlags = [
+            ["ary", WRAP_ARY_FLAG],
+            ["bind", WRAP_BIND_FLAG],
+            ["bindKey", WRAP_BIND_KEY_FLAG],
+            ["curry", WRAP_CURRY_FLAG],
+            ["curryRight", WRAP_CURRY_RIGHT_FLAG],
+            ["flip", WRAP_FLIP_FLAG],
+            ["partial", WRAP_PARTIAL_FLAG],
+            ["partialRight", WRAP_PARTIAL_RIGHT_FLAG],
+            ["rearg", WRAP_REARG_FLAG]
+          ];
+          var argsTag2 = "[object Arguments]", arrayTag2 = "[object Array]", asyncTag2 = "[object AsyncFunction]", boolTag2 = "[object Boolean]", dateTag2 = "[object Date]", domExcTag = "[object DOMException]", errorTag2 = "[object Error]", funcTag2 = "[object Function]", genTag2 = "[object GeneratorFunction]", mapTag2 = "[object Map]", numberTag2 = "[object Number]", nullTag2 = "[object Null]", objectTag2 = "[object Object]", promiseTag2 = "[object Promise]", proxyTag2 = "[object Proxy]", regexpTag2 = "[object RegExp]", setTag2 = "[object Set]", stringTag2 = "[object String]", symbolTag2 = "[object Symbol]", undefinedTag2 = "[object Undefined]", weakMapTag2 = "[object WeakMap]", weakSetTag = "[object WeakSet]";
+          var arrayBufferTag2 = "[object ArrayBuffer]", dataViewTag2 = "[object DataView]", float32Tag2 = "[object Float32Array]", float64Tag2 = "[object Float64Array]", int8Tag2 = "[object Int8Array]", int16Tag2 = "[object Int16Array]", int32Tag2 = "[object Int32Array]", uint8Tag2 = "[object Uint8Array]", uint8ClampedTag2 = "[object Uint8ClampedArray]", uint16Tag2 = "[object Uint16Array]", uint32Tag2 = "[object Uint32Array]";
+          var reEmptyStringLeading = /\b__p \+= '';/g, reEmptyStringMiddle = /\b(__p \+=) '' \+/g, reEmptyStringTrailing = /(__e\(.*?\)|\b__t\)) \+\n'';/g;
+          var reEscapedHtml = /&(?:amp|lt|gt|quot|#39);/g, reUnescapedHtml = /[&<>"']/g, reHasEscapedHtml = RegExp(reEscapedHtml.source), reHasUnescapedHtml = RegExp(reUnescapedHtml.source);
+          var reEscape = /<%-([\s\S]+?)%>/g, reEvaluate = /<%([\s\S]+?)%>/g, reInterpolate = /<%=([\s\S]+?)%>/g;
+          var reIsDeepProp2 = /\.|\[(?:[^[\]]*|(["'])(?:(?!\1)[^\\]|\\.)*?\1)\]/, reIsPlainProp2 = /^\w*$/, rePropName2 = /[^.[\]]+|\[(?:(-?\d+(?:\.\d+)?)|(["'])((?:(?!\2)[^\\]|\\.)*?)\2)\]|(?=(?:\.|\[\])(?:\.|\[\]|$))/g;
+          var reRegExpChar2 = /[\\^$.*+?()[\]{}|]/g, reHasRegExpChar = RegExp(reRegExpChar2.source);
+          var reTrimStart2 = /^\s+/;
+          var reWhitespace2 = /\s/;
+          var reWrapComment = /\{(?:\n\/\* \[wrapped with .+\] \*\/)?\n?/, reWrapDetails = /\{\n\/\* \[wrapped with (.+)\] \*/, reSplitDetails = /,? & /;
+          var reAsciiWord = /[^\x00-\x2f\x3a-\x40\x5b-\x60\x7b-\x7f]+/g;
+          var reForbiddenIdentifierChars = /[()=,{}\[\]\/\s]/;
+          var reEscapeChar2 = /\\(\\)?/g;
+          var reEsTemplate = /\$\{([^\\}]*(?:\\.[^\\}]*)*)\}/g;
+          var reFlags = /\w*$/;
+          var reIsBadHex2 = /^[-+]0x[0-9a-f]+$/i;
+          var reIsBinary2 = /^0b[01]+$/i;
+          var reIsHostCtor2 = /^\[object .+?Constructor\]$/;
+          var reIsOctal2 = /^0o[0-7]+$/i;
+          var reIsUint2 = /^(?:0|[1-9]\d*)$/;
+          var reLatin = /[\xc0-\xd6\xd8-\xf6\xf8-\xff\u0100-\u017f]/g;
+          var reNoMatch = /($^)/;
+          var reUnescapedString = /['\n\r\u2028\u2029\\]/g;
+          var rsAstralRange = "\\ud800-\\udfff", rsComboMarksRange = "\\u0300-\\u036f", reComboHalfMarksRange = "\\ufe20-\\ufe2f", rsComboSymbolsRange = "\\u20d0-\\u20ff", rsComboRange = rsComboMarksRange + reComboHalfMarksRange + rsComboSymbolsRange, rsDingbatRange = "\\u2700-\\u27bf", rsLowerRange = "a-z\\xdf-\\xf6\\xf8-\\xff", rsMathOpRange = "\\xac\\xb1\\xd7\\xf7", rsNonCharRange = "\\x00-\\x2f\\x3a-\\x40\\x5b-\\x60\\x7b-\\xbf", rsPunctuationRange = "\\u2000-\\u206f", rsSpaceRange = " \\t\\x0b\\f\\xa0\\ufeff\\n\\r\\u2028\\u2029\\u1680\\u180e\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200a\\u202f\\u205f\\u3000", rsUpperRange = "A-Z\\xc0-\\xd6\\xd8-\\xde", rsVarRange = "\\ufe0e\\ufe0f", rsBreakRange = rsMathOpRange + rsNonCharRange + rsPunctuationRange + rsSpaceRange;
+          var rsApos = "['’]", rsAstral = "[" + rsAstralRange + "]", rsBreak = "[" + rsBreakRange + "]", rsCombo = "[" + rsComboRange + "]", rsDigits = "\\d+", rsDingbat = "[" + rsDingbatRange + "]", rsLower = "[" + rsLowerRange + "]", rsMisc = "[^" + rsAstralRange + rsBreakRange + rsDigits + rsDingbatRange + rsLowerRange + rsUpperRange + "]", rsFitz = "\\ud83c[\\udffb-\\udfff]", rsModifier = "(?:" + rsCombo + "|" + rsFitz + ")", rsNonAstral = "[^" + rsAstralRange + "]", rsRegional = "(?:\\ud83c[\\udde6-\\uddff]){2}", rsSurrPair = "[\\ud800-\\udbff][\\udc00-\\udfff]", rsUpper = "[" + rsUpperRange + "]", rsZWJ = "\\u200d";
+          var rsMiscLower = "(?:" + rsLower + "|" + rsMisc + ")", rsMiscUpper = "(?:" + rsUpper + "|" + rsMisc + ")", rsOptContrLower = "(?:" + rsApos + "(?:d|ll|m|re|s|t|ve))?", rsOptContrUpper = "(?:" + rsApos + "(?:D|LL|M|RE|S|T|VE))?", reOptMod = rsModifier + "?", rsOptVar = "[" + rsVarRange + "]?", rsOptJoin = "(?:" + rsZWJ + "(?:" + [rsNonAstral, rsRegional, rsSurrPair].join("|") + ")" + rsOptVar + reOptMod + ")*", rsOrdLower = "\\d*(?:1st|2nd|3rd|(?![123])\\dth)(?=\\b|[A-Z_])", rsOrdUpper = "\\d*(?:1ST|2ND|3RD|(?![123])\\dTH)(?=\\b|[a-z_])", rsSeq = rsOptVar + reOptMod + rsOptJoin, rsEmoji = "(?:" + [rsDingbat, rsRegional, rsSurrPair].join("|") + ")" + rsSeq, rsSymbol = "(?:" + [rsNonAstral + rsCombo + "?", rsCombo, rsRegional, rsSurrPair, rsAstral].join("|") + ")";
+          var reApos = RegExp(rsApos, "g");
+          var reComboMark = RegExp(rsCombo, "g");
+          var reUnicode = RegExp(rsFitz + "(?=" + rsFitz + ")|" + rsSymbol + rsSeq, "g");
+          var reUnicodeWord = RegExp([
+            rsUpper + "?" + rsLower + "+" + rsOptContrLower + "(?=" + [rsBreak, rsUpper, "$"].join("|") + ")",
+            rsMiscUpper + "+" + rsOptContrUpper + "(?=" + [rsBreak, rsUpper + rsMiscLower, "$"].join("|") + ")",
+            rsUpper + "?" + rsMiscLower + "+" + rsOptContrLower,
+            rsUpper + "+" + rsOptContrUpper,
+            rsOrdUpper,
+            rsOrdLower,
+            rsDigits,
+            rsEmoji
+          ].join("|"), "g");
+          var reHasUnicode = RegExp("[" + rsZWJ + rsAstralRange + rsComboRange + rsVarRange + "]");
+          var reHasUnicodeWord = /[a-z][A-Z]|[A-Z]{2}[a-z]|[0-9][a-zA-Z]|[a-zA-Z][0-9]|[^a-zA-Z0-9 ]/;
+          var contextProps = [
+            "Array",
+            "Buffer",
+            "DataView",
+            "Date",
+            "Error",
+            "Float32Array",
+            "Float64Array",
+            "Function",
+            "Int8Array",
+            "Int16Array",
+            "Int32Array",
+            "Map",
+            "Math",
+            "Object",
+            "Promise",
+            "RegExp",
+            "Set",
+            "String",
+            "Symbol",
+            "TypeError",
+            "Uint8Array",
+            "Uint8ClampedArray",
+            "Uint16Array",
+            "Uint32Array",
+            "WeakMap",
+            "_",
+            "clearTimeout",
+            "isFinite",
+            "parseInt",
+            "setTimeout"
+          ];
+          var templateCounter = -1;
+          var typedArrayTags2 = {};
+          typedArrayTags2[float32Tag2] = typedArrayTags2[float64Tag2] = typedArrayTags2[int8Tag2] = typedArrayTags2[int16Tag2] = typedArrayTags2[int32Tag2] = typedArrayTags2[uint8Tag2] = typedArrayTags2[uint8ClampedTag2] = typedArrayTags2[uint16Tag2] = typedArrayTags2[uint32Tag2] = true;
+          typedArrayTags2[argsTag2] = typedArrayTags2[arrayTag2] = typedArrayTags2[arrayBufferTag2] = typedArrayTags2[boolTag2] = typedArrayTags2[dataViewTag2] = typedArrayTags2[dateTag2] = typedArrayTags2[errorTag2] = typedArrayTags2[funcTag2] = typedArrayTags2[mapTag2] = typedArrayTags2[numberTag2] = typedArrayTags2[objectTag2] = typedArrayTags2[regexpTag2] = typedArrayTags2[setTag2] = typedArrayTags2[stringTag2] = typedArrayTags2[weakMapTag2] = false;
+          var cloneableTags = {};
+          cloneableTags[argsTag2] = cloneableTags[arrayTag2] = cloneableTags[arrayBufferTag2] = cloneableTags[dataViewTag2] = cloneableTags[boolTag2] = cloneableTags[dateTag2] = cloneableTags[float32Tag2] = cloneableTags[float64Tag2] = cloneableTags[int8Tag2] = cloneableTags[int16Tag2] = cloneableTags[int32Tag2] = cloneableTags[mapTag2] = cloneableTags[numberTag2] = cloneableTags[objectTag2] = cloneableTags[regexpTag2] = cloneableTags[setTag2] = cloneableTags[stringTag2] = cloneableTags[symbolTag2] = cloneableTags[uint8Tag2] = cloneableTags[uint8ClampedTag2] = cloneableTags[uint16Tag2] = cloneableTags[uint32Tag2] = true;
+          cloneableTags[errorTag2] = cloneableTags[funcTag2] = cloneableTags[weakMapTag2] = false;
+          var deburredLetters = {
+            // Latin-1 Supplement block.
+            "À": "A",
+            "Á": "A",
+            "Â": "A",
+            "Ã": "A",
+            "Ä": "A",
+            "Å": "A",
+            "à": "a",
+            "á": "a",
+            "â": "a",
+            "ã": "a",
+            "ä": "a",
+            "å": "a",
+            "Ç": "C",
+            "ç": "c",
+            "Ð": "D",
+            "ð": "d",
+            "È": "E",
+            "É": "E",
+            "Ê": "E",
+            "Ë": "E",
+            "è": "e",
+            "é": "e",
+            "ê": "e",
+            "ë": "e",
+            "Ì": "I",
+            "Í": "I",
+            "Î": "I",
+            "Ï": "I",
+            "ì": "i",
+            "í": "i",
+            "î": "i",
+            "ï": "i",
+            "Ñ": "N",
+            "ñ": "n",
+            "Ò": "O",
+            "Ó": "O",
+            "Ô": "O",
+            "Õ": "O",
+            "Ö": "O",
+            "Ø": "O",
+            "ò": "o",
+            "ó": "o",
+            "ô": "o",
+            "õ": "o",
+            "ö": "o",
+            "ø": "o",
+            "Ù": "U",
+            "Ú": "U",
+            "Û": "U",
+            "Ü": "U",
+            "ù": "u",
+            "ú": "u",
+            "û": "u",
+            "ü": "u",
+            "Ý": "Y",
+            "ý": "y",
+            "ÿ": "y",
+            "Æ": "Ae",
+            "æ": "ae",
+            "Þ": "Th",
+            "þ": "th",
+            "ß": "ss",
+            // Latin Extended-A block.
+            "Ā": "A",
+            "Ă": "A",
+            "Ą": "A",
+            "ā": "a",
+            "ă": "a",
+            "ą": "a",
+            "Ć": "C",
+            "Ĉ": "C",
+            "Ċ": "C",
+            "Č": "C",
+            "ć": "c",
+            "ĉ": "c",
+            "ċ": "c",
+            "č": "c",
+            "Ď": "D",
+            "Đ": "D",
+            "ď": "d",
+            "đ": "d",
+            "Ē": "E",
+            "Ĕ": "E",
+            "Ė": "E",
+            "Ę": "E",
+            "Ě": "E",
+            "ē": "e",
+            "ĕ": "e",
+            "ė": "e",
+            "ę": "e",
+            "ě": "e",
+            "Ĝ": "G",
+            "Ğ": "G",
+            "Ġ": "G",
+            "Ģ": "G",
+            "ĝ": "g",
+            "ğ": "g",
+            "ġ": "g",
+            "ģ": "g",
+            "Ĥ": "H",
+            "Ħ": "H",
+            "ĥ": "h",
+            "ħ": "h",
+            "Ĩ": "I",
+            "Ī": "I",
+            "Ĭ": "I",
+            "Į": "I",
+            "İ": "I",
+            "ĩ": "i",
+            "ī": "i",
+            "ĭ": "i",
+            "į": "i",
+            "ı": "i",
+            "Ĵ": "J",
+            "ĵ": "j",
+            "Ķ": "K",
+            "ķ": "k",
+            "ĸ": "k",
+            "Ĺ": "L",
+            "Ļ": "L",
+            "Ľ": "L",
+            "Ŀ": "L",
+            "Ł": "L",
+            "ĺ": "l",
+            "ļ": "l",
+            "ľ": "l",
+            "ŀ": "l",
+            "ł": "l",
+            "Ń": "N",
+            "Ņ": "N",
+            "Ň": "N",
+            "Ŋ": "N",
+            "ń": "n",
+            "ņ": "n",
+            "ň": "n",
+            "ŋ": "n",
+            "Ō": "O",
+            "Ŏ": "O",
+            "Ő": "O",
+            "ō": "o",
+            "ŏ": "o",
+            "ő": "o",
+            "Ŕ": "R",
+            "Ŗ": "R",
+            "Ř": "R",
+            "ŕ": "r",
+            "ŗ": "r",
+            "ř": "r",
+            "Ś": "S",
+            "Ŝ": "S",
+            "Ş": "S",
+            "Š": "S",
+            "ś": "s",
+            "ŝ": "s",
+            "ş": "s",
+            "š": "s",
+            "Ţ": "T",
+            "Ť": "T",
+            "Ŧ": "T",
+            "ţ": "t",
+            "ť": "t",
+            "ŧ": "t",
+            "Ũ": "U",
+            "Ū": "U",
+            "Ŭ": "U",
+            "Ů": "U",
+            "Ű": "U",
+            "Ų": "U",
+            "ũ": "u",
+            "ū": "u",
+            "ŭ": "u",
+            "ů": "u",
+            "ű": "u",
+            "ų": "u",
+            "Ŵ": "W",
+            "ŵ": "w",
+            "Ŷ": "Y",
+            "ŷ": "y",
+            "Ÿ": "Y",
+            "Ź": "Z",
+            "Ż": "Z",
+            "Ž": "Z",
+            "ź": "z",
+            "ż": "z",
+            "ž": "z",
+            "Ĳ": "IJ",
+            "ĳ": "ij",
+            "Œ": "Oe",
+            "œ": "oe",
+            "ŉ": "'n",
+            "ſ": "s"
+          };
+          var htmlEscapes = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+          };
+          var htmlUnescapes = {
+            "&amp;": "&",
+            "&lt;": "<",
+            "&gt;": ">",
+            "&quot;": '"',
+            "&#39;": "'"
+          };
+          var stringEscapes = {
+            "\\": "\\",
+            "'": "'",
+            "\n": "n",
+            "\r": "r",
+            "\u2028": "u2028",
+            "\u2029": "u2029"
+          };
+          var freeParseFloat = parseFloat, freeParseInt2 = parseInt;
+          var freeGlobal2 = typeof commonjsGlobal == "object" && commonjsGlobal && commonjsGlobal.Object === Object && commonjsGlobal;
+          var freeSelf2 = typeof self == "object" && self && self.Object === Object && self;
+          var root2 = freeGlobal2 || freeSelf2 || Function("return this")();
+          var freeExports2 = exports2 && !exports2.nodeType && exports2;
+          var freeModule2 = freeExports2 && true && module2 && !module2.nodeType && module2;
+          var moduleExports2 = freeModule2 && freeModule2.exports === freeExports2;
+          var freeProcess2 = moduleExports2 && freeGlobal2.process;
+          var nodeUtil2 = (function() {
+            try {
+              var types = freeModule2 && freeModule2.require && freeModule2.require("util").types;
+              if (types) {
+                return types;
+              }
+              return freeProcess2 && freeProcess2.binding && freeProcess2.binding("util");
+            } catch (e) {
+            }
+          })();
+          var nodeIsArrayBuffer = nodeUtil2 && nodeUtil2.isArrayBuffer, nodeIsDate = nodeUtil2 && nodeUtil2.isDate, nodeIsMap = nodeUtil2 && nodeUtil2.isMap, nodeIsRegExp = nodeUtil2 && nodeUtil2.isRegExp, nodeIsSet = nodeUtil2 && nodeUtil2.isSet, nodeIsTypedArray2 = nodeUtil2 && nodeUtil2.isTypedArray;
+          function apply2(func, thisArg, args) {
+            switch (args.length) {
+              case 0:
+                return func.call(thisArg);
+              case 1:
+                return func.call(thisArg, args[0]);
+              case 2:
+                return func.call(thisArg, args[0], args[1]);
+              case 3:
+                return func.call(thisArg, args[0], args[1], args[2]);
+            }
+            return func.apply(thisArg, args);
+          }
+          function arrayAggregator(array, setter, iteratee, accumulator) {
+            var index = -1, length = array == null ? 0 : array.length;
+            while (++index < length) {
+              var value = array[index];
+              setter(accumulator, value, iteratee(value), array);
+            }
+            return accumulator;
+          }
+          function arrayEach(array, iteratee) {
+            var index = -1, length = array == null ? 0 : array.length;
+            while (++index < length) {
+              if (iteratee(array[index], index, array) === false) {
+                break;
+              }
+            }
+            return array;
+          }
+          function arrayEachRight(array, iteratee) {
+            var length = array == null ? 0 : array.length;
+            while (length--) {
+              if (iteratee(array[length], length, array) === false) {
+                break;
+              }
+            }
+            return array;
+          }
+          function arrayEvery(array, predicate) {
+            var index = -1, length = array == null ? 0 : array.length;
+            while (++index < length) {
+              if (!predicate(array[index], index, array)) {
+                return false;
+              }
+            }
+            return true;
+          }
+          function arrayFilter2(array, predicate) {
+            var index = -1, length = array == null ? 0 : array.length, resIndex = 0, result = [];
+            while (++index < length) {
+              var value = array[index];
+              if (predicate(value, index, array)) {
+                result[resIndex++] = value;
+              }
+            }
+            return result;
+          }
+          function arrayIncludes2(array, value) {
+            var length = array == null ? 0 : array.length;
+            return !!length && baseIndexOf2(array, value, 0) > -1;
+          }
+          function arrayIncludesWith(array, value, comparator) {
+            var index = -1, length = array == null ? 0 : array.length;
+            while (++index < length) {
+              if (comparator(value, array[index])) {
+                return true;
+              }
+            }
+            return false;
+          }
+          function arrayMap2(array, iteratee) {
+            var index = -1, length = array == null ? 0 : array.length, result = Array(length);
+            while (++index < length) {
+              result[index] = iteratee(array[index], index, array);
+            }
+            return result;
+          }
+          function arrayPush2(array, values) {
+            var index = -1, length = values.length, offset = array.length;
+            while (++index < length) {
+              array[offset + index] = values[index];
+            }
+            return array;
+          }
+          function arrayReduce(array, iteratee, accumulator, initAccum) {
+            var index = -1, length = array == null ? 0 : array.length;
+            if (initAccum && length) {
+              accumulator = array[++index];
+            }
+            while (++index < length) {
+              accumulator = iteratee(accumulator, array[index], index, array);
+            }
+            return accumulator;
+          }
+          function arrayReduceRight(array, iteratee, accumulator, initAccum) {
+            var length = array == null ? 0 : array.length;
+            if (initAccum && length) {
+              accumulator = array[--length];
+            }
+            while (length--) {
+              accumulator = iteratee(accumulator, array[length], length, array);
+            }
+            return accumulator;
+          }
+          function arraySome2(array, predicate) {
+            var index = -1, length = array == null ? 0 : array.length;
+            while (++index < length) {
+              if (predicate(array[index], index, array)) {
+                return true;
+              }
+            }
+            return false;
+          }
+          var asciiSize = baseProperty2("length");
+          function asciiToArray(string) {
+            return string.split("");
+          }
+          function asciiWords(string) {
+            return string.match(reAsciiWord) || [];
+          }
+          function baseFindKey(collection, predicate, eachFunc) {
+            var result;
+            eachFunc(collection, function(value, key, collection2) {
+              if (predicate(value, key, collection2)) {
+                result = key;
+                return false;
+              }
+            });
+            return result;
+          }
+          function baseFindIndex2(array, predicate, fromIndex, fromRight) {
+            var length = array.length, index = fromIndex + (fromRight ? 1 : -1);
+            while (fromRight ? index-- : ++index < length) {
+              if (predicate(array[index], index, array)) {
+                return index;
+              }
+            }
+            return -1;
+          }
+          function baseIndexOf2(array, value, fromIndex) {
+            return value === value ? strictIndexOf2(array, value, fromIndex) : baseFindIndex2(array, baseIsNaN2, fromIndex);
+          }
+          function baseIndexOfWith(array, value, fromIndex, comparator) {
+            var index = fromIndex - 1, length = array.length;
+            while (++index < length) {
+              if (comparator(array[index], value)) {
+                return index;
+              }
+            }
+            return -1;
+          }
+          function baseIsNaN2(value) {
+            return value !== value;
+          }
+          function baseMean(array, iteratee) {
+            var length = array == null ? 0 : array.length;
+            return length ? baseSum(array, iteratee) / length : NAN2;
+          }
+          function baseProperty2(key) {
+            return function(object) {
+              return object == null ? undefined$1 : object[key];
+            };
+          }
+          function basePropertyOf(object) {
+            return function(key) {
+              return object == null ? undefined$1 : object[key];
+            };
+          }
+          function baseReduce(collection, iteratee, accumulator, initAccum, eachFunc) {
+            eachFunc(collection, function(value, index, collection2) {
+              accumulator = initAccum ? (initAccum = false, value) : iteratee(accumulator, value, index, collection2);
+            });
+            return accumulator;
+          }
+          function baseSortBy(array, comparer) {
+            var length = array.length;
+            array.sort(comparer);
+            while (length--) {
+              array[length] = array[length].value;
+            }
+            return array;
+          }
+          function baseSum(array, iteratee) {
+            var result, index = -1, length = array.length;
+            while (++index < length) {
+              var current = iteratee(array[index]);
+              if (current !== undefined$1) {
+                result = result === undefined$1 ? current : result + current;
+              }
+            }
+            return result;
+          }
+          function baseTimes2(n, iteratee) {
+            var index = -1, result = Array(n);
+            while (++index < n) {
+              result[index] = iteratee(index);
+            }
+            return result;
+          }
+          function baseToPairs(object, props) {
+            return arrayMap2(props, function(key) {
+              return [key, object[key]];
+            });
+          }
+          function baseTrim2(string) {
+            return string ? string.slice(0, trimmedEndIndex2(string) + 1).replace(reTrimStart2, "") : string;
+          }
+          function baseUnary2(func) {
+            return function(value) {
+              return func(value);
+            };
+          }
+          function baseValues(object, props) {
+            return arrayMap2(props, function(key) {
+              return object[key];
+            });
+          }
+          function cacheHas2(cache, key) {
+            return cache.has(key);
+          }
+          function charsStartIndex(strSymbols, chrSymbols) {
+            var index = -1, length = strSymbols.length;
+            while (++index < length && baseIndexOf2(chrSymbols, strSymbols[index], 0) > -1) {
+            }
+            return index;
+          }
+          function charsEndIndex(strSymbols, chrSymbols) {
+            var index = strSymbols.length;
+            while (index-- && baseIndexOf2(chrSymbols, strSymbols[index], 0) > -1) {
+            }
+            return index;
+          }
+          function countHolders(array, placeholder) {
+            var length = array.length, result = 0;
+            while (length--) {
+              if (array[length] === placeholder) {
+                ++result;
+              }
+            }
+            return result;
+          }
+          var deburrLetter = basePropertyOf(deburredLetters);
+          var escapeHtmlChar = basePropertyOf(htmlEscapes);
+          function escapeStringChar(chr) {
+            return "\\" + stringEscapes[chr];
+          }
+          function getValue2(object, key) {
+            return object == null ? undefined$1 : object[key];
+          }
+          function hasUnicode(string) {
+            return reHasUnicode.test(string);
+          }
+          function hasUnicodeWord(string) {
+            return reHasUnicodeWord.test(string);
+          }
+          function iteratorToArray(iterator2) {
+            var data2, result = [];
+            while (!(data2 = iterator2.next()).done) {
+              result.push(data2.value);
+            }
+            return result;
+          }
+          function mapToArray2(map2) {
+            var index = -1, result = Array(map2.size);
+            map2.forEach(function(value, key) {
+              result[++index] = [key, value];
+            });
+            return result;
+          }
+          function overArg2(func, transform) {
+            return function(arg) {
+              return func(transform(arg));
+            };
+          }
+          function replaceHolders(array, placeholder) {
+            var index = -1, length = array.length, resIndex = 0, result = [];
+            while (++index < length) {
+              var value = array[index];
+              if (value === placeholder || value === PLACEHOLDER) {
+                array[index] = PLACEHOLDER;
+                result[resIndex++] = index;
+              }
+            }
+            return result;
+          }
+          function setToArray2(set) {
+            var index = -1, result = Array(set.size);
+            set.forEach(function(value) {
+              result[++index] = value;
+            });
+            return result;
+          }
+          function setToPairs(set) {
+            var index = -1, result = Array(set.size);
+            set.forEach(function(value) {
+              result[++index] = [value, value];
+            });
+            return result;
+          }
+          function strictIndexOf2(array, value, fromIndex) {
+            var index = fromIndex - 1, length = array.length;
+            while (++index < length) {
+              if (array[index] === value) {
+                return index;
+              }
+            }
+            return -1;
+          }
+          function strictLastIndexOf(array, value, fromIndex) {
+            var index = fromIndex + 1;
+            while (index--) {
+              if (array[index] === value) {
+                return index;
+              }
+            }
+            return index;
+          }
+          function stringSize(string) {
+            return hasUnicode(string) ? unicodeSize(string) : asciiSize(string);
+          }
+          function stringToArray(string) {
+            return hasUnicode(string) ? unicodeToArray(string) : asciiToArray(string);
+          }
+          function trimmedEndIndex2(string) {
+            var index = string.length;
+            while (index-- && reWhitespace2.test(string.charAt(index))) {
+            }
+            return index;
+          }
+          var unescapeHtmlChar = basePropertyOf(htmlUnescapes);
+          function unicodeSize(string) {
+            var result = reUnicode.lastIndex = 0;
+            while (reUnicode.test(string)) {
+              ++result;
+            }
+            return result;
+          }
+          function unicodeToArray(string) {
+            return string.match(reUnicode) || [];
+          }
+          function unicodeWords(string) {
+            return string.match(reUnicodeWord) || [];
+          }
+          var runInContext = (function runInContext2(context) {
+            context = context == null ? root2 : _.defaults(root2.Object(), context, _.pick(root2, contextProps));
+            var Array2 = context.Array, Date2 = context.Date, Error2 = context.Error, Function2 = context.Function, Math2 = context.Math, Object2 = context.Object, RegExp2 = context.RegExp, String2 = context.String, TypeError2 = context.TypeError;
+            var arrayProto2 = Array2.prototype, funcProto2 = Function2.prototype, objectProto2 = Object2.prototype;
+            var coreJsData2 = context["__core-js_shared__"];
+            var funcToString2 = funcProto2.toString;
+            var hasOwnProperty2 = objectProto2.hasOwnProperty;
+            var idCounter = 0;
+            var maskSrcKey2 = (function() {
+              var uid = /[^.]+$/.exec(coreJsData2 && coreJsData2.keys && coreJsData2.keys.IE_PROTO || "");
+              return uid ? "Symbol(src)_1." + uid : "";
+            })();
+            var nativeObjectToString2 = objectProto2.toString;
+            var objectCtorString2 = funcToString2.call(Object2);
+            var oldDash = root2._;
+            var reIsNative2 = RegExp2(
+              "^" + funcToString2.call(hasOwnProperty2).replace(reRegExpChar2, "\\$&").replace(/hasOwnProperty|(function).*?(?=\\\()| for .+?(?=\\\])/g, "$1.*?") + "$"
+            );
+            var Buffer2 = moduleExports2 ? context.Buffer : undefined$1, Symbol2 = context.Symbol, Uint8Array2 = context.Uint8Array, allocUnsafe = Buffer2 ? Buffer2.allocUnsafe : undefined$1, getPrototype2 = overArg2(Object2.getPrototypeOf, Object2), objectCreate = Object2.create, propertyIsEnumerable2 = objectProto2.propertyIsEnumerable, splice2 = arrayProto2.splice, spreadableSymbol = Symbol2 ? Symbol2.isConcatSpreadable : undefined$1, symIterator = Symbol2 ? Symbol2.iterator : undefined$1, symToStringTag2 = Symbol2 ? Symbol2.toStringTag : undefined$1;
+            var defineProperty2 = (function() {
+              try {
+                var func = getNative2(Object2, "defineProperty");
+                func({}, "", {});
+                return func;
+              } catch (e) {
+              }
+            })();
+            var ctxClearTimeout = context.clearTimeout !== root2.clearTimeout && context.clearTimeout, ctxNow = Date2 && Date2.now !== root2.Date.now && Date2.now, ctxSetTimeout = context.setTimeout !== root2.setTimeout && context.setTimeout;
+            var nativeCeil = Math2.ceil, nativeFloor = Math2.floor, nativeGetSymbols2 = Object2.getOwnPropertySymbols, nativeIsBuffer2 = Buffer2 ? Buffer2.isBuffer : undefined$1, nativeIsFinite2 = context.isFinite, nativeJoin = arrayProto2.join, nativeKeys2 = overArg2(Object2.keys, Object2), nativeMax2 = Math2.max, nativeMin2 = Math2.min, nativeNow2 = Date2.now, nativeParseInt = context.parseInt, nativeRandom = Math2.random, nativeReverse = arrayProto2.reverse;
+            var DataView2 = getNative2(context, "DataView"), Map2 = getNative2(context, "Map"), Promise2 = getNative2(context, "Promise"), Set2 = getNative2(context, "Set"), WeakMap2 = getNative2(context, "WeakMap"), nativeCreate2 = getNative2(Object2, "create");
+            var metaMap = WeakMap2 && new WeakMap2();
+            var realNames = {};
+            var dataViewCtorString2 = toSource2(DataView2), mapCtorString2 = toSource2(Map2), promiseCtorString2 = toSource2(Promise2), setCtorString2 = toSource2(Set2), weakMapCtorString2 = toSource2(WeakMap2);
+            var symbolProto2 = Symbol2 ? Symbol2.prototype : undefined$1, symbolValueOf2 = symbolProto2 ? symbolProto2.valueOf : undefined$1, symbolToString2 = symbolProto2 ? symbolProto2.toString : undefined$1;
+            function lodash2(value) {
+              if (isObjectLike2(value) && !isArray2(value) && !(value instanceof LazyWrapper)) {
+                if (value instanceof LodashWrapper) {
+                  return value;
+                }
+                if (hasOwnProperty2.call(value, "__wrapped__")) {
+                  return wrapperClone(value);
+                }
+              }
+              return new LodashWrapper(value);
+            }
+            var baseCreate = /* @__PURE__ */ (function() {
+              function object() {
+              }
+              return function(proto) {
+                if (!isObject2(proto)) {
+                  return {};
+                }
+                if (objectCreate) {
+                  return objectCreate(proto);
+                }
+                object.prototype = proto;
+                var result2 = new object();
+                object.prototype = undefined$1;
+                return result2;
+              };
+            })();
+            function baseLodash() {
+            }
+            function LodashWrapper(value, chainAll) {
+              this.__wrapped__ = value;
+              this.__actions__ = [];
+              this.__chain__ = !!chainAll;
+              this.__index__ = 0;
+              this.__values__ = undefined$1;
+            }
+            lodash2.templateSettings = {
+              /**
+               * Used to detect `data` property values to be HTML-escaped.
+               *
+               * @memberOf _.templateSettings
+               * @type {RegExp}
+               */
+              "escape": reEscape,
+              /**
+               * Used to detect code to be evaluated.
+               *
+               * @memberOf _.templateSettings
+               * @type {RegExp}
+               */
+              "evaluate": reEvaluate,
+              /**
+               * Used to detect `data` property values to inject.
+               *
+               * @memberOf _.templateSettings
+               * @type {RegExp}
+               */
+              "interpolate": reInterpolate,
+              /**
+               * Used to reference the data object in the template text.
+               *
+               * @memberOf _.templateSettings
+               * @type {string}
+               */
+              "variable": "",
+              /**
+               * Used to import variables into the compiled template.
+               *
+               * @memberOf _.templateSettings
+               * @type {Object}
+               */
+              "imports": {
+                /**
+                 * A reference to the `lodash` function.
+                 *
+                 * @memberOf _.templateSettings.imports
+                 * @type {Function}
+                 */
+                "_": lodash2
+              }
+            };
+            lodash2.prototype = baseLodash.prototype;
+            lodash2.prototype.constructor = lodash2;
+            LodashWrapper.prototype = baseCreate(baseLodash.prototype);
+            LodashWrapper.prototype.constructor = LodashWrapper;
+            function LazyWrapper(value) {
+              this.__wrapped__ = value;
+              this.__actions__ = [];
+              this.__dir__ = 1;
+              this.__filtered__ = false;
+              this.__iteratees__ = [];
+              this.__takeCount__ = MAX_ARRAY_LENGTH;
+              this.__views__ = [];
+            }
+            function lazyClone() {
+              var result2 = new LazyWrapper(this.__wrapped__);
+              result2.__actions__ = copyArray(this.__actions__);
+              result2.__dir__ = this.__dir__;
+              result2.__filtered__ = this.__filtered__;
+              result2.__iteratees__ = copyArray(this.__iteratees__);
+              result2.__takeCount__ = this.__takeCount__;
+              result2.__views__ = copyArray(this.__views__);
+              return result2;
+            }
+            function lazyReverse() {
+              if (this.__filtered__) {
+                var result2 = new LazyWrapper(this);
+                result2.__dir__ = -1;
+                result2.__filtered__ = true;
+              } else {
+                result2 = this.clone();
+                result2.__dir__ *= -1;
+              }
+              return result2;
+            }
+            function lazyValue() {
+              var array = this.__wrapped__.value(), dir = this.__dir__, isArr = isArray2(array), isRight = dir < 0, arrLength = isArr ? array.length : 0, view = getView(0, arrLength, this.__views__), start = view.start, end = view.end, length = end - start, index = isRight ? end : start - 1, iteratees = this.__iteratees__, iterLength = iteratees.length, resIndex = 0, takeCount = nativeMin2(length, this.__takeCount__);
+              if (!isArr || !isRight && arrLength == length && takeCount == length) {
+                return baseWrapperValue(array, this.__actions__);
+              }
+              var result2 = [];
+              outer:
+                while (length-- && resIndex < takeCount) {
+                  index += dir;
+                  var iterIndex = -1, value = array[index];
+                  while (++iterIndex < iterLength) {
+                    var data2 = iteratees[iterIndex], iteratee2 = data2.iteratee, type = data2.type, computed = iteratee2(value);
+                    if (type == LAZY_MAP_FLAG) {
+                      value = computed;
+                    } else if (!computed) {
+                      if (type == LAZY_FILTER_FLAG) {
+                        continue outer;
+                      } else {
+                        break outer;
+                      }
+                    }
+                  }
+                  result2[resIndex++] = value;
+                }
+              return result2;
+            }
+            LazyWrapper.prototype = baseCreate(baseLodash.prototype);
+            LazyWrapper.prototype.constructor = LazyWrapper;
+            function Hash2(entries) {
+              var index = -1, length = entries == null ? 0 : entries.length;
+              this.clear();
+              while (++index < length) {
+                var entry = entries[index];
+                this.set(entry[0], entry[1]);
+              }
+            }
+            function hashClear2() {
+              this.__data__ = nativeCreate2 ? nativeCreate2(null) : {};
+              this.size = 0;
+            }
+            function hashDelete2(key) {
+              var result2 = this.has(key) && delete this.__data__[key];
+              this.size -= result2 ? 1 : 0;
+              return result2;
+            }
+            function hashGet2(key) {
+              var data2 = this.__data__;
+              if (nativeCreate2) {
+                var result2 = data2[key];
+                return result2 === HASH_UNDEFINED2 ? undefined$1 : result2;
+              }
+              return hasOwnProperty2.call(data2, key) ? data2[key] : undefined$1;
+            }
+            function hashHas2(key) {
+              var data2 = this.__data__;
+              return nativeCreate2 ? data2[key] !== undefined$1 : hasOwnProperty2.call(data2, key);
+            }
+            function hashSet2(key, value) {
+              var data2 = this.__data__;
+              this.size += this.has(key) ? 0 : 1;
+              data2[key] = nativeCreate2 && value === undefined$1 ? HASH_UNDEFINED2 : value;
+              return this;
+            }
+            Hash2.prototype.clear = hashClear2;
+            Hash2.prototype["delete"] = hashDelete2;
+            Hash2.prototype.get = hashGet2;
+            Hash2.prototype.has = hashHas2;
+            Hash2.prototype.set = hashSet2;
+            function ListCache2(entries) {
+              var index = -1, length = entries == null ? 0 : entries.length;
+              this.clear();
+              while (++index < length) {
+                var entry = entries[index];
+                this.set(entry[0], entry[1]);
+              }
+            }
+            function listCacheClear2() {
+              this.__data__ = [];
+              this.size = 0;
+            }
+            function listCacheDelete2(key) {
+              var data2 = this.__data__, index = assocIndexOf2(data2, key);
+              if (index < 0) {
+                return false;
+              }
+              var lastIndex = data2.length - 1;
+              if (index == lastIndex) {
+                data2.pop();
+              } else {
+                splice2.call(data2, index, 1);
+              }
+              --this.size;
+              return true;
+            }
+            function listCacheGet2(key) {
+              var data2 = this.__data__, index = assocIndexOf2(data2, key);
+              return index < 0 ? undefined$1 : data2[index][1];
+            }
+            function listCacheHas2(key) {
+              return assocIndexOf2(this.__data__, key) > -1;
+            }
+            function listCacheSet2(key, value) {
+              var data2 = this.__data__, index = assocIndexOf2(data2, key);
+              if (index < 0) {
+                ++this.size;
+                data2.push([key, value]);
+              } else {
+                data2[index][1] = value;
+              }
+              return this;
+            }
+            ListCache2.prototype.clear = listCacheClear2;
+            ListCache2.prototype["delete"] = listCacheDelete2;
+            ListCache2.prototype.get = listCacheGet2;
+            ListCache2.prototype.has = listCacheHas2;
+            ListCache2.prototype.set = listCacheSet2;
+            function MapCache2(entries) {
+              var index = -1, length = entries == null ? 0 : entries.length;
+              this.clear();
+              while (++index < length) {
+                var entry = entries[index];
+                this.set(entry[0], entry[1]);
+              }
+            }
+            function mapCacheClear2() {
+              this.size = 0;
+              this.__data__ = {
+                "hash": new Hash2(),
+                "map": new (Map2 || ListCache2)(),
+                "string": new Hash2()
+              };
+            }
+            function mapCacheDelete2(key) {
+              var result2 = getMapData2(this, key)["delete"](key);
+              this.size -= result2 ? 1 : 0;
+              return result2;
+            }
+            function mapCacheGet2(key) {
+              return getMapData2(this, key).get(key);
+            }
+            function mapCacheHas2(key) {
+              return getMapData2(this, key).has(key);
+            }
+            function mapCacheSet2(key, value) {
+              var data2 = getMapData2(this, key), size2 = data2.size;
+              data2.set(key, value);
+              this.size += data2.size == size2 ? 0 : 1;
+              return this;
+            }
+            MapCache2.prototype.clear = mapCacheClear2;
+            MapCache2.prototype["delete"] = mapCacheDelete2;
+            MapCache2.prototype.get = mapCacheGet2;
+            MapCache2.prototype.has = mapCacheHas2;
+            MapCache2.prototype.set = mapCacheSet2;
+            function SetCache2(values2) {
+              var index = -1, length = values2 == null ? 0 : values2.length;
+              this.__data__ = new MapCache2();
+              while (++index < length) {
+                this.add(values2[index]);
+              }
+            }
+            function setCacheAdd2(value) {
+              this.__data__.set(value, HASH_UNDEFINED2);
+              return this;
+            }
+            function setCacheHas2(value) {
+              return this.__data__.has(value);
+            }
+            SetCache2.prototype.add = SetCache2.prototype.push = setCacheAdd2;
+            SetCache2.prototype.has = setCacheHas2;
+            function Stack2(entries) {
+              var data2 = this.__data__ = new ListCache2(entries);
+              this.size = data2.size;
+            }
+            function stackClear2() {
+              this.__data__ = new ListCache2();
+              this.size = 0;
+            }
+            function stackDelete2(key) {
+              var data2 = this.__data__, result2 = data2["delete"](key);
+              this.size = data2.size;
+              return result2;
+            }
+            function stackGet2(key) {
+              return this.__data__.get(key);
+            }
+            function stackHas2(key) {
+              return this.__data__.has(key);
+            }
+            function stackSet2(key, value) {
+              var data2 = this.__data__;
+              if (data2 instanceof ListCache2) {
+                var pairs = data2.__data__;
+                if (!Map2 || pairs.length < LARGE_ARRAY_SIZE2 - 1) {
+                  pairs.push([key, value]);
+                  this.size = ++data2.size;
+                  return this;
+                }
+                data2 = this.__data__ = new MapCache2(pairs);
+              }
+              data2.set(key, value);
+              this.size = data2.size;
+              return this;
+            }
+            Stack2.prototype.clear = stackClear2;
+            Stack2.prototype["delete"] = stackDelete2;
+            Stack2.prototype.get = stackGet2;
+            Stack2.prototype.has = stackHas2;
+            Stack2.prototype.set = stackSet2;
+            function arrayLikeKeys2(value, inherited) {
+              var isArr = isArray2(value), isArg = !isArr && isArguments2(value), isBuff = !isArr && !isArg && isBuffer2(value), isType = !isArr && !isArg && !isBuff && isTypedArray2(value), skipIndexes = isArr || isArg || isBuff || isType, result2 = skipIndexes ? baseTimes2(value.length, String2) : [], length = result2.length;
+              for (var key in value) {
+                if ((inherited || hasOwnProperty2.call(value, key)) && !(skipIndexes && // Safari 9 has enumerable `arguments.length` in strict mode.
+                (key == "length" || // Node.js 0.10 has enumerable non-index properties on buffers.
+                isBuff && (key == "offset" || key == "parent") || // PhantomJS 2 has enumerable non-index properties on typed arrays.
+                isType && (key == "buffer" || key == "byteLength" || key == "byteOffset") || // Skip index properties.
+                isIndex2(key, length)))) {
+                  result2.push(key);
+                }
+              }
+              return result2;
+            }
+            function arraySample(array) {
+              var length = array.length;
+              return length ? array[baseRandom(0, length - 1)] : undefined$1;
+            }
+            function arraySampleSize(array, n) {
+              return shuffleSelf(copyArray(array), baseClamp2(n, 0, array.length));
+            }
+            function arrayShuffle(array) {
+              return shuffleSelf(copyArray(array));
+            }
+            function assignMergeValue(object, key, value) {
+              if (value !== undefined$1 && !eq2(object[key], value) || value === undefined$1 && !(key in object)) {
+                baseAssignValue(object, key, value);
+              }
+            }
+            function assignValue(object, key, value) {
+              var objValue = object[key];
+              if (!(hasOwnProperty2.call(object, key) && eq2(objValue, value)) || value === undefined$1 && !(key in object)) {
+                baseAssignValue(object, key, value);
+              }
+            }
+            function assocIndexOf2(array, key) {
+              var length = array.length;
+              while (length--) {
+                if (eq2(array[length][0], key)) {
+                  return length;
+                }
+              }
+              return -1;
+            }
+            function baseAggregator(collection, setter, iteratee2, accumulator) {
+              baseEach2(collection, function(value, key, collection2) {
+                setter(accumulator, value, iteratee2(value), collection2);
+              });
+              return accumulator;
+            }
+            function baseAssign(object, source) {
+              return object && copyObject(source, keys2(source), object);
+            }
+            function baseAssignIn(object, source) {
+              return object && copyObject(source, keysIn(source), object);
+            }
+            function baseAssignValue(object, key, value) {
+              if (key == "__proto__" && defineProperty2) {
+                defineProperty2(object, key, {
+                  "configurable": true,
+                  "enumerable": true,
+                  "value": value,
+                  "writable": true
+                });
+              } else {
+                object[key] = value;
+              }
+            }
+            function baseAt(object, paths) {
+              var index = -1, length = paths.length, result2 = Array2(length), skip = object == null;
+              while (++index < length) {
+                result2[index] = skip ? undefined$1 : get2(object, paths[index]);
+              }
+              return result2;
+            }
+            function baseClamp2(number, lower, upper) {
+              if (number === number) {
+                if (upper !== undefined$1) {
+                  number = number <= upper ? number : upper;
+                }
+                if (lower !== undefined$1) {
+                  number = number >= lower ? number : lower;
+                }
+              }
+              return number;
+            }
+            function baseClone(value, bitmask, customizer, key, object, stack) {
+              var result2, isDeep = bitmask & CLONE_DEEP_FLAG, isFlat = bitmask & CLONE_FLAT_FLAG, isFull = bitmask & CLONE_SYMBOLS_FLAG;
+              if (customizer) {
+                result2 = object ? customizer(value, key, object, stack) : customizer(value);
+              }
+              if (result2 !== undefined$1) {
+                return result2;
+              }
+              if (!isObject2(value)) {
+                return value;
+              }
+              var isArr = isArray2(value);
+              if (isArr) {
+                result2 = initCloneArray(value);
+                if (!isDeep) {
+                  return copyArray(value, result2);
+                }
+              } else {
+                var tag = getTag2(value), isFunc = tag == funcTag2 || tag == genTag2;
+                if (isBuffer2(value)) {
+                  return cloneBuffer(value, isDeep);
+                }
+                if (tag == objectTag2 || tag == argsTag2 || isFunc && !object) {
+                  result2 = isFlat || isFunc ? {} : initCloneObject(value);
+                  if (!isDeep) {
+                    return isFlat ? copySymbolsIn(value, baseAssignIn(result2, value)) : copySymbols(value, baseAssign(result2, value));
+                  }
+                } else {
+                  if (!cloneableTags[tag]) {
+                    return object ? value : {};
+                  }
+                  result2 = initCloneByTag(value, tag, isDeep);
+                }
+              }
+              stack || (stack = new Stack2());
+              var stacked = stack.get(value);
+              if (stacked) {
+                return stacked;
+              }
+              stack.set(value, result2);
+              if (isSet(value)) {
+                value.forEach(function(subValue) {
+                  result2.add(baseClone(subValue, bitmask, customizer, subValue, value, stack));
+                });
+              } else if (isMap(value)) {
+                value.forEach(function(subValue, key2) {
+                  result2.set(key2, baseClone(subValue, bitmask, customizer, key2, value, stack));
+                });
+              }
+              var keysFunc = isFull ? isFlat ? getAllKeysIn : getAllKeys2 : isFlat ? keysIn : keys2;
+              var props = isArr ? undefined$1 : keysFunc(value);
+              arrayEach(props || value, function(subValue, key2) {
+                if (props) {
+                  key2 = subValue;
+                  subValue = value[key2];
+                }
+                assignValue(result2, key2, baseClone(subValue, bitmask, customizer, key2, value, stack));
+              });
+              return result2;
+            }
+            function baseConforms(source) {
+              var props = keys2(source);
+              return function(object) {
+                return baseConformsTo(object, source, props);
+              };
+            }
+            function baseConformsTo(object, source, props) {
+              var length = props.length;
+              if (object == null) {
+                return !length;
+              }
+              object = Object2(object);
+              while (length--) {
+                var key = props[length], predicate = source[key], value = object[key];
+                if (value === undefined$1 && !(key in object) || !predicate(value)) {
+                  return false;
+                }
+              }
+              return true;
+            }
+            function baseDelay(func, wait, args) {
+              if (typeof func != "function") {
+                throw new TypeError2(FUNC_ERROR_TEXT2);
+              }
+              return setTimeout2(function() {
+                func.apply(undefined$1, args);
+              }, wait);
+            }
+            function baseDifference(array, values2, iteratee2, comparator) {
+              var index = -1, includes2 = arrayIncludes2, isCommon = true, length = array.length, result2 = [], valuesLength = values2.length;
+              if (!length) {
+                return result2;
+              }
+              if (iteratee2) {
+                values2 = arrayMap2(values2, baseUnary2(iteratee2));
+              }
+              if (comparator) {
+                includes2 = arrayIncludesWith;
+                isCommon = false;
+              } else if (values2.length >= LARGE_ARRAY_SIZE2) {
+                includes2 = cacheHas2;
+                isCommon = false;
+                values2 = new SetCache2(values2);
+              }
+              outer:
+                while (++index < length) {
+                  var value = array[index], computed = iteratee2 == null ? value : iteratee2(value);
+                  value = comparator || value !== 0 ? value : 0;
+                  if (isCommon && computed === computed) {
+                    var valuesIndex = valuesLength;
+                    while (valuesIndex--) {
+                      if (values2[valuesIndex] === computed) {
+                        continue outer;
+                      }
+                    }
+                    result2.push(value);
+                  } else if (!includes2(values2, computed, comparator)) {
+                    result2.push(value);
+                  }
+                }
+              return result2;
+            }
+            var baseEach2 = createBaseEach2(baseForOwn2);
+            var baseEachRight = createBaseEach2(baseForOwnRight, true);
+            function baseEvery(collection, predicate) {
+              var result2 = true;
+              baseEach2(collection, function(value, index, collection2) {
+                result2 = !!predicate(value, index, collection2);
+                return result2;
+              });
+              return result2;
+            }
+            function baseExtremum(array, iteratee2, comparator) {
+              var index = -1, length = array.length;
+              while (++index < length) {
+                var value = array[index], current = iteratee2(value);
+                if (current != null && (computed === undefined$1 ? current === current && !isSymbol2(current) : comparator(current, computed))) {
+                  var computed = current, result2 = value;
+                }
+              }
+              return result2;
+            }
+            function baseFill(array, value, start, end) {
+              var length = array.length;
+              start = toInteger2(start);
+              if (start < 0) {
+                start = -start > length ? 0 : length + start;
+              }
+              end = end === undefined$1 || end > length ? length : toInteger2(end);
+              if (end < 0) {
+                end += length;
+              }
+              end = start > end ? 0 : toLength(end);
+              while (start < end) {
+                array[start++] = value;
+              }
+              return array;
+            }
+            function baseFilter(collection, predicate) {
+              var result2 = [];
+              baseEach2(collection, function(value, index, collection2) {
+                if (predicate(value, index, collection2)) {
+                  result2.push(value);
+                }
+              });
+              return result2;
+            }
+            function baseFlatten(array, depth, predicate, isStrict, result2) {
+              var index = -1, length = array.length;
+              predicate || (predicate = isFlattenable);
+              result2 || (result2 = []);
+              while (++index < length) {
+                var value = array[index];
+                if (depth > 0 && predicate(value)) {
+                  if (depth > 1) {
+                    baseFlatten(value, depth - 1, predicate, isStrict, result2);
+                  } else {
+                    arrayPush2(result2, value);
+                  }
+                } else if (!isStrict) {
+                  result2[result2.length] = value;
+                }
+              }
+              return result2;
+            }
+            var baseFor2 = createBaseFor2();
+            var baseForRight = createBaseFor2(true);
+            function baseForOwn2(object, iteratee2) {
+              return object && baseFor2(object, iteratee2, keys2);
+            }
+            function baseForOwnRight(object, iteratee2) {
+              return object && baseForRight(object, iteratee2, keys2);
+            }
+            function baseFunctions(object, props) {
+              return arrayFilter2(props, function(key) {
+                return isFunction2(object[key]);
+              });
+            }
+            function baseGet2(object, path) {
+              path = castPath2(path, object);
+              var index = 0, length = path.length;
+              while (object != null && index < length) {
+                object = object[toKey2(path[index++])];
+              }
+              return index && index == length ? object : undefined$1;
+            }
+            function baseGetAllKeys2(object, keysFunc, symbolsFunc) {
+              var result2 = keysFunc(object);
+              return isArray2(object) ? result2 : arrayPush2(result2, symbolsFunc(object));
+            }
+            function baseGetTag2(value) {
+              if (value == null) {
+                return value === undefined$1 ? undefinedTag2 : nullTag2;
+              }
+              return symToStringTag2 && symToStringTag2 in Object2(value) ? getRawTag2(value) : objectToString2(value);
+            }
+            function baseGt(value, other) {
+              return value > other;
+            }
+            function baseHas(object, key) {
+              return object != null && hasOwnProperty2.call(object, key);
+            }
+            function baseHasIn2(object, key) {
+              return object != null && key in Object2(object);
+            }
+            function baseInRange(number, start, end) {
+              return number >= nativeMin2(start, end) && number < nativeMax2(start, end);
+            }
+            function baseIntersection(arrays, iteratee2, comparator) {
+              var includes2 = comparator ? arrayIncludesWith : arrayIncludes2, length = arrays[0].length, othLength = arrays.length, othIndex = othLength, caches = Array2(othLength), maxLength = Infinity, result2 = [];
+              while (othIndex--) {
+                var array = arrays[othIndex];
+                if (othIndex && iteratee2) {
+                  array = arrayMap2(array, baseUnary2(iteratee2));
+                }
+                maxLength = nativeMin2(array.length, maxLength);
+                caches[othIndex] = !comparator && (iteratee2 || length >= 120 && array.length >= 120) ? new SetCache2(othIndex && array) : undefined$1;
+              }
+              array = arrays[0];
+              var index = -1, seen = caches[0];
+              outer:
+                while (++index < length && result2.length < maxLength) {
+                  var value = array[index], computed = iteratee2 ? iteratee2(value) : value;
+                  value = comparator || value !== 0 ? value : 0;
+                  if (!(seen ? cacheHas2(seen, computed) : includes2(result2, computed, comparator))) {
+                    othIndex = othLength;
+                    while (--othIndex) {
+                      var cache = caches[othIndex];
+                      if (!(cache ? cacheHas2(cache, computed) : includes2(arrays[othIndex], computed, comparator))) {
+                        continue outer;
+                      }
+                    }
+                    if (seen) {
+                      seen.push(computed);
+                    }
+                    result2.push(value);
+                  }
+                }
+              return result2;
+            }
+            function baseInverter(object, setter, iteratee2, accumulator) {
+              baseForOwn2(object, function(value, key, object2) {
+                setter(accumulator, iteratee2(value), key, object2);
+              });
+              return accumulator;
+            }
+            function baseInvoke2(object, path, args) {
+              path = castPath2(path, object);
+              object = parent2(object, path);
+              var func = object == null ? object : object[toKey2(last2(path))];
+              return func == null ? undefined$1 : apply2(func, object, args);
+            }
+            function baseIsArguments2(value) {
+              return isObjectLike2(value) && baseGetTag2(value) == argsTag2;
+            }
+            function baseIsArrayBuffer(value) {
+              return isObjectLike2(value) && baseGetTag2(value) == arrayBufferTag2;
+            }
+            function baseIsDate(value) {
+              return isObjectLike2(value) && baseGetTag2(value) == dateTag2;
+            }
+            function baseIsEqual2(value, other, bitmask, customizer, stack) {
+              if (value === other) {
+                return true;
+              }
+              if (value == null || other == null || !isObjectLike2(value) && !isObjectLike2(other)) {
+                return value !== value && other !== other;
+              }
+              return baseIsEqualDeep2(value, other, bitmask, customizer, baseIsEqual2, stack);
+            }
+            function baseIsEqualDeep2(object, other, bitmask, customizer, equalFunc, stack) {
+              var objIsArr = isArray2(object), othIsArr = isArray2(other), objTag = objIsArr ? arrayTag2 : getTag2(object), othTag = othIsArr ? arrayTag2 : getTag2(other);
+              objTag = objTag == argsTag2 ? objectTag2 : objTag;
+              othTag = othTag == argsTag2 ? objectTag2 : othTag;
+              var objIsObj = objTag == objectTag2, othIsObj = othTag == objectTag2, isSameTag = objTag == othTag;
+              if (isSameTag && isBuffer2(object)) {
+                if (!isBuffer2(other)) {
+                  return false;
+                }
+                objIsArr = true;
+                objIsObj = false;
+              }
+              if (isSameTag && !objIsObj) {
+                stack || (stack = new Stack2());
+                return objIsArr || isTypedArray2(object) ? equalArrays2(object, other, bitmask, customizer, equalFunc, stack) : equalByTag2(object, other, objTag, bitmask, customizer, equalFunc, stack);
+              }
+              if (!(bitmask & COMPARE_PARTIAL_FLAG2)) {
+                var objIsWrapped = objIsObj && hasOwnProperty2.call(object, "__wrapped__"), othIsWrapped = othIsObj && hasOwnProperty2.call(other, "__wrapped__");
+                if (objIsWrapped || othIsWrapped) {
+                  var objUnwrapped = objIsWrapped ? object.value() : object, othUnwrapped = othIsWrapped ? other.value() : other;
+                  stack || (stack = new Stack2());
+                  return equalFunc(objUnwrapped, othUnwrapped, bitmask, customizer, stack);
+                }
+              }
+              if (!isSameTag) {
+                return false;
+              }
+              stack || (stack = new Stack2());
+              return equalObjects2(object, other, bitmask, customizer, equalFunc, stack);
+            }
+            function baseIsMap(value) {
+              return isObjectLike2(value) && getTag2(value) == mapTag2;
+            }
+            function baseIsMatch2(object, source, matchData, customizer) {
+              var index = matchData.length, length = index, noCustomizer = !customizer;
+              if (object == null) {
+                return !length;
+              }
+              object = Object2(object);
+              while (index--) {
+                var data2 = matchData[index];
+                if (noCustomizer && data2[2] ? data2[1] !== object[data2[0]] : !(data2[0] in object)) {
+                  return false;
+                }
+              }
+              while (++index < length) {
+                data2 = matchData[index];
+                var key = data2[0], objValue = object[key], srcValue = data2[1];
+                if (noCustomizer && data2[2]) {
+                  if (objValue === undefined$1 && !(key in object)) {
+                    return false;
+                  }
+                } else {
+                  var stack = new Stack2();
+                  if (customizer) {
+                    var result2 = customizer(objValue, srcValue, key, object, source, stack);
+                  }
+                  if (!(result2 === undefined$1 ? baseIsEqual2(srcValue, objValue, COMPARE_PARTIAL_FLAG2 | COMPARE_UNORDERED_FLAG2, customizer, stack) : result2)) {
+                    return false;
+                  }
+                }
+              }
+              return true;
+            }
+            function baseIsNative2(value) {
+              if (!isObject2(value) || isMasked2(value)) {
+                return false;
+              }
+              var pattern = isFunction2(value) ? reIsNative2 : reIsHostCtor2;
+              return pattern.test(toSource2(value));
+            }
+            function baseIsRegExp(value) {
+              return isObjectLike2(value) && baseGetTag2(value) == regexpTag2;
+            }
+            function baseIsSet(value) {
+              return isObjectLike2(value) && getTag2(value) == setTag2;
+            }
+            function baseIsTypedArray2(value) {
+              return isObjectLike2(value) && isLength2(value.length) && !!typedArrayTags2[baseGetTag2(value)];
+            }
+            function baseIteratee2(value) {
+              if (typeof value == "function") {
+                return value;
+              }
+              if (value == null) {
+                return identity2;
+              }
+              if (typeof value == "object") {
+                return isArray2(value) ? baseMatchesProperty2(value[0], value[1]) : baseMatches2(value);
+              }
+              return property2(value);
+            }
+            function baseKeys2(object) {
+              if (!isPrototype2(object)) {
+                return nativeKeys2(object);
+              }
+              var result2 = [];
+              for (var key in Object2(object)) {
+                if (hasOwnProperty2.call(object, key) && key != "constructor") {
+                  result2.push(key);
+                }
+              }
+              return result2;
+            }
+            function baseKeysIn(object) {
+              if (!isObject2(object)) {
+                return nativeKeysIn(object);
+              }
+              var isProto = isPrototype2(object), result2 = [];
+              for (var key in object) {
+                if (!(key == "constructor" && (isProto || !hasOwnProperty2.call(object, key)))) {
+                  result2.push(key);
+                }
+              }
+              return result2;
+            }
+            function baseLt(value, other) {
+              return value < other;
+            }
+            function baseMap2(collection, iteratee2) {
+              var index = -1, result2 = isArrayLike2(collection) ? Array2(collection.length) : [];
+              baseEach2(collection, function(value, key, collection2) {
+                result2[++index] = iteratee2(value, key, collection2);
+              });
+              return result2;
+            }
+            function baseMatches2(source) {
+              var matchData = getMatchData2(source);
+              if (matchData.length == 1 && matchData[0][2]) {
+                return matchesStrictComparable2(matchData[0][0], matchData[0][1]);
+              }
+              return function(object) {
+                return object === source || baseIsMatch2(object, source, matchData);
+              };
+            }
+            function baseMatchesProperty2(path, srcValue) {
+              if (isKey2(path) && isStrictComparable2(srcValue)) {
+                return matchesStrictComparable2(toKey2(path), srcValue);
+              }
+              return function(object) {
+                var objValue = get2(object, path);
+                return objValue === undefined$1 && objValue === srcValue ? hasIn2(object, path) : baseIsEqual2(srcValue, objValue, COMPARE_PARTIAL_FLAG2 | COMPARE_UNORDERED_FLAG2);
+              };
+            }
+            function baseMerge(object, source, srcIndex, customizer, stack) {
+              if (object === source) {
+                return;
+              }
+              baseFor2(source, function(srcValue, key) {
+                stack || (stack = new Stack2());
+                if (isObject2(srcValue)) {
+                  baseMergeDeep(object, source, key, srcIndex, baseMerge, customizer, stack);
+                } else {
+                  var newValue = customizer ? customizer(safeGet(object, key), srcValue, key + "", object, source, stack) : undefined$1;
+                  if (newValue === undefined$1) {
+                    newValue = srcValue;
+                  }
+                  assignMergeValue(object, key, newValue);
+                }
+              }, keysIn);
+            }
+            function baseMergeDeep(object, source, key, srcIndex, mergeFunc, customizer, stack) {
+              var objValue = safeGet(object, key), srcValue = safeGet(source, key), stacked = stack.get(srcValue);
+              if (stacked) {
+                assignMergeValue(object, key, stacked);
+                return;
+              }
+              var newValue = customizer ? customizer(objValue, srcValue, key + "", object, source, stack) : undefined$1;
+              var isCommon = newValue === undefined$1;
+              if (isCommon) {
+                var isArr = isArray2(srcValue), isBuff = !isArr && isBuffer2(srcValue), isTyped = !isArr && !isBuff && isTypedArray2(srcValue);
+                newValue = srcValue;
+                if (isArr || isBuff || isTyped) {
+                  if (isArray2(objValue)) {
+                    newValue = objValue;
+                  } else if (isArrayLikeObject(objValue)) {
+                    newValue = copyArray(objValue);
+                  } else if (isBuff) {
+                    isCommon = false;
+                    newValue = cloneBuffer(srcValue, true);
+                  } else if (isTyped) {
+                    isCommon = false;
+                    newValue = cloneTypedArray(srcValue, true);
+                  } else {
+                    newValue = [];
+                  }
+                } else if (isPlainObject2(srcValue) || isArguments2(srcValue)) {
+                  newValue = objValue;
+                  if (isArguments2(objValue)) {
+                    newValue = toPlainObject(objValue);
+                  } else if (!isObject2(objValue) || isFunction2(objValue)) {
+                    newValue = initCloneObject(srcValue);
+                  }
+                } else {
+                  isCommon = false;
+                }
+              }
+              if (isCommon) {
+                stack.set(srcValue, newValue);
+                mergeFunc(newValue, srcValue, srcIndex, customizer, stack);
+                stack["delete"](srcValue);
+              }
+              assignMergeValue(object, key, newValue);
+            }
+            function baseNth(array, n) {
+              var length = array.length;
+              if (!length) {
+                return;
+              }
+              n += n < 0 ? length : 0;
+              return isIndex2(n, length) ? array[n] : undefined$1;
+            }
+            function baseOrderBy(collection, iteratees, orders) {
+              if (iteratees.length) {
+                iteratees = arrayMap2(iteratees, function(iteratee2) {
+                  if (isArray2(iteratee2)) {
+                    return function(value) {
+                      return baseGet2(value, iteratee2.length === 1 ? iteratee2[0] : iteratee2);
+                    };
+                  }
+                  return iteratee2;
+                });
+              } else {
+                iteratees = [identity2];
+              }
+              var index = -1;
+              iteratees = arrayMap2(iteratees, baseUnary2(getIteratee()));
+              var result2 = baseMap2(collection, function(value, key, collection2) {
+                var criteria = arrayMap2(iteratees, function(iteratee2) {
+                  return iteratee2(value);
+                });
+                return { "criteria": criteria, "index": ++index, "value": value };
+              });
+              return baseSortBy(result2, function(object, other) {
+                return compareMultiple(object, other, orders);
+              });
+            }
+            function basePick(object, paths) {
+              return basePickBy(object, paths, function(value, path) {
+                return hasIn2(object, path);
+              });
+            }
+            function basePickBy(object, paths, predicate) {
+              var index = -1, length = paths.length, result2 = {};
+              while (++index < length) {
+                var path = paths[index], value = baseGet2(object, path);
+                if (predicate(value, path)) {
+                  baseSet(result2, castPath2(path, object), value);
+                }
+              }
+              return result2;
+            }
+            function basePropertyDeep2(path) {
+              return function(object) {
+                return baseGet2(object, path);
+              };
+            }
+            function basePullAll(array, values2, iteratee2, comparator) {
+              var indexOf2 = comparator ? baseIndexOfWith : baseIndexOf2, index = -1, length = values2.length, seen = array;
+              if (array === values2) {
+                values2 = copyArray(values2);
+              }
+              if (iteratee2) {
+                seen = arrayMap2(array, baseUnary2(iteratee2));
+              }
+              while (++index < length) {
+                var fromIndex = 0, value = values2[index], computed = iteratee2 ? iteratee2(value) : value;
+                while ((fromIndex = indexOf2(seen, computed, fromIndex, comparator)) > -1) {
+                  if (seen !== array) {
+                    splice2.call(seen, fromIndex, 1);
+                  }
+                  splice2.call(array, fromIndex, 1);
+                }
+              }
+              return array;
+            }
+            function basePullAt(array, indexes) {
+              var length = array ? indexes.length : 0, lastIndex = length - 1;
+              while (length--) {
+                var index = indexes[length];
+                if (length == lastIndex || index !== previous) {
+                  var previous = index;
+                  if (isIndex2(index)) {
+                    splice2.call(array, index, 1);
+                  } else {
+                    baseUnset(array, index);
+                  }
+                }
+              }
+              return array;
+            }
+            function baseRandom(lower, upper) {
+              return lower + nativeFloor(nativeRandom() * (upper - lower + 1));
+            }
+            function baseRange(start, end, step, fromRight) {
+              var index = -1, length = nativeMax2(nativeCeil((end - start) / (step || 1)), 0), result2 = Array2(length);
+              while (length--) {
+                result2[fromRight ? length : ++index] = start;
+                start += step;
+              }
+              return result2;
+            }
+            function baseRepeat(string, n) {
+              var result2 = "";
+              if (!string || n < 1 || n > MAX_SAFE_INTEGER2) {
+                return result2;
+              }
+              do {
+                if (n % 2) {
+                  result2 += string;
+                }
+                n = nativeFloor(n / 2);
+                if (n) {
+                  string += string;
+                }
+              } while (n);
+              return result2;
+            }
+            function baseRest2(func, start) {
+              return setToString2(overRest2(func, start, identity2), func + "");
+            }
+            function baseSample(collection) {
+              return arraySample(values(collection));
+            }
+            function baseSampleSize(collection, n) {
+              var array = values(collection);
+              return shuffleSelf(array, baseClamp2(n, 0, array.length));
+            }
+            function baseSet(object, path, value, customizer) {
+              if (!isObject2(object)) {
+                return object;
+              }
+              path = castPath2(path, object);
+              var index = -1, length = path.length, lastIndex = length - 1, nested = object;
+              while (nested != null && ++index < length) {
+                var key = toKey2(path[index]), newValue = value;
+                if (key === "__proto__" || key === "constructor" || key === "prototype") {
+                  return object;
+                }
+                if (index != lastIndex) {
+                  var objValue = nested[key];
+                  newValue = customizer ? customizer(objValue, key, nested) : undefined$1;
+                  if (newValue === undefined$1) {
+                    newValue = isObject2(objValue) ? objValue : isIndex2(path[index + 1]) ? [] : {};
+                  }
+                }
+                assignValue(nested, key, newValue);
+                nested = nested[key];
+              }
+              return object;
+            }
+            var baseSetData = !metaMap ? identity2 : function(func, data2) {
+              metaMap.set(func, data2);
+              return func;
+            };
+            var baseSetToString2 = !defineProperty2 ? identity2 : function(func, string) {
+              return defineProperty2(func, "toString", {
+                "configurable": true,
+                "enumerable": false,
+                "value": constant2(string),
+                "writable": true
+              });
+            };
+            function baseShuffle(collection) {
+              return shuffleSelf(values(collection));
+            }
+            function baseSlice2(array, start, end) {
+              var index = -1, length = array.length;
+              if (start < 0) {
+                start = -start > length ? 0 : length + start;
+              }
+              end = end > length ? length : end;
+              if (end < 0) {
+                end += length;
+              }
+              length = start > end ? 0 : end - start >>> 0;
+              start >>>= 0;
+              var result2 = Array2(length);
+              while (++index < length) {
+                result2[index] = array[index + start];
+              }
+              return result2;
+            }
+            function baseSome(collection, predicate) {
+              var result2;
+              baseEach2(collection, function(value, index, collection2) {
+                result2 = predicate(value, index, collection2);
+                return !result2;
+              });
+              return !!result2;
+            }
+            function baseSortedIndex(array, value, retHighest) {
+              var low = 0, high = array == null ? low : array.length;
+              if (typeof value == "number" && value === value && high <= HALF_MAX_ARRAY_LENGTH) {
+                while (low < high) {
+                  var mid = low + high >>> 1, computed = array[mid];
+                  if (computed !== null && !isSymbol2(computed) && (retHighest ? computed <= value : computed < value)) {
+                    low = mid + 1;
+                  } else {
+                    high = mid;
+                  }
+                }
+                return high;
+              }
+              return baseSortedIndexBy(array, value, identity2, retHighest);
+            }
+            function baseSortedIndexBy(array, value, iteratee2, retHighest) {
+              var low = 0, high = array == null ? 0 : array.length;
+              if (high === 0) {
+                return 0;
+              }
+              value = iteratee2(value);
+              var valIsNaN = value !== value, valIsNull = value === null, valIsSymbol = isSymbol2(value), valIsUndefined = value === undefined$1;
+              while (low < high) {
+                var mid = nativeFloor((low + high) / 2), computed = iteratee2(array[mid]), othIsDefined = computed !== undefined$1, othIsNull = computed === null, othIsReflexive = computed === computed, othIsSymbol = isSymbol2(computed);
+                if (valIsNaN) {
+                  var setLow = retHighest || othIsReflexive;
+                } else if (valIsUndefined) {
+                  setLow = othIsReflexive && (retHighest || othIsDefined);
+                } else if (valIsNull) {
+                  setLow = othIsReflexive && othIsDefined && (retHighest || !othIsNull);
+                } else if (valIsSymbol) {
+                  setLow = othIsReflexive && othIsDefined && !othIsNull && (retHighest || !othIsSymbol);
+                } else if (othIsNull || othIsSymbol) {
+                  setLow = false;
+                } else {
+                  setLow = retHighest ? computed <= value : computed < value;
+                }
+                if (setLow) {
+                  low = mid + 1;
+                } else {
+                  high = mid;
+                }
+              }
+              return nativeMin2(high, MAX_ARRAY_INDEX);
+            }
+            function baseSortedUniq(array, iteratee2) {
+              var index = -1, length = array.length, resIndex = 0, result2 = [];
+              while (++index < length) {
+                var value = array[index], computed = iteratee2 ? iteratee2(value) : value;
+                if (!index || !eq2(computed, seen)) {
+                  var seen = computed;
+                  result2[resIndex++] = value === 0 ? 0 : value;
+                }
+              }
+              return result2;
+            }
+            function baseToNumber(value) {
+              if (typeof value == "number") {
+                return value;
+              }
+              if (isSymbol2(value)) {
+                return NAN2;
+              }
+              return +value;
+            }
+            function baseToString2(value) {
+              if (typeof value == "string") {
+                return value;
+              }
+              if (isArray2(value)) {
+                return arrayMap2(value, baseToString2) + "";
+              }
+              if (isSymbol2(value)) {
+                return symbolToString2 ? symbolToString2.call(value) : "";
+              }
+              var result2 = value + "";
+              return result2 == "0" && 1 / value == -INFINITY2 ? "-0" : result2;
+            }
+            function baseUniq2(array, iteratee2, comparator) {
+              var index = -1, includes2 = arrayIncludes2, length = array.length, isCommon = true, result2 = [], seen = result2;
+              if (comparator) {
+                isCommon = false;
+                includes2 = arrayIncludesWith;
+              } else if (length >= LARGE_ARRAY_SIZE2) {
+                var set2 = iteratee2 ? null : createSet2(array);
+                if (set2) {
+                  return setToArray2(set2);
+                }
+                isCommon = false;
+                includes2 = cacheHas2;
+                seen = new SetCache2();
+              } else {
+                seen = iteratee2 ? [] : result2;
+              }
+              outer:
+                while (++index < length) {
+                  var value = array[index], computed = iteratee2 ? iteratee2(value) : value;
+                  value = comparator || value !== 0 ? value : 0;
+                  if (isCommon && computed === computed) {
+                    var seenIndex = seen.length;
+                    while (seenIndex--) {
+                      if (seen[seenIndex] === computed) {
+                        continue outer;
+                      }
+                    }
+                    if (iteratee2) {
+                      seen.push(computed);
+                    }
+                    result2.push(value);
+                  } else if (!includes2(seen, computed, comparator)) {
+                    if (seen !== result2) {
+                      seen.push(computed);
+                    }
+                    result2.push(value);
+                  }
+                }
+              return result2;
+            }
+            function baseUnset(object, path) {
+              path = castPath2(path, object);
+              var index = -1, length = path.length;
+              if (!length) {
+                return true;
+              }
+              while (++index < length) {
+                var key = toKey2(path[index]);
+                if (key === "__proto__" && !hasOwnProperty2.call(object, "__proto__")) {
+                  return false;
+                }
+                if ((key === "constructor" || key === "prototype") && index < length - 1) {
+                  return false;
+                }
+              }
+              var obj = parent2(object, path);
+              return obj == null || delete obj[toKey2(last2(path))];
+            }
+            function baseUpdate(object, path, updater, customizer) {
+              return baseSet(object, path, updater(baseGet2(object, path)), customizer);
+            }
+            function baseWhile(array, predicate, isDrop, fromRight) {
+              var length = array.length, index = fromRight ? length : -1;
+              while ((fromRight ? index-- : ++index < length) && predicate(array[index], index, array)) {
+              }
+              return isDrop ? baseSlice2(array, fromRight ? 0 : index, fromRight ? index + 1 : length) : baseSlice2(array, fromRight ? index + 1 : 0, fromRight ? length : index);
+            }
+            function baseWrapperValue(value, actions) {
+              var result2 = value;
+              if (result2 instanceof LazyWrapper) {
+                result2 = result2.value();
+              }
+              return arrayReduce(actions, function(result3, action) {
+                return action.func.apply(action.thisArg, arrayPush2([result3], action.args));
+              }, result2);
+            }
+            function baseXor(arrays, iteratee2, comparator) {
+              var length = arrays.length;
+              if (length < 2) {
+                return length ? baseUniq2(arrays[0]) : [];
+              }
+              var index = -1, result2 = Array2(length);
+              while (++index < length) {
+                var array = arrays[index], othIndex = -1;
+                while (++othIndex < length) {
+                  if (othIndex != index) {
+                    result2[index] = baseDifference(result2[index] || array, arrays[othIndex], iteratee2, comparator);
+                  }
+                }
+              }
+              return baseUniq2(baseFlatten(result2, 1), iteratee2, comparator);
+            }
+            function baseZipObject(props, values2, assignFunc) {
+              var index = -1, length = props.length, valsLength = values2.length, result2 = {};
+              while (++index < length) {
+                var value = index < valsLength ? values2[index] : undefined$1;
+                assignFunc(result2, props[index], value);
+              }
+              return result2;
+            }
+            function castArrayLikeObject(value) {
+              return isArrayLikeObject(value) ? value : [];
+            }
+            function castFunction(value) {
+              return typeof value == "function" ? value : identity2;
+            }
+            function castPath2(value, object) {
+              if (isArray2(value)) {
+                return value;
+              }
+              return isKey2(value, object) ? [value] : stringToPath2(toString2(value));
+            }
+            var castRest = baseRest2;
+            function castSlice(array, start, end) {
+              var length = array.length;
+              end = end === undefined$1 ? length : end;
+              return !start && end >= length ? array : baseSlice2(array, start, end);
+            }
+            var clearTimeout2 = ctxClearTimeout || function(id) {
+              return root2.clearTimeout(id);
+            };
+            function cloneBuffer(buffer, isDeep) {
+              if (isDeep) {
+                return buffer.slice();
+              }
+              var length = buffer.length, result2 = allocUnsafe ? allocUnsafe(length) : new buffer.constructor(length);
+              buffer.copy(result2);
+              return result2;
+            }
+            function cloneArrayBuffer(arrayBuffer) {
+              var result2 = new arrayBuffer.constructor(arrayBuffer.byteLength);
+              new Uint8Array2(result2).set(new Uint8Array2(arrayBuffer));
+              return result2;
+            }
+            function cloneDataView(dataView, isDeep) {
+              var buffer = isDeep ? cloneArrayBuffer(dataView.buffer) : dataView.buffer;
+              return new dataView.constructor(buffer, dataView.byteOffset, dataView.byteLength);
+            }
+            function cloneRegExp(regexp) {
+              var result2 = new regexp.constructor(regexp.source, reFlags.exec(regexp));
+              result2.lastIndex = regexp.lastIndex;
+              return result2;
+            }
+            function cloneSymbol(symbol) {
+              return symbolValueOf2 ? Object2(symbolValueOf2.call(symbol)) : {};
+            }
+            function cloneTypedArray(typedArray, isDeep) {
+              var buffer = isDeep ? cloneArrayBuffer(typedArray.buffer) : typedArray.buffer;
+              return new typedArray.constructor(buffer, typedArray.byteOffset, typedArray.length);
+            }
+            function compareAscending(value, other) {
+              if (value !== other) {
+                var valIsDefined = value !== undefined$1, valIsNull = value === null, valIsReflexive = value === value, valIsSymbol = isSymbol2(value);
+                var othIsDefined = other !== undefined$1, othIsNull = other === null, othIsReflexive = other === other, othIsSymbol = isSymbol2(other);
+                if (!othIsNull && !othIsSymbol && !valIsSymbol && value > other || valIsSymbol && othIsDefined && othIsReflexive && !othIsNull && !othIsSymbol || valIsNull && othIsDefined && othIsReflexive || !valIsDefined && othIsReflexive || !valIsReflexive) {
+                  return 1;
+                }
+                if (!valIsNull && !valIsSymbol && !othIsSymbol && value < other || othIsSymbol && valIsDefined && valIsReflexive && !valIsNull && !valIsSymbol || othIsNull && valIsDefined && valIsReflexive || !othIsDefined && valIsReflexive || !othIsReflexive) {
+                  return -1;
+                }
+              }
+              return 0;
+            }
+            function compareMultiple(object, other, orders) {
+              var index = -1, objCriteria = object.criteria, othCriteria = other.criteria, length = objCriteria.length, ordersLength = orders.length;
+              while (++index < length) {
+                var result2 = compareAscending(objCriteria[index], othCriteria[index]);
+                if (result2) {
+                  if (index >= ordersLength) {
+                    return result2;
+                  }
+                  var order = orders[index];
+                  return result2 * (order == "desc" ? -1 : 1);
+                }
+              }
+              return object.index - other.index;
+            }
+            function composeArgs(args, partials, holders, isCurried) {
+              var argsIndex = -1, argsLength = args.length, holdersLength = holders.length, leftIndex = -1, leftLength = partials.length, rangeLength = nativeMax2(argsLength - holdersLength, 0), result2 = Array2(leftLength + rangeLength), isUncurried = !isCurried;
+              while (++leftIndex < leftLength) {
+                result2[leftIndex] = partials[leftIndex];
+              }
+              while (++argsIndex < holdersLength) {
+                if (isUncurried || argsIndex < argsLength) {
+                  result2[holders[argsIndex]] = args[argsIndex];
+                }
+              }
+              while (rangeLength--) {
+                result2[leftIndex++] = args[argsIndex++];
+              }
+              return result2;
+            }
+            function composeArgsRight(args, partials, holders, isCurried) {
+              var argsIndex = -1, argsLength = args.length, holdersIndex = -1, holdersLength = holders.length, rightIndex = -1, rightLength = partials.length, rangeLength = nativeMax2(argsLength - holdersLength, 0), result2 = Array2(rangeLength + rightLength), isUncurried = !isCurried;
+              while (++argsIndex < rangeLength) {
+                result2[argsIndex] = args[argsIndex];
+              }
+              var offset = argsIndex;
+              while (++rightIndex < rightLength) {
+                result2[offset + rightIndex] = partials[rightIndex];
+              }
+              while (++holdersIndex < holdersLength) {
+                if (isUncurried || argsIndex < argsLength) {
+                  result2[offset + holders[holdersIndex]] = args[argsIndex++];
+                }
+              }
+              return result2;
+            }
+            function copyArray(source, array) {
+              var index = -1, length = source.length;
+              array || (array = Array2(length));
+              while (++index < length) {
+                array[index] = source[index];
+              }
+              return array;
+            }
+            function copyObject(source, props, object, customizer) {
+              var isNew = !object;
+              object || (object = {});
+              var index = -1, length = props.length;
+              while (++index < length) {
+                var key = props[index];
+                var newValue = customizer ? customizer(object[key], source[key], key, object, source) : undefined$1;
+                if (newValue === undefined$1) {
+                  newValue = source[key];
+                }
+                if (isNew) {
+                  baseAssignValue(object, key, newValue);
+                } else {
+                  assignValue(object, key, newValue);
+                }
+              }
+              return object;
+            }
+            function copySymbols(source, object) {
+              return copyObject(source, getSymbols2(source), object);
+            }
+            function copySymbolsIn(source, object) {
+              return copyObject(source, getSymbolsIn(source), object);
+            }
+            function createAggregator(setter, initializer) {
+              return function(collection, iteratee2) {
+                var func = isArray2(collection) ? arrayAggregator : baseAggregator, accumulator = initializer ? initializer() : {};
+                return func(collection, setter, getIteratee(iteratee2, 2), accumulator);
+              };
+            }
+            function createAssigner(assigner) {
+              return baseRest2(function(object, sources) {
+                var index = -1, length = sources.length, customizer = length > 1 ? sources[length - 1] : undefined$1, guard = length > 2 ? sources[2] : undefined$1;
+                customizer = assigner.length > 3 && typeof customizer == "function" ? (length--, customizer) : undefined$1;
+                if (guard && isIterateeCall(sources[0], sources[1], guard)) {
+                  customizer = length < 3 ? undefined$1 : customizer;
+                  length = 1;
+                }
+                object = Object2(object);
+                while (++index < length) {
+                  var source = sources[index];
+                  if (source) {
+                    assigner(object, source, index, customizer);
+                  }
+                }
+                return object;
+              });
+            }
+            function createBaseEach2(eachFunc, fromRight) {
+              return function(collection, iteratee2) {
+                if (collection == null) {
+                  return collection;
+                }
+                if (!isArrayLike2(collection)) {
+                  return eachFunc(collection, iteratee2);
+                }
+                var length = collection.length, index = fromRight ? length : -1, iterable = Object2(collection);
+                while (fromRight ? index-- : ++index < length) {
+                  if (iteratee2(iterable[index], index, iterable) === false) {
+                    break;
+                  }
+                }
+                return collection;
+              };
+            }
+            function createBaseFor2(fromRight) {
+              return function(object, iteratee2, keysFunc) {
+                var index = -1, iterable = Object2(object), props = keysFunc(object), length = props.length;
+                while (length--) {
+                  var key = props[fromRight ? length : ++index];
+                  if (iteratee2(iterable[key], key, iterable) === false) {
+                    break;
+                  }
+                }
+                return object;
+              };
+            }
+            function createBind(func, bitmask, thisArg) {
+              var isBind = bitmask & WRAP_BIND_FLAG, Ctor = createCtor(func);
+              function wrapper() {
+                var fn = this && this !== root2 && this instanceof wrapper ? Ctor : func;
+                return fn.apply(isBind ? thisArg : this, arguments);
+              }
+              return wrapper;
+            }
+            function createCaseFirst(methodName) {
+              return function(string) {
+                string = toString2(string);
+                var strSymbols = hasUnicode(string) ? stringToArray(string) : undefined$1;
+                var chr = strSymbols ? strSymbols[0] : string.charAt(0);
+                var trailing = strSymbols ? castSlice(strSymbols, 1).join("") : string.slice(1);
+                return chr[methodName]() + trailing;
+              };
+            }
+            function createCompounder(callback) {
+              return function(string) {
+                return arrayReduce(words(deburr(string).replace(reApos, "")), callback, "");
+              };
+            }
+            function createCtor(Ctor) {
+              return function() {
+                var args = arguments;
+                switch (args.length) {
+                  case 0:
+                    return new Ctor();
+                  case 1:
+                    return new Ctor(args[0]);
+                  case 2:
+                    return new Ctor(args[0], args[1]);
+                  case 3:
+                    return new Ctor(args[0], args[1], args[2]);
+                  case 4:
+                    return new Ctor(args[0], args[1], args[2], args[3]);
+                  case 5:
+                    return new Ctor(args[0], args[1], args[2], args[3], args[4]);
+                  case 6:
+                    return new Ctor(args[0], args[1], args[2], args[3], args[4], args[5]);
+                  case 7:
+                    return new Ctor(args[0], args[1], args[2], args[3], args[4], args[5], args[6]);
+                }
+                var thisBinding = baseCreate(Ctor.prototype), result2 = Ctor.apply(thisBinding, args);
+                return isObject2(result2) ? result2 : thisBinding;
+              };
+            }
+            function createCurry(func, bitmask, arity) {
+              var Ctor = createCtor(func);
+              function wrapper() {
+                var length = arguments.length, args = Array2(length), index = length, placeholder = getHolder(wrapper);
+                while (index--) {
+                  args[index] = arguments[index];
+                }
+                var holders = length < 3 && args[0] !== placeholder && args[length - 1] !== placeholder ? [] : replaceHolders(args, placeholder);
+                length -= holders.length;
+                if (length < arity) {
+                  return createRecurry(
+                    func,
+                    bitmask,
+                    createHybrid,
+                    wrapper.placeholder,
+                    undefined$1,
+                    args,
+                    holders,
+                    undefined$1,
+                    undefined$1,
+                    arity - length
+                  );
+                }
+                var fn = this && this !== root2 && this instanceof wrapper ? Ctor : func;
+                return apply2(fn, this, args);
+              }
+              return wrapper;
+            }
+            function createFind(findIndexFunc) {
+              return function(collection, predicate, fromIndex) {
+                var iterable = Object2(collection);
+                if (!isArrayLike2(collection)) {
+                  var iteratee2 = getIteratee(predicate, 3);
+                  collection = keys2(collection);
+                  predicate = function(key) {
+                    return iteratee2(iterable[key], key, iterable);
+                  };
+                }
+                var index = findIndexFunc(collection, predicate, fromIndex);
+                return index > -1 ? iterable[iteratee2 ? collection[index] : index] : undefined$1;
+              };
+            }
+            function createFlow(fromRight) {
+              return flatRest(function(funcs) {
+                var length = funcs.length, index = length, prereq = LodashWrapper.prototype.thru;
+                if (fromRight) {
+                  funcs.reverse();
+                }
+                while (index--) {
+                  var func = funcs[index];
+                  if (typeof func != "function") {
+                    throw new TypeError2(FUNC_ERROR_TEXT2);
+                  }
+                  if (prereq && !wrapper && getFuncName(func) == "wrapper") {
+                    var wrapper = new LodashWrapper([], true);
+                  }
+                }
+                index = wrapper ? index : length;
+                while (++index < length) {
+                  func = funcs[index];
+                  var funcName = getFuncName(func), data2 = funcName == "wrapper" ? getData(func) : undefined$1;
+                  if (data2 && isLaziable(data2[0]) && data2[1] == (WRAP_ARY_FLAG | WRAP_CURRY_FLAG | WRAP_PARTIAL_FLAG | WRAP_REARG_FLAG) && !data2[4].length && data2[9] == 1) {
+                    wrapper = wrapper[getFuncName(data2[0])].apply(wrapper, data2[3]);
+                  } else {
+                    wrapper = func.length == 1 && isLaziable(func) ? wrapper[funcName]() : wrapper.thru(func);
+                  }
+                }
+                return function() {
+                  var args = arguments, value = args[0];
+                  if (wrapper && args.length == 1 && isArray2(value)) {
+                    return wrapper.plant(value).value();
+                  }
+                  var index2 = 0, result2 = length ? funcs[index2].apply(this, args) : value;
+                  while (++index2 < length) {
+                    result2 = funcs[index2].call(this, result2);
+                  }
+                  return result2;
+                };
+              });
+            }
+            function createHybrid(func, bitmask, thisArg, partials, holders, partialsRight, holdersRight, argPos, ary2, arity) {
+              var isAry = bitmask & WRAP_ARY_FLAG, isBind = bitmask & WRAP_BIND_FLAG, isBindKey = bitmask & WRAP_BIND_KEY_FLAG, isCurried = bitmask & (WRAP_CURRY_FLAG | WRAP_CURRY_RIGHT_FLAG), isFlip = bitmask & WRAP_FLIP_FLAG, Ctor = isBindKey ? undefined$1 : createCtor(func);
+              function wrapper() {
+                var length = arguments.length, args = Array2(length), index = length;
+                while (index--) {
+                  args[index] = arguments[index];
+                }
+                if (isCurried) {
+                  var placeholder = getHolder(wrapper), holdersCount = countHolders(args, placeholder);
+                }
+                if (partials) {
+                  args = composeArgs(args, partials, holders, isCurried);
+                }
+                if (partialsRight) {
+                  args = composeArgsRight(args, partialsRight, holdersRight, isCurried);
+                }
+                length -= holdersCount;
+                if (isCurried && length < arity) {
+                  var newHolders = replaceHolders(args, placeholder);
+                  return createRecurry(
+                    func,
+                    bitmask,
+                    createHybrid,
+                    wrapper.placeholder,
+                    thisArg,
+                    args,
+                    newHolders,
+                    argPos,
+                    ary2,
+                    arity - length
+                  );
+                }
+                var thisBinding = isBind ? thisArg : this, fn = isBindKey ? thisBinding[func] : func;
+                length = args.length;
+                if (argPos) {
+                  args = reorder(args, argPos);
+                } else if (isFlip && length > 1) {
+                  args.reverse();
+                }
+                if (isAry && ary2 < length) {
+                  args.length = ary2;
+                }
+                if (this && this !== root2 && this instanceof wrapper) {
+                  fn = Ctor || createCtor(fn);
+                }
+                return fn.apply(thisBinding, args);
+              }
+              return wrapper;
+            }
+            function createInverter(setter, toIteratee) {
+              return function(object, iteratee2) {
+                return baseInverter(object, setter, toIteratee(iteratee2), {});
+              };
+            }
+            function createMathOperation(operator, defaultValue) {
+              return function(value, other) {
+                var result2;
+                if (value === undefined$1 && other === undefined$1) {
+                  return defaultValue;
+                }
+                if (value !== undefined$1) {
+                  result2 = value;
+                }
+                if (other !== undefined$1) {
+                  if (result2 === undefined$1) {
+                    return other;
+                  }
+                  if (typeof value == "string" || typeof other == "string") {
+                    value = baseToString2(value);
+                    other = baseToString2(other);
+                  } else {
+                    value = baseToNumber(value);
+                    other = baseToNumber(other);
+                  }
+                  result2 = operator(value, other);
+                }
+                return result2;
+              };
+            }
+            function createOver(arrayFunc) {
+              return flatRest(function(iteratees) {
+                iteratees = arrayMap2(iteratees, baseUnary2(getIteratee()));
+                return baseRest2(function(args) {
+                  var thisArg = this;
+                  return arrayFunc(iteratees, function(iteratee2) {
+                    return apply2(iteratee2, thisArg, args);
+                  });
+                });
+              });
+            }
+            function createPadding(length, chars) {
+              chars = chars === undefined$1 ? " " : baseToString2(chars);
+              var charsLength = chars.length;
+              if (charsLength < 2) {
+                return charsLength ? baseRepeat(chars, length) : chars;
+              }
+              var result2 = baseRepeat(chars, nativeCeil(length / stringSize(chars)));
+              return hasUnicode(chars) ? castSlice(stringToArray(result2), 0, length).join("") : result2.slice(0, length);
+            }
+            function createPartial(func, bitmask, thisArg, partials) {
+              var isBind = bitmask & WRAP_BIND_FLAG, Ctor = createCtor(func);
+              function wrapper() {
+                var argsIndex = -1, argsLength = arguments.length, leftIndex = -1, leftLength = partials.length, args = Array2(leftLength + argsLength), fn = this && this !== root2 && this instanceof wrapper ? Ctor : func;
+                while (++leftIndex < leftLength) {
+                  args[leftIndex] = partials[leftIndex];
+                }
+                while (argsLength--) {
+                  args[leftIndex++] = arguments[++argsIndex];
+                }
+                return apply2(fn, isBind ? thisArg : this, args);
+              }
+              return wrapper;
+            }
+            function createRange(fromRight) {
+              return function(start, end, step) {
+                if (step && typeof step != "number" && isIterateeCall(start, end, step)) {
+                  end = step = undefined$1;
+                }
+                start = toFinite2(start);
+                if (end === undefined$1) {
+                  end = start;
+                  start = 0;
+                } else {
+                  end = toFinite2(end);
+                }
+                step = step === undefined$1 ? start < end ? 1 : -1 : toFinite2(step);
+                return baseRange(start, end, step, fromRight);
+              };
+            }
+            function createRelationalOperation(operator) {
+              return function(value, other) {
+                if (!(typeof value == "string" && typeof other == "string")) {
+                  value = toNumber2(value);
+                  other = toNumber2(other);
+                }
+                return operator(value, other);
+              };
+            }
+            function createRecurry(func, bitmask, wrapFunc, placeholder, thisArg, partials, holders, argPos, ary2, arity) {
+              var isCurry = bitmask & WRAP_CURRY_FLAG, newHolders = isCurry ? holders : undefined$1, newHoldersRight = isCurry ? undefined$1 : holders, newPartials = isCurry ? partials : undefined$1, newPartialsRight = isCurry ? undefined$1 : partials;
+              bitmask |= isCurry ? WRAP_PARTIAL_FLAG : WRAP_PARTIAL_RIGHT_FLAG;
+              bitmask &= ~(isCurry ? WRAP_PARTIAL_RIGHT_FLAG : WRAP_PARTIAL_FLAG);
+              if (!(bitmask & WRAP_CURRY_BOUND_FLAG)) {
+                bitmask &= -4;
+              }
+              var newData = [
+                func,
+                bitmask,
+                thisArg,
+                newPartials,
+                newHolders,
+                newPartialsRight,
+                newHoldersRight,
+                argPos,
+                ary2,
+                arity
+              ];
+              var result2 = wrapFunc.apply(undefined$1, newData);
+              if (isLaziable(func)) {
+                setData(result2, newData);
+              }
+              result2.placeholder = placeholder;
+              return setWrapToString(result2, func, bitmask);
+            }
+            function createRound2(methodName) {
+              var func = Math2[methodName];
+              return function(number, precision) {
+                number = toNumber2(number);
+                precision = precision == null ? 0 : nativeMin2(toInteger2(precision), 292);
+                if (precision && nativeIsFinite2(number)) {
+                  var pair = (toString2(number) + "e").split("e"), value = func(pair[0] + "e" + (+pair[1] + precision));
+                  pair = (toString2(value) + "e").split("e");
+                  return +(pair[0] + "e" + (+pair[1] - precision));
+                }
+                return func(number);
+              };
+            }
+            var createSet2 = !(Set2 && 1 / setToArray2(new Set2([, -0]))[1] == INFINITY2) ? noop2 : function(values2) {
+              return new Set2(values2);
+            };
+            function createToPairs(keysFunc) {
+              return function(object) {
+                var tag = getTag2(object);
+                if (tag == mapTag2) {
+                  return mapToArray2(object);
+                }
+                if (tag == setTag2) {
+                  return setToPairs(object);
+                }
+                return baseToPairs(object, keysFunc(object));
+              };
+            }
+            function createWrap(func, bitmask, thisArg, partials, holders, argPos, ary2, arity) {
+              var isBindKey = bitmask & WRAP_BIND_KEY_FLAG;
+              if (!isBindKey && typeof func != "function") {
+                throw new TypeError2(FUNC_ERROR_TEXT2);
+              }
+              var length = partials ? partials.length : 0;
+              if (!length) {
+                bitmask &= -97;
+                partials = holders = undefined$1;
+              }
+              ary2 = ary2 === undefined$1 ? ary2 : nativeMax2(toInteger2(ary2), 0);
+              arity = arity === undefined$1 ? arity : toInteger2(arity);
+              length -= holders ? holders.length : 0;
+              if (bitmask & WRAP_PARTIAL_RIGHT_FLAG) {
+                var partialsRight = partials, holdersRight = holders;
+                partials = holders = undefined$1;
+              }
+              var data2 = isBindKey ? undefined$1 : getData(func);
+              var newData = [
+                func,
+                bitmask,
+                thisArg,
+                partials,
+                holders,
+                partialsRight,
+                holdersRight,
+                argPos,
+                ary2,
+                arity
+              ];
+              if (data2) {
+                mergeData(newData, data2);
+              }
+              func = newData[0];
+              bitmask = newData[1];
+              thisArg = newData[2];
+              partials = newData[3];
+              holders = newData[4];
+              arity = newData[9] = newData[9] === undefined$1 ? isBindKey ? 0 : func.length : nativeMax2(newData[9] - length, 0);
+              if (!arity && bitmask & (WRAP_CURRY_FLAG | WRAP_CURRY_RIGHT_FLAG)) {
+                bitmask &= -25;
+              }
+              if (!bitmask || bitmask == WRAP_BIND_FLAG) {
+                var result2 = createBind(func, bitmask, thisArg);
+              } else if (bitmask == WRAP_CURRY_FLAG || bitmask == WRAP_CURRY_RIGHT_FLAG) {
+                result2 = createCurry(func, bitmask, arity);
+              } else if ((bitmask == WRAP_PARTIAL_FLAG || bitmask == (WRAP_BIND_FLAG | WRAP_PARTIAL_FLAG)) && !holders.length) {
+                result2 = createPartial(func, bitmask, thisArg, partials);
+              } else {
+                result2 = createHybrid.apply(undefined$1, newData);
+              }
+              var setter = data2 ? baseSetData : setData;
+              return setWrapToString(setter(result2, newData), func, bitmask);
+            }
+            function customDefaultsAssignIn(objValue, srcValue, key, object) {
+              if (objValue === undefined$1 || eq2(objValue, objectProto2[key]) && !hasOwnProperty2.call(object, key)) {
+                return srcValue;
+              }
+              return objValue;
+            }
+            function customDefaultsMerge(objValue, srcValue, key, object, source, stack) {
+              if (isObject2(objValue) && isObject2(srcValue)) {
+                stack.set(srcValue, objValue);
+                baseMerge(objValue, srcValue, undefined$1, customDefaultsMerge, stack);
+                stack["delete"](srcValue);
+              }
+              return objValue;
+            }
+            function customOmitClone(value) {
+              return isPlainObject2(value) ? undefined$1 : value;
+            }
+            function equalArrays2(array, other, bitmask, customizer, equalFunc, stack) {
+              var isPartial = bitmask & COMPARE_PARTIAL_FLAG2, arrLength = array.length, othLength = other.length;
+              if (arrLength != othLength && !(isPartial && othLength > arrLength)) {
+                return false;
+              }
+              var arrStacked = stack.get(array);
+              var othStacked = stack.get(other);
+              if (arrStacked && othStacked) {
+                return arrStacked == other && othStacked == array;
+              }
+              var index = -1, result2 = true, seen = bitmask & COMPARE_UNORDERED_FLAG2 ? new SetCache2() : undefined$1;
+              stack.set(array, other);
+              stack.set(other, array);
+              while (++index < arrLength) {
+                var arrValue = array[index], othValue = other[index];
+                if (customizer) {
+                  var compared = isPartial ? customizer(othValue, arrValue, index, other, array, stack) : customizer(arrValue, othValue, index, array, other, stack);
+                }
+                if (compared !== undefined$1) {
+                  if (compared) {
+                    continue;
+                  }
+                  result2 = false;
+                  break;
+                }
+                if (seen) {
+                  if (!arraySome2(other, function(othValue2, othIndex) {
+                    if (!cacheHas2(seen, othIndex) && (arrValue === othValue2 || equalFunc(arrValue, othValue2, bitmask, customizer, stack))) {
+                      return seen.push(othIndex);
+                    }
+                  })) {
+                    result2 = false;
+                    break;
+                  }
+                } else if (!(arrValue === othValue || equalFunc(arrValue, othValue, bitmask, customizer, stack))) {
+                  result2 = false;
+                  break;
+                }
+              }
+              stack["delete"](array);
+              stack["delete"](other);
+              return result2;
+            }
+            function equalByTag2(object, other, tag, bitmask, customizer, equalFunc, stack) {
+              switch (tag) {
+                case dataViewTag2:
+                  if (object.byteLength != other.byteLength || object.byteOffset != other.byteOffset) {
+                    return false;
+                  }
+                  object = object.buffer;
+                  other = other.buffer;
+                case arrayBufferTag2:
+                  if (object.byteLength != other.byteLength || !equalFunc(new Uint8Array2(object), new Uint8Array2(other))) {
+                    return false;
+                  }
+                  return true;
+                case boolTag2:
+                case dateTag2:
+                case numberTag2:
+                  return eq2(+object, +other);
+                case errorTag2:
+                  return object.name == other.name && object.message == other.message;
+                case regexpTag2:
+                case stringTag2:
+                  return object == other + "";
+                case mapTag2:
+                  var convert = mapToArray2;
+                case setTag2:
+                  var isPartial = bitmask & COMPARE_PARTIAL_FLAG2;
+                  convert || (convert = setToArray2);
+                  if (object.size != other.size && !isPartial) {
+                    return false;
+                  }
+                  var stacked = stack.get(object);
+                  if (stacked) {
+                    return stacked == other;
+                  }
+                  bitmask |= COMPARE_UNORDERED_FLAG2;
+                  stack.set(object, other);
+                  var result2 = equalArrays2(convert(object), convert(other), bitmask, customizer, equalFunc, stack);
+                  stack["delete"](object);
+                  return result2;
+                case symbolTag2:
+                  if (symbolValueOf2) {
+                    return symbolValueOf2.call(object) == symbolValueOf2.call(other);
+                  }
+              }
+              return false;
+            }
+            function equalObjects2(object, other, bitmask, customizer, equalFunc, stack) {
+              var isPartial = bitmask & COMPARE_PARTIAL_FLAG2, objProps = getAllKeys2(object), objLength = objProps.length, othProps = getAllKeys2(other), othLength = othProps.length;
+              if (objLength != othLength && !isPartial) {
+                return false;
+              }
+              var index = objLength;
+              while (index--) {
+                var key = objProps[index];
+                if (!(isPartial ? key in other : hasOwnProperty2.call(other, key))) {
+                  return false;
+                }
+              }
+              var objStacked = stack.get(object);
+              var othStacked = stack.get(other);
+              if (objStacked && othStacked) {
+                return objStacked == other && othStacked == object;
+              }
+              var result2 = true;
+              stack.set(object, other);
+              stack.set(other, object);
+              var skipCtor = isPartial;
+              while (++index < objLength) {
+                key = objProps[index];
+                var objValue = object[key], othValue = other[key];
+                if (customizer) {
+                  var compared = isPartial ? customizer(othValue, objValue, key, other, object, stack) : customizer(objValue, othValue, key, object, other, stack);
+                }
+                if (!(compared === undefined$1 ? objValue === othValue || equalFunc(objValue, othValue, bitmask, customizer, stack) : compared)) {
+                  result2 = false;
+                  break;
+                }
+                skipCtor || (skipCtor = key == "constructor");
+              }
+              if (result2 && !skipCtor) {
+                var objCtor = object.constructor, othCtor = other.constructor;
+                if (objCtor != othCtor && ("constructor" in object && "constructor" in other) && !(typeof objCtor == "function" && objCtor instanceof objCtor && typeof othCtor == "function" && othCtor instanceof othCtor)) {
+                  result2 = false;
+                }
+              }
+              stack["delete"](object);
+              stack["delete"](other);
+              return result2;
+            }
+            function flatRest(func) {
+              return setToString2(overRest2(func, undefined$1, flatten), func + "");
+            }
+            function getAllKeys2(object) {
+              return baseGetAllKeys2(object, keys2, getSymbols2);
+            }
+            function getAllKeysIn(object) {
+              return baseGetAllKeys2(object, keysIn, getSymbolsIn);
+            }
+            var getData = !metaMap ? noop2 : function(func) {
+              return metaMap.get(func);
+            };
+            function getFuncName(func) {
+              var result2 = func.name + "", array = realNames[result2], length = hasOwnProperty2.call(realNames, result2) ? array.length : 0;
+              while (length--) {
+                var data2 = array[length], otherFunc = data2.func;
+                if (otherFunc == null || otherFunc == func) {
+                  return data2.name;
+                }
+              }
+              return result2;
+            }
+            function getHolder(func) {
+              var object = hasOwnProperty2.call(lodash2, "placeholder") ? lodash2 : func;
+              return object.placeholder;
+            }
+            function getIteratee() {
+              var result2 = lodash2.iteratee || iteratee;
+              result2 = result2 === iteratee ? baseIteratee2 : result2;
+              return arguments.length ? result2(arguments[0], arguments[1]) : result2;
+            }
+            function getMapData2(map3, key) {
+              var data2 = map3.__data__;
+              return isKeyable2(key) ? data2[typeof key == "string" ? "string" : "hash"] : data2.map;
+            }
+            function getMatchData2(object) {
+              var result2 = keys2(object), length = result2.length;
+              while (length--) {
+                var key = result2[length], value = object[key];
+                result2[length] = [key, value, isStrictComparable2(value)];
+              }
+              return result2;
+            }
+            function getNative2(object, key) {
+              var value = getValue2(object, key);
+              return baseIsNative2(value) ? value : undefined$1;
+            }
+            function getRawTag2(value) {
+              var isOwn = hasOwnProperty2.call(value, symToStringTag2), tag = value[symToStringTag2];
+              try {
+                value[symToStringTag2] = undefined$1;
+                var unmasked = true;
+              } catch (e) {
+              }
+              var result2 = nativeObjectToString2.call(value);
+              if (unmasked) {
+                if (isOwn) {
+                  value[symToStringTag2] = tag;
+                } else {
+                  delete value[symToStringTag2];
+                }
+              }
+              return result2;
+            }
+            var getSymbols2 = !nativeGetSymbols2 ? stubArray2 : function(object) {
+              if (object == null) {
+                return [];
+              }
+              object = Object2(object);
+              return arrayFilter2(nativeGetSymbols2(object), function(symbol) {
+                return propertyIsEnumerable2.call(object, symbol);
+              });
+            };
+            var getSymbolsIn = !nativeGetSymbols2 ? stubArray2 : function(object) {
+              var result2 = [];
+              while (object) {
+                arrayPush2(result2, getSymbols2(object));
+                object = getPrototype2(object);
+              }
+              return result2;
+            };
+            var getTag2 = baseGetTag2;
+            if (DataView2 && getTag2(new DataView2(new ArrayBuffer(1))) != dataViewTag2 || Map2 && getTag2(new Map2()) != mapTag2 || Promise2 && getTag2(Promise2.resolve()) != promiseTag2 || Set2 && getTag2(new Set2()) != setTag2 || WeakMap2 && getTag2(new WeakMap2()) != weakMapTag2) {
+              getTag2 = function(value) {
+                var result2 = baseGetTag2(value), Ctor = result2 == objectTag2 ? value.constructor : undefined$1, ctorString = Ctor ? toSource2(Ctor) : "";
+                if (ctorString) {
+                  switch (ctorString) {
+                    case dataViewCtorString2:
+                      return dataViewTag2;
+                    case mapCtorString2:
+                      return mapTag2;
+                    case promiseCtorString2:
+                      return promiseTag2;
+                    case setCtorString2:
+                      return setTag2;
+                    case weakMapCtorString2:
+                      return weakMapTag2;
+                  }
+                }
+                return result2;
+              };
+            }
+            function getView(start, end, transforms) {
+              var index = -1, length = transforms.length;
+              while (++index < length) {
+                var data2 = transforms[index], size2 = data2.size;
+                switch (data2.type) {
+                  case "drop":
+                    start += size2;
+                    break;
+                  case "dropRight":
+                    end -= size2;
+                    break;
+                  case "take":
+                    end = nativeMin2(end, start + size2);
+                    break;
+                  case "takeRight":
+                    start = nativeMax2(start, end - size2);
+                    break;
+                }
+              }
+              return { "start": start, "end": end };
+            }
+            function getWrapDetails(source) {
+              var match = source.match(reWrapDetails);
+              return match ? match[1].split(reSplitDetails) : [];
+            }
+            function hasPath2(object, path, hasFunc) {
+              path = castPath2(path, object);
+              var index = -1, length = path.length, result2 = false;
+              while (++index < length) {
+                var key = toKey2(path[index]);
+                if (!(result2 = object != null && hasFunc(object, key))) {
+                  break;
+                }
+                object = object[key];
+              }
+              if (result2 || ++index != length) {
+                return result2;
+              }
+              length = object == null ? 0 : object.length;
+              return !!length && isLength2(length) && isIndex2(key, length) && (isArray2(object) || isArguments2(object));
+            }
+            function initCloneArray(array) {
+              var length = array.length, result2 = new array.constructor(length);
+              if (length && typeof array[0] == "string" && hasOwnProperty2.call(array, "index")) {
+                result2.index = array.index;
+                result2.input = array.input;
+              }
+              return result2;
+            }
+            function initCloneObject(object) {
+              return typeof object.constructor == "function" && !isPrototype2(object) ? baseCreate(getPrototype2(object)) : {};
+            }
+            function initCloneByTag(object, tag, isDeep) {
+              var Ctor = object.constructor;
+              switch (tag) {
+                case arrayBufferTag2:
+                  return cloneArrayBuffer(object);
+                case boolTag2:
+                case dateTag2:
+                  return new Ctor(+object);
+                case dataViewTag2:
+                  return cloneDataView(object, isDeep);
+                case float32Tag2:
+                case float64Tag2:
+                case int8Tag2:
+                case int16Tag2:
+                case int32Tag2:
+                case uint8Tag2:
+                case uint8ClampedTag2:
+                case uint16Tag2:
+                case uint32Tag2:
+                  return cloneTypedArray(object, isDeep);
+                case mapTag2:
+                  return new Ctor();
+                case numberTag2:
+                case stringTag2:
+                  return new Ctor(object);
+                case regexpTag2:
+                  return cloneRegExp(object);
+                case setTag2:
+                  return new Ctor();
+                case symbolTag2:
+                  return cloneSymbol(object);
+              }
+            }
+            function insertWrapDetails(source, details) {
+              var length = details.length;
+              if (!length) {
+                return source;
+              }
+              var lastIndex = length - 1;
+              details[lastIndex] = (length > 1 ? "& " : "") + details[lastIndex];
+              details = details.join(length > 2 ? ", " : " ");
+              return source.replace(reWrapComment, "{\n/* [wrapped with " + details + "] */\n");
+            }
+            function isFlattenable(value) {
+              return isArray2(value) || isArguments2(value) || !!(spreadableSymbol && value && value[spreadableSymbol]);
+            }
+            function isIndex2(value, length) {
+              var type = typeof value;
+              length = length == null ? MAX_SAFE_INTEGER2 : length;
+              return !!length && (type == "number" || type != "symbol" && reIsUint2.test(value)) && (value > -1 && value % 1 == 0 && value < length);
+            }
+            function isIterateeCall(value, index, object) {
+              if (!isObject2(object)) {
+                return false;
+              }
+              var type = typeof index;
+              if (type == "number" ? isArrayLike2(object) && isIndex2(index, object.length) : type == "string" && index in object) {
+                return eq2(object[index], value);
+              }
+              return false;
+            }
+            function isKey2(value, object) {
+              if (isArray2(value)) {
+                return false;
+              }
+              var type = typeof value;
+              if (type == "number" || type == "symbol" || type == "boolean" || value == null || isSymbol2(value)) {
+                return true;
+              }
+              return reIsPlainProp2.test(value) || !reIsDeepProp2.test(value) || object != null && value in Object2(object);
+            }
+            function isKeyable2(value) {
+              var type = typeof value;
+              return type == "string" || type == "number" || type == "symbol" || type == "boolean" ? value !== "__proto__" : value === null;
+            }
+            function isLaziable(func) {
+              var funcName = getFuncName(func), other = lodash2[funcName];
+              if (typeof other != "function" || !(funcName in LazyWrapper.prototype)) {
+                return false;
+              }
+              if (func === other) {
+                return true;
+              }
+              var data2 = getData(other);
+              return !!data2 && func === data2[0];
+            }
+            function isMasked2(func) {
+              return !!maskSrcKey2 && maskSrcKey2 in func;
+            }
+            var isMaskable = coreJsData2 ? isFunction2 : stubFalse2;
+            function isPrototype2(value) {
+              var Ctor = value && value.constructor, proto = typeof Ctor == "function" && Ctor.prototype || objectProto2;
+              return value === proto;
+            }
+            function isStrictComparable2(value) {
+              return value === value && !isObject2(value);
+            }
+            function matchesStrictComparable2(key, srcValue) {
+              return function(object) {
+                if (object == null) {
+                  return false;
+                }
+                return object[key] === srcValue && (srcValue !== undefined$1 || key in Object2(object));
+              };
+            }
+            function memoizeCapped2(func) {
+              var result2 = memoize2(func, function(key) {
+                if (cache.size === MAX_MEMOIZE_SIZE2) {
+                  cache.clear();
+                }
+                return key;
+              });
+              var cache = result2.cache;
+              return result2;
+            }
+            function mergeData(data2, source) {
+              var bitmask = data2[1], srcBitmask = source[1], newBitmask = bitmask | srcBitmask, isCommon = newBitmask < (WRAP_BIND_FLAG | WRAP_BIND_KEY_FLAG | WRAP_ARY_FLAG);
+              var isCombo = srcBitmask == WRAP_ARY_FLAG && bitmask == WRAP_CURRY_FLAG || srcBitmask == WRAP_ARY_FLAG && bitmask == WRAP_REARG_FLAG && data2[7].length <= source[8] || srcBitmask == (WRAP_ARY_FLAG | WRAP_REARG_FLAG) && source[7].length <= source[8] && bitmask == WRAP_CURRY_FLAG;
+              if (!(isCommon || isCombo)) {
+                return data2;
+              }
+              if (srcBitmask & WRAP_BIND_FLAG) {
+                data2[2] = source[2];
+                newBitmask |= bitmask & WRAP_BIND_FLAG ? 0 : WRAP_CURRY_BOUND_FLAG;
+              }
+              var value = source[3];
+              if (value) {
+                var partials = data2[3];
+                data2[3] = partials ? composeArgs(partials, value, source[4]) : value;
+                data2[4] = partials ? replaceHolders(data2[3], PLACEHOLDER) : source[4];
+              }
+              value = source[5];
+              if (value) {
+                partials = data2[5];
+                data2[5] = partials ? composeArgsRight(partials, value, source[6]) : value;
+                data2[6] = partials ? replaceHolders(data2[5], PLACEHOLDER) : source[6];
+              }
+              value = source[7];
+              if (value) {
+                data2[7] = value;
+              }
+              if (srcBitmask & WRAP_ARY_FLAG) {
+                data2[8] = data2[8] == null ? source[8] : nativeMin2(data2[8], source[8]);
+              }
+              if (data2[9] == null) {
+                data2[9] = source[9];
+              }
+              data2[0] = source[0];
+              data2[1] = newBitmask;
+              return data2;
+            }
+            function nativeKeysIn(object) {
+              var result2 = [];
+              if (object != null) {
+                for (var key in Object2(object)) {
+                  result2.push(key);
+                }
+              }
+              return result2;
+            }
+            function objectToString2(value) {
+              return nativeObjectToString2.call(value);
+            }
+            function overRest2(func, start, transform2) {
+              start = nativeMax2(start === undefined$1 ? func.length - 1 : start, 0);
+              return function() {
+                var args = arguments, index = -1, length = nativeMax2(args.length - start, 0), array = Array2(length);
+                while (++index < length) {
+                  array[index] = args[start + index];
+                }
+                index = -1;
+                var otherArgs = Array2(start + 1);
+                while (++index < start) {
+                  otherArgs[index] = args[index];
+                }
+                otherArgs[start] = transform2(array);
+                return apply2(func, this, otherArgs);
+              };
+            }
+            function parent2(object, path) {
+              return path.length < 2 ? object : baseGet2(object, baseSlice2(path, 0, -1));
+            }
+            function reorder(array, indexes) {
+              var arrLength = array.length, length = nativeMin2(indexes.length, arrLength), oldArray = copyArray(array);
+              while (length--) {
+                var index = indexes[length];
+                array[length] = isIndex2(index, arrLength) ? oldArray[index] : undefined$1;
+              }
+              return array;
+            }
+            function safeGet(object, key) {
+              if (key === "constructor" && typeof object[key] === "function") {
+                return;
+              }
+              if (key == "__proto__") {
+                return;
+              }
+              return object[key];
+            }
+            var setData = shortOut2(baseSetData);
+            var setTimeout2 = ctxSetTimeout || function(func, wait) {
+              return root2.setTimeout(func, wait);
+            };
+            var setToString2 = shortOut2(baseSetToString2);
+            function setWrapToString(wrapper, reference, bitmask) {
+              var source = reference + "";
+              return setToString2(wrapper, insertWrapDetails(source, updateWrapDetails(getWrapDetails(source), bitmask)));
+            }
+            function shortOut2(func) {
+              var count = 0, lastCalled = 0;
+              return function() {
+                var stamp = nativeNow2(), remaining = HOT_SPAN2 - (stamp - lastCalled);
+                lastCalled = stamp;
+                if (remaining > 0) {
+                  if (++count >= HOT_COUNT2) {
+                    return arguments[0];
+                  }
+                } else {
+                  count = 0;
+                }
+                return func.apply(undefined$1, arguments);
+              };
+            }
+            function shuffleSelf(array, size2) {
+              var index = -1, length = array.length, lastIndex = length - 1;
+              size2 = size2 === undefined$1 ? length : size2;
+              while (++index < size2) {
+                var rand = baseRandom(index, lastIndex), value = array[rand];
+                array[rand] = array[index];
+                array[index] = value;
+              }
+              array.length = size2;
+              return array;
+            }
+            var stringToPath2 = memoizeCapped2(function(string) {
+              var result2 = [];
+              if (string.charCodeAt(0) === 46) {
+                result2.push("");
+              }
+              string.replace(rePropName2, function(match, number, quote, subString) {
+                result2.push(quote ? subString.replace(reEscapeChar2, "$1") : number || match);
+              });
+              return result2;
+            });
+            function toKey2(value) {
+              if (typeof value == "string" || isSymbol2(value)) {
+                return value;
+              }
+              var result2 = value + "";
+              return result2 == "0" && 1 / value == -INFINITY2 ? "-0" : result2;
+            }
+            function toSource2(func) {
+              if (func != null) {
+                try {
+                  return funcToString2.call(func);
+                } catch (e) {
+                }
+                try {
+                  return func + "";
+                } catch (e) {
+                }
+              }
+              return "";
+            }
+            function updateWrapDetails(details, bitmask) {
+              arrayEach(wrapFlags, function(pair) {
+                var value = "_." + pair[0];
+                if (bitmask & pair[1] && !arrayIncludes2(details, value)) {
+                  details.push(value);
+                }
+              });
+              return details.sort();
+            }
+            function wrapperClone(wrapper) {
+              if (wrapper instanceof LazyWrapper) {
+                return wrapper.clone();
+              }
+              var result2 = new LodashWrapper(wrapper.__wrapped__, wrapper.__chain__);
+              result2.__actions__ = copyArray(wrapper.__actions__);
+              result2.__index__ = wrapper.__index__;
+              result2.__values__ = wrapper.__values__;
+              return result2;
+            }
+            function chunk(array, size2, guard) {
+              if (guard ? isIterateeCall(array, size2, guard) : size2 === undefined$1) {
+                size2 = 1;
+              } else {
+                size2 = nativeMax2(toInteger2(size2), 0);
+              }
+              var length = array == null ? 0 : array.length;
+              if (!length || size2 < 1) {
+                return [];
+              }
+              var index = 0, resIndex = 0, result2 = Array2(nativeCeil(length / size2));
+              while (index < length) {
+                result2[resIndex++] = baseSlice2(array, index, index += size2);
+              }
+              return result2;
+            }
+            function compact(array) {
+              var index = -1, length = array == null ? 0 : array.length, resIndex = 0, result2 = [];
+              while (++index < length) {
+                var value = array[index];
+                if (value) {
+                  result2[resIndex++] = value;
+                }
+              }
+              return result2;
+            }
+            function concat() {
+              var length = arguments.length;
+              if (!length) {
+                return [];
+              }
+              var args = Array2(length - 1), array = arguments[0], index = length;
+              while (index--) {
+                args[index - 1] = arguments[index];
+              }
+              return arrayPush2(isArray2(array) ? copyArray(array) : [array], baseFlatten(args, 1));
+            }
+            var difference = baseRest2(function(array, values2) {
+              return isArrayLikeObject(array) ? baseDifference(array, baseFlatten(values2, 1, isArrayLikeObject, true)) : [];
+            });
+            var differenceBy = baseRest2(function(array, values2) {
+              var iteratee2 = last2(values2);
+              if (isArrayLikeObject(iteratee2)) {
+                iteratee2 = undefined$1;
+              }
+              return isArrayLikeObject(array) ? baseDifference(array, baseFlatten(values2, 1, isArrayLikeObject, true), getIteratee(iteratee2, 2)) : [];
+            });
+            var differenceWith = baseRest2(function(array, values2) {
+              var comparator = last2(values2);
+              if (isArrayLikeObject(comparator)) {
+                comparator = undefined$1;
+              }
+              return isArrayLikeObject(array) ? baseDifference(array, baseFlatten(values2, 1, isArrayLikeObject, true), undefined$1, comparator) : [];
+            });
+            function drop(array, n, guard) {
+              var length = array == null ? 0 : array.length;
+              if (!length) {
+                return [];
+              }
+              n = guard || n === undefined$1 ? 1 : toInteger2(n);
+              return baseSlice2(array, n < 0 ? 0 : n, length);
+            }
+            function dropRight(array, n, guard) {
+              var length = array == null ? 0 : array.length;
+              if (!length) {
+                return [];
+              }
+              n = guard || n === undefined$1 ? 1 : toInteger2(n);
+              n = length - n;
+              return baseSlice2(array, 0, n < 0 ? 0 : n);
+            }
+            function dropRightWhile(array, predicate) {
+              return array && array.length ? baseWhile(array, getIteratee(predicate, 3), true, true) : [];
+            }
+            function dropWhile(array, predicate) {
+              return array && array.length ? baseWhile(array, getIteratee(predicate, 3), true) : [];
+            }
+            function fill(array, value, start, end) {
+              var length = array == null ? 0 : array.length;
+              if (!length) {
+                return [];
+              }
+              if (start && typeof start != "number" && isIterateeCall(array, value, start)) {
+                start = 0;
+                end = length;
+              }
+              return baseFill(array, value, start, end);
+            }
+            function findIndex(array, predicate, fromIndex) {
+              var length = array == null ? 0 : array.length;
+              if (!length) {
+                return -1;
+              }
+              var index = fromIndex == null ? 0 : toInteger2(fromIndex);
+              if (index < 0) {
+                index = nativeMax2(length + index, 0);
+              }
+              return baseFindIndex2(array, getIteratee(predicate, 3), index);
+            }
+            function findLastIndex(array, predicate, fromIndex) {
+              var length = array == null ? 0 : array.length;
+              if (!length) {
+                return -1;
+              }
+              var index = length - 1;
+              if (fromIndex !== undefined$1) {
+                index = toInteger2(fromIndex);
+                index = fromIndex < 0 ? nativeMax2(length + index, 0) : nativeMin2(index, length - 1);
+              }
+              return baseFindIndex2(array, getIteratee(predicate, 3), index, true);
+            }
+            function flatten(array) {
+              var length = array == null ? 0 : array.length;
+              return length ? baseFlatten(array, 1) : [];
+            }
+            function flattenDeep(array) {
+              var length = array == null ? 0 : array.length;
+              return length ? baseFlatten(array, INFINITY2) : [];
+            }
+            function flattenDepth(array, depth) {
+              var length = array == null ? 0 : array.length;
+              if (!length) {
+                return [];
+              }
+              depth = depth === undefined$1 ? 1 : toInteger2(depth);
+              return baseFlatten(array, depth);
+            }
+            function fromPairs(pairs) {
+              var index = -1, length = pairs == null ? 0 : pairs.length, result2 = {};
+              while (++index < length) {
+                var pair = pairs[index];
+                baseAssignValue(result2, pair[0], pair[1]);
+              }
+              return result2;
+            }
+            function head2(array) {
+              return array && array.length ? array[0] : undefined$1;
+            }
+            function indexOf(array, value, fromIndex) {
+              var length = array == null ? 0 : array.length;
+              if (!length) {
+                return -1;
+              }
+              var index = fromIndex == null ? 0 : toInteger2(fromIndex);
+              if (index < 0) {
+                index = nativeMax2(length + index, 0);
+              }
+              return baseIndexOf2(array, value, index);
+            }
+            function initial(array) {
+              var length = array == null ? 0 : array.length;
+              return length ? baseSlice2(array, 0, -1) : [];
+            }
+            var intersection = baseRest2(function(arrays) {
+              var mapped = arrayMap2(arrays, castArrayLikeObject);
+              return mapped.length && mapped[0] === arrays[0] ? baseIntersection(mapped) : [];
+            });
+            var intersectionBy = baseRest2(function(arrays) {
+              var iteratee2 = last2(arrays), mapped = arrayMap2(arrays, castArrayLikeObject);
+              if (iteratee2 === last2(mapped)) {
+                iteratee2 = undefined$1;
+              } else {
+                mapped.pop();
+              }
+              return mapped.length && mapped[0] === arrays[0] ? baseIntersection(mapped, getIteratee(iteratee2, 2)) : [];
+            });
+            var intersectionWith = baseRest2(function(arrays) {
+              var comparator = last2(arrays), mapped = arrayMap2(arrays, castArrayLikeObject);
+              comparator = typeof comparator == "function" ? comparator : undefined$1;
+              if (comparator) {
+                mapped.pop();
+              }
+              return mapped.length && mapped[0] === arrays[0] ? baseIntersection(mapped, undefined$1, comparator) : [];
+            });
+            function join(array, separator) {
+              return array == null ? "" : nativeJoin.call(array, separator);
+            }
+            function last2(array) {
+              var length = array == null ? 0 : array.length;
+              return length ? array[length - 1] : undefined$1;
+            }
+            function lastIndexOf(array, value, fromIndex) {
+              var length = array == null ? 0 : array.length;
+              if (!length) {
+                return -1;
+              }
+              var index = length;
+              if (fromIndex !== undefined$1) {
+                index = toInteger2(fromIndex);
+                index = index < 0 ? nativeMax2(length + index, 0) : nativeMin2(index, length - 1);
+              }
+              return value === value ? strictLastIndexOf(array, value, index) : baseFindIndex2(array, baseIsNaN2, index, true);
+            }
+            function nth(array, n) {
+              return array && array.length ? baseNth(array, toInteger2(n)) : undefined$1;
+            }
+            var pull = baseRest2(pullAll);
+            function pullAll(array, values2) {
+              return array && array.length && values2 && values2.length ? basePullAll(array, values2) : array;
+            }
+            function pullAllBy(array, values2, iteratee2) {
+              return array && array.length && values2 && values2.length ? basePullAll(array, values2, getIteratee(iteratee2, 2)) : array;
+            }
+            function pullAllWith(array, values2, comparator) {
+              return array && array.length && values2 && values2.length ? basePullAll(array, values2, undefined$1, comparator) : array;
+            }
+            var pullAt = flatRest(function(array, indexes) {
+              var length = array == null ? 0 : array.length, result2 = baseAt(array, indexes);
+              basePullAt(array, arrayMap2(indexes, function(index) {
+                return isIndex2(index, length) ? +index : index;
+              }).sort(compareAscending));
+              return result2;
+            });
+            function remove2(array, predicate) {
+              var result2 = [];
+              if (!(array && array.length)) {
+                return result2;
+              }
+              var index = -1, indexes = [], length = array.length;
+              predicate = getIteratee(predicate, 3);
+              while (++index < length) {
+                var value = array[index];
+                if (predicate(value, index, array)) {
+                  result2.push(value);
+                  indexes.push(index);
+                }
+              }
+              basePullAt(array, indexes);
+              return result2;
+            }
+            function reverse(array) {
+              return array == null ? array : nativeReverse.call(array);
+            }
+            function slice(array, start, end) {
+              var length = array == null ? 0 : array.length;
+              if (!length) {
+                return [];
+              }
+              if (end && typeof end != "number" && isIterateeCall(array, start, end)) {
+                start = 0;
+                end = length;
+              } else {
+                start = start == null ? 0 : toInteger2(start);
+                end = end === undefined$1 ? length : toInteger2(end);
+              }
+              return baseSlice2(array, start, end);
+            }
+            function sortedIndex(array, value) {
+              return baseSortedIndex(array, value);
+            }
+            function sortedIndexBy(array, value, iteratee2) {
+              return baseSortedIndexBy(array, value, getIteratee(iteratee2, 2));
+            }
+            function sortedIndexOf(array, value) {
+              var length = array == null ? 0 : array.length;
+              if (length) {
+                var index = baseSortedIndex(array, value);
+                if (index < length && eq2(array[index], value)) {
+                  return index;
+                }
+              }
+              return -1;
+            }
+            function sortedLastIndex(array, value) {
+              return baseSortedIndex(array, value, true);
+            }
+            function sortedLastIndexBy(array, value, iteratee2) {
+              return baseSortedIndexBy(array, value, getIteratee(iteratee2, 2), true);
+            }
+            function sortedLastIndexOf(array, value) {
+              var length = array == null ? 0 : array.length;
+              if (length) {
+                var index = baseSortedIndex(array, value, true) - 1;
+                if (eq2(array[index], value)) {
+                  return index;
+                }
+              }
+              return -1;
+            }
+            function sortedUniq(array) {
+              return array && array.length ? baseSortedUniq(array) : [];
+            }
+            function sortedUniqBy(array, iteratee2) {
+              return array && array.length ? baseSortedUniq(array, getIteratee(iteratee2, 2)) : [];
+            }
+            function tail(array) {
+              var length = array == null ? 0 : array.length;
+              return length ? baseSlice2(array, 1, length) : [];
+            }
+            function take2(array, n, guard) {
+              if (!(array && array.length)) {
+                return [];
+              }
+              n = guard || n === undefined$1 ? 1 : toInteger2(n);
+              return baseSlice2(array, 0, n < 0 ? 0 : n);
+            }
+            function takeRight(array, n, guard) {
+              var length = array == null ? 0 : array.length;
+              if (!length) {
+                return [];
+              }
+              n = guard || n === undefined$1 ? 1 : toInteger2(n);
+              n = length - n;
+              return baseSlice2(array, n < 0 ? 0 : n, length);
+            }
+            function takeRightWhile(array, predicate) {
+              return array && array.length ? baseWhile(array, getIteratee(predicate, 3), false, true) : [];
+            }
+            function takeWhile(array, predicate) {
+              return array && array.length ? baseWhile(array, getIteratee(predicate, 3)) : [];
+            }
+            var union = baseRest2(function(arrays) {
+              return baseUniq2(baseFlatten(arrays, 1, isArrayLikeObject, true));
+            });
+            var unionBy = baseRest2(function(arrays) {
+              var iteratee2 = last2(arrays);
+              if (isArrayLikeObject(iteratee2)) {
+                iteratee2 = undefined$1;
+              }
+              return baseUniq2(baseFlatten(arrays, 1, isArrayLikeObject, true), getIteratee(iteratee2, 2));
+            });
+            var unionWith = baseRest2(function(arrays) {
+              var comparator = last2(arrays);
+              comparator = typeof comparator == "function" ? comparator : undefined$1;
+              return baseUniq2(baseFlatten(arrays, 1, isArrayLikeObject, true), undefined$1, comparator);
+            });
+            function uniq2(array) {
+              return array && array.length ? baseUniq2(array) : [];
+            }
+            function uniqBy(array, iteratee2) {
+              return array && array.length ? baseUniq2(array, getIteratee(iteratee2, 2)) : [];
+            }
+            function uniqWith(array, comparator) {
+              comparator = typeof comparator == "function" ? comparator : undefined$1;
+              return array && array.length ? baseUniq2(array, undefined$1, comparator) : [];
+            }
+            function unzip(array) {
+              if (!(array && array.length)) {
+                return [];
+              }
+              var length = 0;
+              array = arrayFilter2(array, function(group) {
+                if (isArrayLikeObject(group)) {
+                  length = nativeMax2(group.length, length);
+                  return true;
+                }
+              });
+              return baseTimes2(length, function(index) {
+                return arrayMap2(array, baseProperty2(index));
+              });
+            }
+            function unzipWith(array, iteratee2) {
+              if (!(array && array.length)) {
+                return [];
+              }
+              var result2 = unzip(array);
+              if (iteratee2 == null) {
+                return result2;
+              }
+              return arrayMap2(result2, function(group) {
+                return apply2(iteratee2, undefined$1, group);
+              });
+            }
+            var without = baseRest2(function(array, values2) {
+              return isArrayLikeObject(array) ? baseDifference(array, values2) : [];
+            });
+            var xor = baseRest2(function(arrays) {
+              return baseXor(arrayFilter2(arrays, isArrayLikeObject));
+            });
+            var xorBy = baseRest2(function(arrays) {
+              var iteratee2 = last2(arrays);
+              if (isArrayLikeObject(iteratee2)) {
+                iteratee2 = undefined$1;
+              }
+              return baseXor(arrayFilter2(arrays, isArrayLikeObject), getIteratee(iteratee2, 2));
+            });
+            var xorWith = baseRest2(function(arrays) {
+              var comparator = last2(arrays);
+              comparator = typeof comparator == "function" ? comparator : undefined$1;
+              return baseXor(arrayFilter2(arrays, isArrayLikeObject), undefined$1, comparator);
+            });
+            var zip = baseRest2(unzip);
+            function zipObject(props, values2) {
+              return baseZipObject(props || [], values2 || [], assignValue);
+            }
+            function zipObjectDeep(props, values2) {
+              return baseZipObject(props || [], values2 || [], baseSet);
+            }
+            var zipWith = baseRest2(function(arrays) {
+              var length = arrays.length, iteratee2 = length > 1 ? arrays[length - 1] : undefined$1;
+              iteratee2 = typeof iteratee2 == "function" ? (arrays.pop(), iteratee2) : undefined$1;
+              return unzipWith(arrays, iteratee2);
+            });
+            function chain(value) {
+              var result2 = lodash2(value);
+              result2.__chain__ = true;
+              return result2;
+            }
+            function tap(value, interceptor) {
+              interceptor(value);
+              return value;
+            }
+            function thru(value, interceptor) {
+              return interceptor(value);
+            }
+            var wrapperAt = flatRest(function(paths) {
+              var length = paths.length, start = length ? paths[0] : 0, value = this.__wrapped__, interceptor = function(object) {
+                return baseAt(object, paths);
+              };
+              if (length > 1 || this.__actions__.length || !(value instanceof LazyWrapper) || !isIndex2(start)) {
+                return this.thru(interceptor);
+              }
+              value = value.slice(start, +start + (length ? 1 : 0));
+              value.__actions__.push({
+                "func": thru,
+                "args": [interceptor],
+                "thisArg": undefined$1
+              });
+              return new LodashWrapper(value, this.__chain__).thru(function(array) {
+                if (length && !array.length) {
+                  array.push(undefined$1);
+                }
+                return array;
+              });
+            });
+            function wrapperChain() {
+              return chain(this);
+            }
+            function wrapperCommit() {
+              return new LodashWrapper(this.value(), this.__chain__);
+            }
+            function wrapperNext() {
+              if (this.__values__ === undefined$1) {
+                this.__values__ = toArray2(this.value());
+              }
+              var done = this.__index__ >= this.__values__.length, value = done ? undefined$1 : this.__values__[this.__index__++];
+              return { "done": done, "value": value };
+            }
+            function wrapperToIterator() {
+              return this;
+            }
+            function wrapperPlant(value) {
+              var result2, parent3 = this;
+              while (parent3 instanceof baseLodash) {
+                var clone2 = wrapperClone(parent3);
+                clone2.__index__ = 0;
+                clone2.__values__ = undefined$1;
+                if (result2) {
+                  previous.__wrapped__ = clone2;
+                } else {
+                  result2 = clone2;
+                }
+                var previous = clone2;
+                parent3 = parent3.__wrapped__;
+              }
+              previous.__wrapped__ = value;
+              return result2;
+            }
+            function wrapperReverse() {
+              var value = this.__wrapped__;
+              if (value instanceof LazyWrapper) {
+                var wrapped = value;
+                if (this.__actions__.length) {
+                  wrapped = new LazyWrapper(this);
+                }
+                wrapped = wrapped.reverse();
+                wrapped.__actions__.push({
+                  "func": thru,
+                  "args": [reverse],
+                  "thisArg": undefined$1
+                });
+                return new LodashWrapper(wrapped, this.__chain__);
+              }
+              return this.thru(reverse);
+            }
+            function wrapperValue() {
+              return baseWrapperValue(this.__wrapped__, this.__actions__);
+            }
+            var countBy = createAggregator(function(result2, value, key) {
+              if (hasOwnProperty2.call(result2, key)) {
+                ++result2[key];
+              } else {
+                baseAssignValue(result2, key, 1);
+              }
+            });
+            function every(collection, predicate, guard) {
+              var func = isArray2(collection) ? arrayEvery : baseEvery;
+              if (guard && isIterateeCall(collection, predicate, guard)) {
+                predicate = undefined$1;
+              }
+              return func(collection, getIteratee(predicate, 3));
+            }
+            function filter(collection, predicate) {
+              var func = isArray2(collection) ? arrayFilter2 : baseFilter;
+              return func(collection, getIteratee(predicate, 3));
+            }
+            var find = createFind(findIndex);
+            var findLast = createFind(findLastIndex);
+            function flatMap(collection, iteratee2) {
+              return baseFlatten(map2(collection, iteratee2), 1);
+            }
+            function flatMapDeep(collection, iteratee2) {
+              return baseFlatten(map2(collection, iteratee2), INFINITY2);
+            }
+            function flatMapDepth(collection, iteratee2, depth) {
+              depth = depth === undefined$1 ? 1 : toInteger2(depth);
+              return baseFlatten(map2(collection, iteratee2), depth);
+            }
+            function forEach(collection, iteratee2) {
+              var func = isArray2(collection) ? arrayEach : baseEach2;
+              return func(collection, getIteratee(iteratee2, 3));
+            }
+            function forEachRight(collection, iteratee2) {
+              var func = isArray2(collection) ? arrayEachRight : baseEachRight;
+              return func(collection, getIteratee(iteratee2, 3));
+            }
+            var groupBy = createAggregator(function(result2, value, key) {
+              if (hasOwnProperty2.call(result2, key)) {
+                result2[key].push(value);
+              } else {
+                baseAssignValue(result2, key, [value]);
+              }
+            });
+            function includes(collection, value, fromIndex, guard) {
+              collection = isArrayLike2(collection) ? collection : values(collection);
+              fromIndex = fromIndex && !guard ? toInteger2(fromIndex) : 0;
+              var length = collection.length;
+              if (fromIndex < 0) {
+                fromIndex = nativeMax2(length + fromIndex, 0);
+              }
+              return isString2(collection) ? fromIndex <= length && collection.indexOf(value, fromIndex) > -1 : !!length && baseIndexOf2(collection, value, fromIndex) > -1;
+            }
+            var invokeMap = baseRest2(function(collection, path, args) {
+              var index = -1, isFunc = typeof path == "function", result2 = isArrayLike2(collection) ? Array2(collection.length) : [];
+              baseEach2(collection, function(value) {
+                result2[++index] = isFunc ? apply2(path, value, args) : baseInvoke2(value, path, args);
+              });
+              return result2;
+            });
+            var keyBy = createAggregator(function(result2, value, key) {
+              baseAssignValue(result2, key, value);
+            });
+            function map2(collection, iteratee2) {
+              var func = isArray2(collection) ? arrayMap2 : baseMap2;
+              return func(collection, getIteratee(iteratee2, 3));
+            }
+            function orderBy(collection, iteratees, orders, guard) {
+              if (collection == null) {
+                return [];
+              }
+              if (!isArray2(iteratees)) {
+                iteratees = iteratees == null ? [] : [iteratees];
+              }
+              orders = guard ? undefined$1 : orders;
+              if (!isArray2(orders)) {
+                orders = orders == null ? [] : [orders];
+              }
+              return baseOrderBy(collection, iteratees, orders);
+            }
+            var partition = createAggregator(function(result2, value, key) {
+              result2[key ? 0 : 1].push(value);
+            }, function() {
+              return [[], []];
+            });
+            function reduce(collection, iteratee2, accumulator) {
+              var func = isArray2(collection) ? arrayReduce : baseReduce, initAccum = arguments.length < 3;
+              return func(collection, getIteratee(iteratee2, 4), accumulator, initAccum, baseEach2);
+            }
+            function reduceRight(collection, iteratee2, accumulator) {
+              var func = isArray2(collection) ? arrayReduceRight : baseReduce, initAccum = arguments.length < 3;
+              return func(collection, getIteratee(iteratee2, 4), accumulator, initAccum, baseEachRight);
+            }
+            function reject(collection, predicate) {
+              var func = isArray2(collection) ? arrayFilter2 : baseFilter;
+              return func(collection, negate(getIteratee(predicate, 3)));
+            }
+            function sample(collection) {
+              var func = isArray2(collection) ? arraySample : baseSample;
+              return func(collection);
+            }
+            function sampleSize(collection, n, guard) {
+              if (guard ? isIterateeCall(collection, n, guard) : n === undefined$1) {
+                n = 1;
+              } else {
+                n = toInteger2(n);
+              }
+              var func = isArray2(collection) ? arraySampleSize : baseSampleSize;
+              return func(collection, n);
+            }
+            function shuffle(collection) {
+              var func = isArray2(collection) ? arrayShuffle : baseShuffle;
+              return func(collection);
+            }
+            function size(collection) {
+              if (collection == null) {
+                return 0;
+              }
+              if (isArrayLike2(collection)) {
+                return isString2(collection) ? stringSize(collection) : collection.length;
+              }
+              var tag = getTag2(collection);
+              if (tag == mapTag2 || tag == setTag2) {
+                return collection.size;
+              }
+              return baseKeys2(collection).length;
+            }
+            function some(collection, predicate, guard) {
+              var func = isArray2(collection) ? arraySome2 : baseSome;
+              if (guard && isIterateeCall(collection, predicate, guard)) {
+                predicate = undefined$1;
+              }
+              return func(collection, getIteratee(predicate, 3));
+            }
+            var sortBy = baseRest2(function(collection, iteratees) {
+              if (collection == null) {
+                return [];
+              }
+              var length = iteratees.length;
+              if (length > 1 && isIterateeCall(collection, iteratees[0], iteratees[1])) {
+                iteratees = [];
+              } else if (length > 2 && isIterateeCall(iteratees[0], iteratees[1], iteratees[2])) {
+                iteratees = [iteratees[0]];
+              }
+              return baseOrderBy(collection, baseFlatten(iteratees, 1), []);
+            });
+            var now = ctxNow || function() {
+              return root2.Date.now();
+            };
+            function after(n, func) {
+              if (typeof func != "function") {
+                throw new TypeError2(FUNC_ERROR_TEXT2);
+              }
+              n = toInteger2(n);
+              return function() {
+                if (--n < 1) {
+                  return func.apply(this, arguments);
+                }
+              };
+            }
+            function ary(func, n, guard) {
+              n = guard ? undefined$1 : n;
+              n = func && n == null ? func.length : n;
+              return createWrap(func, WRAP_ARY_FLAG, undefined$1, undefined$1, undefined$1, undefined$1, n);
+            }
+            function before(n, func) {
+              var result2;
+              if (typeof func != "function") {
+                throw new TypeError2(FUNC_ERROR_TEXT2);
+              }
+              n = toInteger2(n);
+              return function() {
+                if (--n > 0) {
+                  result2 = func.apply(this, arguments);
+                }
+                if (n <= 1) {
+                  func = undefined$1;
+                }
+                return result2;
+              };
+            }
+            var bind = baseRest2(function(func, thisArg, partials) {
+              var bitmask = WRAP_BIND_FLAG;
+              if (partials.length) {
+                var holders = replaceHolders(partials, getHolder(bind));
+                bitmask |= WRAP_PARTIAL_FLAG;
+              }
+              return createWrap(func, bitmask, thisArg, partials, holders);
+            });
+            var bindKey = baseRest2(function(object, key, partials) {
+              var bitmask = WRAP_BIND_FLAG | WRAP_BIND_KEY_FLAG;
+              if (partials.length) {
+                var holders = replaceHolders(partials, getHolder(bindKey));
+                bitmask |= WRAP_PARTIAL_FLAG;
+              }
+              return createWrap(key, bitmask, object, partials, holders);
+            });
+            function curry(func, arity, guard) {
+              arity = guard ? undefined$1 : arity;
+              var result2 = createWrap(func, WRAP_CURRY_FLAG, undefined$1, undefined$1, undefined$1, undefined$1, undefined$1, arity);
+              result2.placeholder = curry.placeholder;
+              return result2;
+            }
+            function curryRight(func, arity, guard) {
+              arity = guard ? undefined$1 : arity;
+              var result2 = createWrap(func, WRAP_CURRY_RIGHT_FLAG, undefined$1, undefined$1, undefined$1, undefined$1, undefined$1, arity);
+              result2.placeholder = curryRight.placeholder;
+              return result2;
+            }
+            function debounce2(func, wait, options) {
+              var lastArgs, lastThis, maxWait, result2, timerId, lastCallTime, lastInvokeTime = 0, leading = false, maxing = false, trailing = true;
+              if (typeof func != "function") {
+                throw new TypeError2(FUNC_ERROR_TEXT2);
+              }
+              wait = toNumber2(wait) || 0;
+              if (isObject2(options)) {
+                leading = !!options.leading;
+                maxing = "maxWait" in options;
+                maxWait = maxing ? nativeMax2(toNumber2(options.maxWait) || 0, wait) : maxWait;
+                trailing = "trailing" in options ? !!options.trailing : trailing;
+              }
+              function invokeFunc(time) {
+                var args = lastArgs, thisArg = lastThis;
+                lastArgs = lastThis = undefined$1;
+                lastInvokeTime = time;
+                result2 = func.apply(thisArg, args);
+                return result2;
+              }
+              function leadingEdge(time) {
+                lastInvokeTime = time;
+                timerId = setTimeout2(timerExpired, wait);
+                return leading ? invokeFunc(time) : result2;
+              }
+              function remainingWait(time) {
+                var timeSinceLastCall = time - lastCallTime, timeSinceLastInvoke = time - lastInvokeTime, timeWaiting = wait - timeSinceLastCall;
+                return maxing ? nativeMin2(timeWaiting, maxWait - timeSinceLastInvoke) : timeWaiting;
+              }
+              function shouldInvoke(time) {
+                var timeSinceLastCall = time - lastCallTime, timeSinceLastInvoke = time - lastInvokeTime;
+                return lastCallTime === undefined$1 || timeSinceLastCall >= wait || timeSinceLastCall < 0 || maxing && timeSinceLastInvoke >= maxWait;
+              }
+              function timerExpired() {
+                var time = now();
+                if (shouldInvoke(time)) {
+                  return trailingEdge(time);
+                }
+                timerId = setTimeout2(timerExpired, remainingWait(time));
+              }
+              function trailingEdge(time) {
+                timerId = undefined$1;
+                if (trailing && lastArgs) {
+                  return invokeFunc(time);
+                }
+                lastArgs = lastThis = undefined$1;
+                return result2;
+              }
+              function cancel() {
+                if (timerId !== undefined$1) {
+                  clearTimeout2(timerId);
+                }
+                lastInvokeTime = 0;
+                lastArgs = lastCallTime = lastThis = timerId = undefined$1;
+              }
+              function flush() {
+                return timerId === undefined$1 ? result2 : trailingEdge(now());
+              }
+              function debounced() {
+                var time = now(), isInvoking = shouldInvoke(time);
+                lastArgs = arguments;
+                lastThis = this;
+                lastCallTime = time;
+                if (isInvoking) {
+                  if (timerId === undefined$1) {
+                    return leadingEdge(lastCallTime);
+                  }
+                  if (maxing) {
+                    clearTimeout2(timerId);
+                    timerId = setTimeout2(timerExpired, wait);
+                    return invokeFunc(lastCallTime);
+                  }
+                }
+                if (timerId === undefined$1) {
+                  timerId = setTimeout2(timerExpired, wait);
+                }
+                return result2;
+              }
+              debounced.cancel = cancel;
+              debounced.flush = flush;
+              return debounced;
+            }
+            var defer = baseRest2(function(func, args) {
+              return baseDelay(func, 1, args);
+            });
+            var delay2 = baseRest2(function(func, wait, args) {
+              return baseDelay(func, toNumber2(wait) || 0, args);
+            });
+            function flip(func) {
+              return createWrap(func, WRAP_FLIP_FLAG);
+            }
+            function memoize2(func, resolver) {
+              if (typeof func != "function" || resolver != null && typeof resolver != "function") {
+                throw new TypeError2(FUNC_ERROR_TEXT2);
+              }
+              var memoized = function() {
+                var args = arguments, key = resolver ? resolver.apply(this, args) : args[0], cache = memoized.cache;
+                if (cache.has(key)) {
+                  return cache.get(key);
+                }
+                var result2 = func.apply(this, args);
+                memoized.cache = cache.set(key, result2) || cache;
+                return result2;
+              };
+              memoized.cache = new (memoize2.Cache || MapCache2)();
+              return memoized;
+            }
+            memoize2.Cache = MapCache2;
+            function negate(predicate) {
+              if (typeof predicate != "function") {
+                throw new TypeError2(FUNC_ERROR_TEXT2);
+              }
+              return function() {
+                var args = arguments;
+                switch (args.length) {
+                  case 0:
+                    return !predicate.call(this);
+                  case 1:
+                    return !predicate.call(this, args[0]);
+                  case 2:
+                    return !predicate.call(this, args[0], args[1]);
+                  case 3:
+                    return !predicate.call(this, args[0], args[1], args[2]);
+                }
+                return !predicate.apply(this, args);
+              };
+            }
+            function once(func) {
+              return before(2, func);
+            }
+            var overArgs = castRest(function(func, transforms) {
+              transforms = transforms.length == 1 && isArray2(transforms[0]) ? arrayMap2(transforms[0], baseUnary2(getIteratee())) : arrayMap2(baseFlatten(transforms, 1), baseUnary2(getIteratee()));
+              var funcsLength = transforms.length;
+              return baseRest2(function(args) {
+                var index = -1, length = nativeMin2(args.length, funcsLength);
+                while (++index < length) {
+                  args[index] = transforms[index].call(this, args[index]);
+                }
+                return apply2(func, this, args);
+              });
+            });
+            var partial = baseRest2(function(func, partials) {
+              var holders = replaceHolders(partials, getHolder(partial));
+              return createWrap(func, WRAP_PARTIAL_FLAG, undefined$1, partials, holders);
+            });
+            var partialRight = baseRest2(function(func, partials) {
+              var holders = replaceHolders(partials, getHolder(partialRight));
+              return createWrap(func, WRAP_PARTIAL_RIGHT_FLAG, undefined$1, partials, holders);
+            });
+            var rearg = flatRest(function(func, indexes) {
+              return createWrap(func, WRAP_REARG_FLAG, undefined$1, undefined$1, undefined$1, indexes);
+            });
+            function rest(func, start) {
+              if (typeof func != "function") {
+                throw new TypeError2(FUNC_ERROR_TEXT2);
+              }
+              start = start === undefined$1 ? start : toInteger2(start);
+              return baseRest2(func, start);
+            }
+            function spread(func, start) {
+              if (typeof func != "function") {
+                throw new TypeError2(FUNC_ERROR_TEXT2);
+              }
+              start = start == null ? 0 : nativeMax2(toInteger2(start), 0);
+              return baseRest2(function(args) {
+                var array = args[start], otherArgs = castSlice(args, 0, start);
+                if (array) {
+                  arrayPush2(otherArgs, array);
+                }
+                return apply2(func, this, otherArgs);
+              });
+            }
+            function throttle(func, wait, options) {
+              var leading = true, trailing = true;
+              if (typeof func != "function") {
+                throw new TypeError2(FUNC_ERROR_TEXT2);
+              }
+              if (isObject2(options)) {
+                leading = "leading" in options ? !!options.leading : leading;
+                trailing = "trailing" in options ? !!options.trailing : trailing;
+              }
+              return debounce2(func, wait, {
+                "leading": leading,
+                "maxWait": wait,
+                "trailing": trailing
+              });
+            }
+            function unary(func) {
+              return ary(func, 1);
+            }
+            function wrap(value, wrapper) {
+              return partial(castFunction(wrapper), value);
+            }
+            function castArray() {
+              if (!arguments.length) {
+                return [];
+              }
+              var value = arguments[0];
+              return isArray2(value) ? value : [value];
+            }
+            function clone(value) {
+              return baseClone(value, CLONE_SYMBOLS_FLAG);
+            }
+            function cloneWith(value, customizer) {
+              customizer = typeof customizer == "function" ? customizer : undefined$1;
+              return baseClone(value, CLONE_SYMBOLS_FLAG, customizer);
+            }
+            function cloneDeep(value) {
+              return baseClone(value, CLONE_DEEP_FLAG | CLONE_SYMBOLS_FLAG);
+            }
+            function cloneDeepWith(value, customizer) {
+              customizer = typeof customizer == "function" ? customizer : undefined$1;
+              return baseClone(value, CLONE_DEEP_FLAG | CLONE_SYMBOLS_FLAG, customizer);
+            }
+            function conformsTo(object, source) {
+              return source == null || baseConformsTo(object, source, keys2(source));
+            }
+            function eq2(value, other) {
+              return value === other || value !== value && other !== other;
+            }
+            var gt = createRelationalOperation(baseGt);
+            var gte = createRelationalOperation(function(value, other) {
+              return value >= other;
+            });
+            var isArguments2 = baseIsArguments2(/* @__PURE__ */ (function() {
+              return arguments;
+            })()) ? baseIsArguments2 : function(value) {
+              return isObjectLike2(value) && hasOwnProperty2.call(value, "callee") && !propertyIsEnumerable2.call(value, "callee");
+            };
+            var isArray2 = Array2.isArray;
+            var isArrayBuffer = nodeIsArrayBuffer ? baseUnary2(nodeIsArrayBuffer) : baseIsArrayBuffer;
+            function isArrayLike2(value) {
+              return value != null && isLength2(value.length) && !isFunction2(value);
+            }
+            function isArrayLikeObject(value) {
+              return isObjectLike2(value) && isArrayLike2(value);
+            }
+            function isBoolean2(value) {
+              return value === true || value === false || isObjectLike2(value) && baseGetTag2(value) == boolTag2;
+            }
+            var isBuffer2 = nativeIsBuffer2 || stubFalse2;
+            var isDate = nodeIsDate ? baseUnary2(nodeIsDate) : baseIsDate;
+            function isElement(value) {
+              return isObjectLike2(value) && value.nodeType === 1 && !isPlainObject2(value);
+            }
+            function isEmpty(value) {
+              if (value == null) {
+                return true;
+              }
+              if (isArrayLike2(value) && (isArray2(value) || typeof value == "string" || typeof value.splice == "function" || isBuffer2(value) || isTypedArray2(value) || isArguments2(value))) {
+                return !value.length;
+              }
+              var tag = getTag2(value);
+              if (tag == mapTag2 || tag == setTag2) {
+                return !value.size;
+              }
+              if (isPrototype2(value)) {
+                return !baseKeys2(value).length;
+              }
+              for (var key in value) {
+                if (hasOwnProperty2.call(value, key)) {
+                  return false;
+                }
+              }
+              return true;
+            }
+            function isEqual(value, other) {
+              return baseIsEqual2(value, other);
+            }
+            function isEqualWith(value, other, customizer) {
+              customizer = typeof customizer == "function" ? customizer : undefined$1;
+              var result2 = customizer ? customizer(value, other) : undefined$1;
+              return result2 === undefined$1 ? baseIsEqual2(value, other, undefined$1, customizer) : !!result2;
+            }
+            function isError(value) {
+              if (!isObjectLike2(value)) {
+                return false;
+              }
+              var tag = baseGetTag2(value);
+              return tag == errorTag2 || tag == domExcTag || typeof value.message == "string" && typeof value.name == "string" && !isPlainObject2(value);
+            }
+            function isFinite2(value) {
+              return typeof value == "number" && nativeIsFinite2(value);
+            }
+            function isFunction2(value) {
+              if (!isObject2(value)) {
+                return false;
+              }
+              var tag = baseGetTag2(value);
+              return tag == funcTag2 || tag == genTag2 || tag == asyncTag2 || tag == proxyTag2;
+            }
+            function isInteger(value) {
+              return typeof value == "number" && value == toInteger2(value);
+            }
+            function isLength2(value) {
+              return typeof value == "number" && value > -1 && value % 1 == 0 && value <= MAX_SAFE_INTEGER2;
+            }
+            function isObject2(value) {
+              var type = typeof value;
+              return value != null && (type == "object" || type == "function");
+            }
+            function isObjectLike2(value) {
+              return value != null && typeof value == "object";
+            }
+            var isMap = nodeIsMap ? baseUnary2(nodeIsMap) : baseIsMap;
+            function isMatch(object, source) {
+              return object === source || baseIsMatch2(object, source, getMatchData2(source));
+            }
+            function isMatchWith(object, source, customizer) {
+              customizer = typeof customizer == "function" ? customizer : undefined$1;
+              return baseIsMatch2(object, source, getMatchData2(source), customizer);
+            }
+            function isNaN2(value) {
+              return isNumber2(value) && value != +value;
+            }
+            function isNative(value) {
+              if (isMaskable(value)) {
+                throw new Error2(CORE_ERROR_TEXT);
+              }
+              return baseIsNative2(value);
+            }
+            function isNull(value) {
+              return value === null;
+            }
+            function isNil2(value) {
+              return value == null;
+            }
+            function isNumber2(value) {
+              return typeof value == "number" || isObjectLike2(value) && baseGetTag2(value) == numberTag2;
+            }
+            function isPlainObject2(value) {
+              if (!isObjectLike2(value) || baseGetTag2(value) != objectTag2) {
+                return false;
+              }
+              var proto = getPrototype2(value);
+              if (proto === null) {
+                return true;
+              }
+              var Ctor = hasOwnProperty2.call(proto, "constructor") && proto.constructor;
+              return typeof Ctor == "function" && Ctor instanceof Ctor && funcToString2.call(Ctor) == objectCtorString2;
+            }
+            var isRegExp = nodeIsRegExp ? baseUnary2(nodeIsRegExp) : baseIsRegExp;
+            function isSafeInteger(value) {
+              return isInteger(value) && value >= -MAX_SAFE_INTEGER2 && value <= MAX_SAFE_INTEGER2;
+            }
+            var isSet = nodeIsSet ? baseUnary2(nodeIsSet) : baseIsSet;
+            function isString2(value) {
+              return typeof value == "string" || !isArray2(value) && isObjectLike2(value) && baseGetTag2(value) == stringTag2;
+            }
+            function isSymbol2(value) {
+              return typeof value == "symbol" || isObjectLike2(value) && baseGetTag2(value) == symbolTag2;
+            }
+            var isTypedArray2 = nodeIsTypedArray2 ? baseUnary2(nodeIsTypedArray2) : baseIsTypedArray2;
+            function isUndefined2(value) {
+              return value === undefined$1;
+            }
+            function isWeakMap(value) {
+              return isObjectLike2(value) && getTag2(value) == weakMapTag2;
+            }
+            function isWeakSet(value) {
+              return isObjectLike2(value) && baseGetTag2(value) == weakSetTag;
+            }
+            var lt = createRelationalOperation(baseLt);
+            var lte = createRelationalOperation(function(value, other) {
+              return value <= other;
+            });
+            function toArray2(value) {
+              if (!value) {
+                return [];
+              }
+              if (isArrayLike2(value)) {
+                return isString2(value) ? stringToArray(value) : copyArray(value);
+              }
+              if (symIterator && value[symIterator]) {
+                return iteratorToArray(value[symIterator]());
+              }
+              var tag = getTag2(value), func = tag == mapTag2 ? mapToArray2 : tag == setTag2 ? setToArray2 : values;
+              return func(value);
+            }
+            function toFinite2(value) {
+              if (!value) {
+                return value === 0 ? value : 0;
+              }
+              value = toNumber2(value);
+              if (value === INFINITY2 || value === -INFINITY2) {
+                var sign = value < 0 ? -1 : 1;
+                return sign * MAX_INTEGER2;
+              }
+              return value === value ? value : 0;
+            }
+            function toInteger2(value) {
+              var result2 = toFinite2(value), remainder = result2 % 1;
+              return result2 === result2 ? remainder ? result2 - remainder : result2 : 0;
+            }
+            function toLength(value) {
+              return value ? baseClamp2(toInteger2(value), 0, MAX_ARRAY_LENGTH) : 0;
+            }
+            function toNumber2(value) {
+              if (typeof value == "number") {
+                return value;
+              }
+              if (isSymbol2(value)) {
+                return NAN2;
+              }
+              if (isObject2(value)) {
+                var other = typeof value.valueOf == "function" ? value.valueOf() : value;
+                value = isObject2(other) ? other + "" : other;
+              }
+              if (typeof value != "string") {
+                return value === 0 ? value : +value;
+              }
+              value = baseTrim2(value);
+              var isBinary = reIsBinary2.test(value);
+              return isBinary || reIsOctal2.test(value) ? freeParseInt2(value.slice(2), isBinary ? 2 : 8) : reIsBadHex2.test(value) ? NAN2 : +value;
+            }
+            function toPlainObject(value) {
+              return copyObject(value, keysIn(value));
+            }
+            function toSafeInteger(value) {
+              return value ? baseClamp2(toInteger2(value), -MAX_SAFE_INTEGER2, MAX_SAFE_INTEGER2) : value === 0 ? value : 0;
+            }
+            function toString2(value) {
+              return value == null ? "" : baseToString2(value);
+            }
+            var assign = createAssigner(function(object, source) {
+              if (isPrototype2(source) || isArrayLike2(source)) {
+                copyObject(source, keys2(source), object);
+                return;
+              }
+              for (var key in source) {
+                if (hasOwnProperty2.call(source, key)) {
+                  assignValue(object, key, source[key]);
+                }
+              }
+            });
+            var assignIn = createAssigner(function(object, source) {
+              copyObject(source, keysIn(source), object);
+            });
+            var assignInWith = createAssigner(function(object, source, srcIndex, customizer) {
+              copyObject(source, keysIn(source), object, customizer);
+            });
+            var assignWith = createAssigner(function(object, source, srcIndex, customizer) {
+              copyObject(source, keys2(source), object, customizer);
+            });
+            var at = flatRest(baseAt);
+            function create(prototype, properties) {
+              var result2 = baseCreate(prototype);
+              return properties == null ? result2 : baseAssign(result2, properties);
+            }
+            var defaults = baseRest2(function(object, sources) {
+              object = Object2(object);
+              var index = -1;
+              var length = sources.length;
+              var guard = length > 2 ? sources[2] : undefined$1;
+              if (guard && isIterateeCall(sources[0], sources[1], guard)) {
+                length = 1;
+              }
+              while (++index < length) {
+                var source = sources[index];
+                var props = keysIn(source);
+                var propsIndex = -1;
+                var propsLength = props.length;
+                while (++propsIndex < propsLength) {
+                  var key = props[propsIndex];
+                  var value = object[key];
+                  if (value === undefined$1 || eq2(value, objectProto2[key]) && !hasOwnProperty2.call(object, key)) {
+                    object[key] = source[key];
+                  }
+                }
+              }
+              return object;
+            });
+            var defaultsDeep = baseRest2(function(args) {
+              args.push(undefined$1, customDefaultsMerge);
+              return apply2(mergeWith, undefined$1, args);
+            });
+            function findKey(object, predicate) {
+              return baseFindKey(object, getIteratee(predicate, 3), baseForOwn2);
+            }
+            function findLastKey(object, predicate) {
+              return baseFindKey(object, getIteratee(predicate, 3), baseForOwnRight);
+            }
+            function forIn(object, iteratee2) {
+              return object == null ? object : baseFor2(object, getIteratee(iteratee2, 3), keysIn);
+            }
+            function forInRight(object, iteratee2) {
+              return object == null ? object : baseForRight(object, getIteratee(iteratee2, 3), keysIn);
+            }
+            function forOwn(object, iteratee2) {
+              return object && baseForOwn2(object, getIteratee(iteratee2, 3));
+            }
+            function forOwnRight(object, iteratee2) {
+              return object && baseForOwnRight(object, getIteratee(iteratee2, 3));
+            }
+            function functions(object) {
+              return object == null ? [] : baseFunctions(object, keys2(object));
+            }
+            function functionsIn(object) {
+              return object == null ? [] : baseFunctions(object, keysIn(object));
+            }
+            function get2(object, path, defaultValue) {
+              var result2 = object == null ? undefined$1 : baseGet2(object, path);
+              return result2 === undefined$1 ? defaultValue : result2;
+            }
+            function has(object, path) {
+              return object != null && hasPath2(object, path, baseHas);
+            }
+            function hasIn2(object, path) {
+              return object != null && hasPath2(object, path, baseHasIn2);
+            }
+            var invert = createInverter(function(result2, value, key) {
+              if (value != null && typeof value.toString != "function") {
+                value = nativeObjectToString2.call(value);
+              }
+              result2[value] = key;
+            }, constant2(identity2));
+            var invertBy = createInverter(function(result2, value, key) {
+              if (value != null && typeof value.toString != "function") {
+                value = nativeObjectToString2.call(value);
+              }
+              if (hasOwnProperty2.call(result2, value)) {
+                result2[value].push(key);
+              } else {
+                result2[value] = [key];
+              }
+            }, getIteratee);
+            var invoke2 = baseRest2(baseInvoke2);
+            function keys2(object) {
+              return isArrayLike2(object) ? arrayLikeKeys2(object) : baseKeys2(object);
+            }
+            function keysIn(object) {
+              return isArrayLike2(object) ? arrayLikeKeys2(object, true) : baseKeysIn(object);
+            }
+            function mapKeys(object, iteratee2) {
+              var result2 = {};
+              iteratee2 = getIteratee(iteratee2, 3);
+              baseForOwn2(object, function(value, key, object2) {
+                baseAssignValue(result2, iteratee2(value, key, object2), value);
+              });
+              return result2;
+            }
+            function mapValues(object, iteratee2) {
+              var result2 = {};
+              iteratee2 = getIteratee(iteratee2, 3);
+              baseForOwn2(object, function(value, key, object2) {
+                baseAssignValue(result2, key, iteratee2(value, key, object2));
+              });
+              return result2;
+            }
+            var merge = createAssigner(function(object, source, srcIndex) {
+              baseMerge(object, source, srcIndex);
+            });
+            var mergeWith = createAssigner(function(object, source, srcIndex, customizer) {
+              baseMerge(object, source, srcIndex, customizer);
+            });
+            var omit = flatRest(function(object, paths) {
+              var result2 = {};
+              if (object == null) {
+                return result2;
+              }
+              var isDeep = false;
+              paths = arrayMap2(paths, function(path) {
+                path = castPath2(path, object);
+                isDeep || (isDeep = path.length > 1);
+                return path;
+              });
+              copyObject(object, getAllKeysIn(object), result2);
+              if (isDeep) {
+                result2 = baseClone(result2, CLONE_DEEP_FLAG | CLONE_FLAT_FLAG | CLONE_SYMBOLS_FLAG, customOmitClone);
+              }
+              var length = paths.length;
+              while (length--) {
+                baseUnset(result2, paths[length]);
+              }
+              return result2;
+            });
+            function omitBy(object, predicate) {
+              return pickBy(object, negate(getIteratee(predicate)));
+            }
+            var pick = flatRest(function(object, paths) {
+              return object == null ? {} : basePick(object, paths);
+            });
+            function pickBy(object, predicate) {
+              if (object == null) {
+                return {};
+              }
+              var props = arrayMap2(getAllKeysIn(object), function(prop) {
+                return [prop];
+              });
+              predicate = getIteratee(predicate);
+              return basePickBy(object, props, function(value, path) {
+                return predicate(value, path[0]);
+              });
+            }
+            function result(object, path, defaultValue) {
+              path = castPath2(path, object);
+              var index = -1, length = path.length;
+              if (!length) {
+                length = 1;
+                object = undefined$1;
+              }
+              while (++index < length) {
+                var value = object == null ? undefined$1 : object[toKey2(path[index])];
+                if (value === undefined$1) {
+                  index = length;
+                  value = defaultValue;
+                }
+                object = isFunction2(value) ? value.call(object) : value;
+              }
+              return object;
+            }
+            function set(object, path, value) {
+              return object == null ? object : baseSet(object, path, value);
+            }
+            function setWith(object, path, value, customizer) {
+              customizer = typeof customizer == "function" ? customizer : undefined$1;
+              return object == null ? object : baseSet(object, path, value, customizer);
+            }
+            var toPairs = createToPairs(keys2);
+            var toPairsIn = createToPairs(keysIn);
+            function transform(object, iteratee2, accumulator) {
+              var isArr = isArray2(object), isArrLike = isArr || isBuffer2(object) || isTypedArray2(object);
+              iteratee2 = getIteratee(iteratee2, 4);
+              if (accumulator == null) {
+                var Ctor = object && object.constructor;
+                if (isArrLike) {
+                  accumulator = isArr ? new Ctor() : [];
+                } else if (isObject2(object)) {
+                  accumulator = isFunction2(Ctor) ? baseCreate(getPrototype2(object)) : {};
+                } else {
+                  accumulator = {};
+                }
+              }
+              (isArrLike ? arrayEach : baseForOwn2)(object, function(value, index, object2) {
+                return iteratee2(accumulator, value, index, object2);
+              });
+              return accumulator;
+            }
+            function unset(object, path) {
+              return object == null ? true : baseUnset(object, path);
+            }
+            function update(object, path, updater) {
+              return object == null ? object : baseUpdate(object, path, castFunction(updater));
+            }
+            function updateWith(object, path, updater, customizer) {
+              customizer = typeof customizer == "function" ? customizer : undefined$1;
+              return object == null ? object : baseUpdate(object, path, castFunction(updater), customizer);
+            }
+            function values(object) {
+              return object == null ? [] : baseValues(object, keys2(object));
+            }
+            function valuesIn(object) {
+              return object == null ? [] : baseValues(object, keysIn(object));
+            }
+            function clamp2(number, lower, upper) {
+              if (upper === undefined$1) {
+                upper = lower;
+                lower = undefined$1;
+              }
+              if (upper !== undefined$1) {
+                upper = toNumber2(upper);
+                upper = upper === upper ? upper : 0;
+              }
+              if (lower !== undefined$1) {
+                lower = toNumber2(lower);
+                lower = lower === lower ? lower : 0;
+              }
+              return baseClamp2(toNumber2(number), lower, upper);
+            }
+            function inRange(number, start, end) {
+              start = toFinite2(start);
+              if (end === undefined$1) {
+                end = start;
+                start = 0;
+              } else {
+                end = toFinite2(end);
+              }
+              number = toNumber2(number);
+              return baseInRange(number, start, end);
+            }
+            function random(lower, upper, floating) {
+              if (floating && typeof floating != "boolean" && isIterateeCall(lower, upper, floating)) {
+                upper = floating = undefined$1;
+              }
+              if (floating === undefined$1) {
+                if (typeof upper == "boolean") {
+                  floating = upper;
+                  upper = undefined$1;
+                } else if (typeof lower == "boolean") {
+                  floating = lower;
+                  lower = undefined$1;
+                }
+              }
+              if (lower === undefined$1 && upper === undefined$1) {
+                lower = 0;
+                upper = 1;
+              } else {
+                lower = toFinite2(lower);
+                if (upper === undefined$1) {
+                  upper = lower;
+                  lower = 0;
+                } else {
+                  upper = toFinite2(upper);
+                }
+              }
+              if (lower > upper) {
+                var temp = lower;
+                lower = upper;
+                upper = temp;
+              }
+              if (floating || lower % 1 || upper % 1) {
+                var rand = nativeRandom();
+                return nativeMin2(lower + rand * (upper - lower + freeParseFloat("1e-" + ((rand + "").length - 1))), upper);
+              }
+              return baseRandom(lower, upper);
+            }
+            var camelCase = createCompounder(function(result2, word, index) {
+              word = word.toLowerCase();
+              return result2 + (index ? capitalize(word) : word);
+            });
+            function capitalize(string) {
+              return upperFirst(toString2(string).toLowerCase());
+            }
+            function deburr(string) {
+              string = toString2(string);
+              return string && string.replace(reLatin, deburrLetter).replace(reComboMark, "");
+            }
+            function endsWith(string, target, position) {
+              string = toString2(string);
+              target = baseToString2(target);
+              var length = string.length;
+              position = position === undefined$1 ? length : baseClamp2(toInteger2(position), 0, length);
+              var end = position;
+              position -= target.length;
+              return position >= 0 && string.slice(position, end) == target;
+            }
+            function escape2(string) {
+              string = toString2(string);
+              return string && reHasUnescapedHtml.test(string) ? string.replace(reUnescapedHtml, escapeHtmlChar) : string;
+            }
+            function escapeRegExp(string) {
+              string = toString2(string);
+              return string && reHasRegExpChar.test(string) ? string.replace(reRegExpChar2, "\\$&") : string;
+            }
+            var kebabCase = createCompounder(function(result2, word, index) {
+              return result2 + (index ? "-" : "") + word.toLowerCase();
+            });
+            var lowerCase = createCompounder(function(result2, word, index) {
+              return result2 + (index ? " " : "") + word.toLowerCase();
+            });
+            var lowerFirst = createCaseFirst("toLowerCase");
+            function pad(string, length, chars) {
+              string = toString2(string);
+              length = toInteger2(length);
+              var strLength = length ? stringSize(string) : 0;
+              if (!length || strLength >= length) {
+                return string;
+              }
+              var mid = (length - strLength) / 2;
+              return createPadding(nativeFloor(mid), chars) + string + createPadding(nativeCeil(mid), chars);
+            }
+            function padEnd(string, length, chars) {
+              string = toString2(string);
+              length = toInteger2(length);
+              var strLength = length ? stringSize(string) : 0;
+              return length && strLength < length ? string + createPadding(length - strLength, chars) : string;
+            }
+            function padStart(string, length, chars) {
+              string = toString2(string);
+              length = toInteger2(length);
+              var strLength = length ? stringSize(string) : 0;
+              return length && strLength < length ? createPadding(length - strLength, chars) + string : string;
+            }
+            function parseInt2(string, radix, guard) {
+              if (guard || radix == null) {
+                radix = 0;
+              } else if (radix) {
+                radix = +radix;
+              }
+              return nativeParseInt(toString2(string).replace(reTrimStart2, ""), radix || 0);
+            }
+            function repeat(string, n, guard) {
+              if (guard ? isIterateeCall(string, n, guard) : n === undefined$1) {
+                n = 1;
+              } else {
+                n = toInteger2(n);
+              }
+              return baseRepeat(toString2(string), n);
+            }
+            function replace() {
+              var args = arguments, string = toString2(args[0]);
+              return args.length < 3 ? string : string.replace(args[1], args[2]);
+            }
+            var snakeCase = createCompounder(function(result2, word, index) {
+              return result2 + (index ? "_" : "") + word.toLowerCase();
+            });
+            function split(string, separator, limit) {
+              if (limit && typeof limit != "number" && isIterateeCall(string, separator, limit)) {
+                separator = limit = undefined$1;
+              }
+              limit = limit === undefined$1 ? MAX_ARRAY_LENGTH : limit >>> 0;
+              if (!limit) {
+                return [];
+              }
+              string = toString2(string);
+              if (string && (typeof separator == "string" || separator != null && !isRegExp(separator))) {
+                separator = baseToString2(separator);
+                if (!separator && hasUnicode(string)) {
+                  return castSlice(stringToArray(string), 0, limit);
+                }
+              }
+              return string.split(separator, limit);
+            }
+            var startCase = createCompounder(function(result2, word, index) {
+              return result2 + (index ? " " : "") + upperFirst(word);
+            });
+            function startsWith(string, target, position) {
+              string = toString2(string);
+              position = position == null ? 0 : baseClamp2(toInteger2(position), 0, string.length);
+              target = baseToString2(target);
+              return string.slice(position, position + target.length) == target;
+            }
+            function template(string, options, guard) {
+              var settings = lodash2.templateSettings;
+              if (guard && isIterateeCall(string, options, guard)) {
+                options = undefined$1;
+              }
+              string = toString2(string);
+              options = assignWith({}, options, settings, customDefaultsAssignIn);
+              var imports = assignWith({}, options.imports, settings.imports, customDefaultsAssignIn), importsKeys = keys2(imports), importsValues = baseValues(imports, importsKeys);
+              arrayEach(importsKeys, function(key) {
+                if (reForbiddenIdentifierChars.test(key)) {
+                  throw new Error2(INVALID_TEMPL_IMPORTS_ERROR_TEXT);
+                }
+              });
+              var isEscaping, isEvaluating, index = 0, interpolate = options.interpolate || reNoMatch, source = "__p += '";
+              var reDelimiters = RegExp2(
+                (options.escape || reNoMatch).source + "|" + interpolate.source + "|" + (interpolate === reInterpolate ? reEsTemplate : reNoMatch).source + "|" + (options.evaluate || reNoMatch).source + "|$",
+                "g"
+              );
+              var sourceURL = "//# sourceURL=" + (hasOwnProperty2.call(options, "sourceURL") ? (options.sourceURL + "").replace(/\s/g, " ") : "lodash.templateSources[" + ++templateCounter + "]") + "\n";
+              string.replace(reDelimiters, function(match, escapeValue, interpolateValue, esTemplateValue, evaluateValue, offset) {
+                interpolateValue || (interpolateValue = esTemplateValue);
+                source += string.slice(index, offset).replace(reUnescapedString, escapeStringChar);
+                if (escapeValue) {
+                  isEscaping = true;
+                  source += "' +\n__e(" + escapeValue + ") +\n'";
+                }
+                if (evaluateValue) {
+                  isEvaluating = true;
+                  source += "';\n" + evaluateValue + ";\n__p += '";
+                }
+                if (interpolateValue) {
+                  source += "' +\n((__t = (" + interpolateValue + ")) == null ? '' : __t) +\n'";
+                }
+                index = offset + match.length;
+                return match;
+              });
+              source += "';\n";
+              var variable = hasOwnProperty2.call(options, "variable") && options.variable;
+              if (!variable) {
+                source = "with (obj) {\n" + source + "\n}\n";
+              } else if (reForbiddenIdentifierChars.test(variable)) {
+                throw new Error2(INVALID_TEMPL_VAR_ERROR_TEXT);
+              }
+              source = (isEvaluating ? source.replace(reEmptyStringLeading, "") : source).replace(reEmptyStringMiddle, "$1").replace(reEmptyStringTrailing, "$1;");
+              source = "function(" + (variable || "obj") + ") {\n" + (variable ? "" : "obj || (obj = {});\n") + "var __t, __p = ''" + (isEscaping ? ", __e = _.escape" : "") + (isEvaluating ? ", __j = Array.prototype.join;\nfunction print() { __p += __j.call(arguments, '') }\n" : ";\n") + source + "return __p\n}";
+              var result2 = attempt(function() {
+                return Function2(importsKeys, sourceURL + "return " + source).apply(undefined$1, importsValues);
+              });
+              result2.source = source;
+              if (isError(result2)) {
+                throw result2;
+              }
+              return result2;
+            }
+            function toLower(value) {
+              return toString2(value).toLowerCase();
+            }
+            function toUpper(value) {
+              return toString2(value).toUpperCase();
+            }
+            function trim(string, chars, guard) {
+              string = toString2(string);
+              if (string && (guard || chars === undefined$1)) {
+                return baseTrim2(string);
+              }
+              if (!string || !(chars = baseToString2(chars))) {
+                return string;
+              }
+              var strSymbols = stringToArray(string), chrSymbols = stringToArray(chars), start = charsStartIndex(strSymbols, chrSymbols), end = charsEndIndex(strSymbols, chrSymbols) + 1;
+              return castSlice(strSymbols, start, end).join("");
+            }
+            function trimEnd(string, chars, guard) {
+              string = toString2(string);
+              if (string && (guard || chars === undefined$1)) {
+                return string.slice(0, trimmedEndIndex2(string) + 1);
+              }
+              if (!string || !(chars = baseToString2(chars))) {
+                return string;
+              }
+              var strSymbols = stringToArray(string), end = charsEndIndex(strSymbols, stringToArray(chars)) + 1;
+              return castSlice(strSymbols, 0, end).join("");
+            }
+            function trimStart(string, chars, guard) {
+              string = toString2(string);
+              if (string && (guard || chars === undefined$1)) {
+                return string.replace(reTrimStart2, "");
+              }
+              if (!string || !(chars = baseToString2(chars))) {
+                return string;
+              }
+              var strSymbols = stringToArray(string), start = charsStartIndex(strSymbols, stringToArray(chars));
+              return castSlice(strSymbols, start).join("");
+            }
+            function truncate(string, options) {
+              var length = DEFAULT_TRUNC_LENGTH, omission = DEFAULT_TRUNC_OMISSION;
+              if (isObject2(options)) {
+                var separator = "separator" in options ? options.separator : separator;
+                length = "length" in options ? toInteger2(options.length) : length;
+                omission = "omission" in options ? baseToString2(options.omission) : omission;
+              }
+              string = toString2(string);
+              var strLength = string.length;
+              if (hasUnicode(string)) {
+                var strSymbols = stringToArray(string);
+                strLength = strSymbols.length;
+              }
+              if (length >= strLength) {
+                return string;
+              }
+              var end = length - stringSize(omission);
+              if (end < 1) {
+                return omission;
+              }
+              var result2 = strSymbols ? castSlice(strSymbols, 0, end).join("") : string.slice(0, end);
+              if (separator === undefined$1) {
+                return result2 + omission;
+              }
+              if (strSymbols) {
+                end += result2.length - end;
+              }
+              if (isRegExp(separator)) {
+                if (string.slice(end).search(separator)) {
+                  var match, substring = result2;
+                  if (!separator.global) {
+                    separator = RegExp2(separator.source, toString2(reFlags.exec(separator)) + "g");
+                  }
+                  separator.lastIndex = 0;
+                  while (match = separator.exec(substring)) {
+                    var newEnd = match.index;
+                  }
+                  result2 = result2.slice(0, newEnd === undefined$1 ? end : newEnd);
+                }
+              } else if (string.indexOf(baseToString2(separator), end) != end) {
+                var index = result2.lastIndexOf(separator);
+                if (index > -1) {
+                  result2 = result2.slice(0, index);
+                }
+              }
+              return result2 + omission;
+            }
+            function unescape2(string) {
+              string = toString2(string);
+              return string && reHasEscapedHtml.test(string) ? string.replace(reEscapedHtml, unescapeHtmlChar) : string;
+            }
+            var upperCase = createCompounder(function(result2, word, index) {
+              return result2 + (index ? " " : "") + word.toUpperCase();
+            });
+            var upperFirst = createCaseFirst("toUpperCase");
+            function words(string, pattern, guard) {
+              string = toString2(string);
+              pattern = guard ? undefined$1 : pattern;
+              if (pattern === undefined$1) {
+                return hasUnicodeWord(string) ? unicodeWords(string) : asciiWords(string);
+              }
+              return string.match(pattern) || [];
+            }
+            var attempt = baseRest2(function(func, args) {
+              try {
+                return apply2(func, undefined$1, args);
+              } catch (e) {
+                return isError(e) ? e : new Error2(e);
+              }
+            });
+            var bindAll = flatRest(function(object, methodNames) {
+              arrayEach(methodNames, function(key) {
+                key = toKey2(key);
+                baseAssignValue(object, key, bind(object[key], object));
+              });
+              return object;
+            });
+            function cond(pairs) {
+              var length = pairs == null ? 0 : pairs.length, toIteratee = getIteratee();
+              pairs = !length ? [] : arrayMap2(pairs, function(pair) {
+                if (typeof pair[1] != "function") {
+                  throw new TypeError2(FUNC_ERROR_TEXT2);
+                }
+                return [toIteratee(pair[0]), pair[1]];
+              });
+              return baseRest2(function(args) {
+                var index = -1;
+                while (++index < length) {
+                  var pair = pairs[index];
+                  if (apply2(pair[0], this, args)) {
+                    return apply2(pair[1], this, args);
+                  }
+                }
+              });
+            }
+            function conforms(source) {
+              return baseConforms(baseClone(source, CLONE_DEEP_FLAG));
+            }
+            function constant2(value) {
+              return function() {
+                return value;
+              };
+            }
+            function defaultTo(value, defaultValue) {
+              return value == null || value !== value ? defaultValue : value;
+            }
+            var flow = createFlow();
+            var flowRight = createFlow(true);
+            function identity2(value) {
+              return value;
+            }
+            function iteratee(func) {
+              return baseIteratee2(typeof func == "function" ? func : baseClone(func, CLONE_DEEP_FLAG));
+            }
+            function matches(source) {
+              return baseMatches2(baseClone(source, CLONE_DEEP_FLAG));
+            }
+            function matchesProperty(path, srcValue) {
+              return baseMatchesProperty2(path, baseClone(srcValue, CLONE_DEEP_FLAG));
+            }
+            var method = baseRest2(function(path, args) {
+              return function(object) {
+                return baseInvoke2(object, path, args);
+              };
+            });
+            var methodOf = baseRest2(function(object, args) {
+              return function(path) {
+                return baseInvoke2(object, path, args);
+              };
+            });
+            function mixin(object, source, options) {
+              var props = keys2(source), methodNames = baseFunctions(source, props);
+              if (options == null && !(isObject2(source) && (methodNames.length || !props.length))) {
+                options = source;
+                source = object;
+                object = this;
+                methodNames = baseFunctions(source, keys2(source));
+              }
+              var chain2 = !(isObject2(options) && "chain" in options) || !!options.chain, isFunc = isFunction2(object);
+              arrayEach(methodNames, function(methodName) {
+                var func = source[methodName];
+                object[methodName] = func;
+                if (isFunc) {
+                  object.prototype[methodName] = function() {
+                    var chainAll = this.__chain__;
+                    if (chain2 || chainAll) {
+                      var result2 = object(this.__wrapped__), actions = result2.__actions__ = copyArray(this.__actions__);
+                      actions.push({ "func": func, "args": arguments, "thisArg": object });
+                      result2.__chain__ = chainAll;
+                      return result2;
+                    }
+                    return func.apply(object, arrayPush2([this.value()], arguments));
+                  };
+                }
+              });
+              return object;
+            }
+            function noConflict() {
+              if (root2._ === this) {
+                root2._ = oldDash;
+              }
+              return this;
+            }
+            function noop2() {
+            }
+            function nthArg(n) {
+              n = toInteger2(n);
+              return baseRest2(function(args) {
+                return baseNth(args, n);
+              });
+            }
+            var over = createOver(arrayMap2);
+            var overEvery = createOver(arrayEvery);
+            var overSome = createOver(arraySome2);
+            function property2(path) {
+              return isKey2(path) ? baseProperty2(toKey2(path)) : basePropertyDeep2(path);
+            }
+            function propertyOf(object) {
+              return function(path) {
+                return object == null ? undefined$1 : baseGet2(object, path);
+              };
+            }
+            var range = createRange();
+            var rangeRight = createRange(true);
+            function stubArray2() {
+              return [];
+            }
+            function stubFalse2() {
+              return false;
+            }
+            function stubObject() {
+              return {};
+            }
+            function stubString() {
+              return "";
+            }
+            function stubTrue() {
+              return true;
+            }
+            function times(n, iteratee2) {
+              n = toInteger2(n);
+              if (n < 1 || n > MAX_SAFE_INTEGER2) {
+                return [];
+              }
+              var index = MAX_ARRAY_LENGTH, length = nativeMin2(n, MAX_ARRAY_LENGTH);
+              iteratee2 = getIteratee(iteratee2);
+              n -= MAX_ARRAY_LENGTH;
+              var result2 = baseTimes2(length, iteratee2);
+              while (++index < n) {
+                iteratee2(index);
+              }
+              return result2;
+            }
+            function toPath(value) {
+              if (isArray2(value)) {
+                return arrayMap2(value, toKey2);
+              }
+              return isSymbol2(value) ? [value] : copyArray(stringToPath2(toString2(value)));
+            }
+            function uniqueId(prefix) {
+              var id = ++idCounter;
+              return toString2(prefix) + id;
+            }
+            var add = createMathOperation(function(augend, addend) {
+              return augend + addend;
+            }, 0);
+            var ceil = createRound2("ceil");
+            var divide = createMathOperation(function(dividend, divisor) {
+              return dividend / divisor;
+            }, 1);
+            var floor = createRound2("floor");
+            function max(array) {
+              return array && array.length ? baseExtremum(array, identity2, baseGt) : undefined$1;
+            }
+            function maxBy(array, iteratee2) {
+              return array && array.length ? baseExtremum(array, getIteratee(iteratee2, 2), baseGt) : undefined$1;
+            }
+            function mean(array) {
+              return baseMean(array, identity2);
+            }
+            function meanBy(array, iteratee2) {
+              return baseMean(array, getIteratee(iteratee2, 2));
+            }
+            function min(array) {
+              return array && array.length ? baseExtremum(array, identity2, baseLt) : undefined$1;
+            }
+            function minBy(array, iteratee2) {
+              return array && array.length ? baseExtremum(array, getIteratee(iteratee2, 2), baseLt) : undefined$1;
+            }
+            var multiply = createMathOperation(function(multiplier, multiplicand) {
+              return multiplier * multiplicand;
+            }, 1);
+            var round2 = createRound2("round");
+            var subtract = createMathOperation(function(minuend, subtrahend) {
+              return minuend - subtrahend;
+            }, 0);
+            function sum(array) {
+              return array && array.length ? baseSum(array, identity2) : 0;
+            }
+            function sumBy(array, iteratee2) {
+              return array && array.length ? baseSum(array, getIteratee(iteratee2, 2)) : 0;
+            }
+            lodash2.after = after;
+            lodash2.ary = ary;
+            lodash2.assign = assign;
+            lodash2.assignIn = assignIn;
+            lodash2.assignInWith = assignInWith;
+            lodash2.assignWith = assignWith;
+            lodash2.at = at;
+            lodash2.before = before;
+            lodash2.bind = bind;
+            lodash2.bindAll = bindAll;
+            lodash2.bindKey = bindKey;
+            lodash2.castArray = castArray;
+            lodash2.chain = chain;
+            lodash2.chunk = chunk;
+            lodash2.compact = compact;
+            lodash2.concat = concat;
+            lodash2.cond = cond;
+            lodash2.conforms = conforms;
+            lodash2.constant = constant2;
+            lodash2.countBy = countBy;
+            lodash2.create = create;
+            lodash2.curry = curry;
+            lodash2.curryRight = curryRight;
+            lodash2.debounce = debounce2;
+            lodash2.defaults = defaults;
+            lodash2.defaultsDeep = defaultsDeep;
+            lodash2.defer = defer;
+            lodash2.delay = delay2;
+            lodash2.difference = difference;
+            lodash2.differenceBy = differenceBy;
+            lodash2.differenceWith = differenceWith;
+            lodash2.drop = drop;
+            lodash2.dropRight = dropRight;
+            lodash2.dropRightWhile = dropRightWhile;
+            lodash2.dropWhile = dropWhile;
+            lodash2.fill = fill;
+            lodash2.filter = filter;
+            lodash2.flatMap = flatMap;
+            lodash2.flatMapDeep = flatMapDeep;
+            lodash2.flatMapDepth = flatMapDepth;
+            lodash2.flatten = flatten;
+            lodash2.flattenDeep = flattenDeep;
+            lodash2.flattenDepth = flattenDepth;
+            lodash2.flip = flip;
+            lodash2.flow = flow;
+            lodash2.flowRight = flowRight;
+            lodash2.fromPairs = fromPairs;
+            lodash2.functions = functions;
+            lodash2.functionsIn = functionsIn;
+            lodash2.groupBy = groupBy;
+            lodash2.initial = initial;
+            lodash2.intersection = intersection;
+            lodash2.intersectionBy = intersectionBy;
+            lodash2.intersectionWith = intersectionWith;
+            lodash2.invert = invert;
+            lodash2.invertBy = invertBy;
+            lodash2.invokeMap = invokeMap;
+            lodash2.iteratee = iteratee;
+            lodash2.keyBy = keyBy;
+            lodash2.keys = keys2;
+            lodash2.keysIn = keysIn;
+            lodash2.map = map2;
+            lodash2.mapKeys = mapKeys;
+            lodash2.mapValues = mapValues;
+            lodash2.matches = matches;
+            lodash2.matchesProperty = matchesProperty;
+            lodash2.memoize = memoize2;
+            lodash2.merge = merge;
+            lodash2.mergeWith = mergeWith;
+            lodash2.method = method;
+            lodash2.methodOf = methodOf;
+            lodash2.mixin = mixin;
+            lodash2.negate = negate;
+            lodash2.nthArg = nthArg;
+            lodash2.omit = omit;
+            lodash2.omitBy = omitBy;
+            lodash2.once = once;
+            lodash2.orderBy = orderBy;
+            lodash2.over = over;
+            lodash2.overArgs = overArgs;
+            lodash2.overEvery = overEvery;
+            lodash2.overSome = overSome;
+            lodash2.partial = partial;
+            lodash2.partialRight = partialRight;
+            lodash2.partition = partition;
+            lodash2.pick = pick;
+            lodash2.pickBy = pickBy;
+            lodash2.property = property2;
+            lodash2.propertyOf = propertyOf;
+            lodash2.pull = pull;
+            lodash2.pullAll = pullAll;
+            lodash2.pullAllBy = pullAllBy;
+            lodash2.pullAllWith = pullAllWith;
+            lodash2.pullAt = pullAt;
+            lodash2.range = range;
+            lodash2.rangeRight = rangeRight;
+            lodash2.rearg = rearg;
+            lodash2.reject = reject;
+            lodash2.remove = remove2;
+            lodash2.rest = rest;
+            lodash2.reverse = reverse;
+            lodash2.sampleSize = sampleSize;
+            lodash2.set = set;
+            lodash2.setWith = setWith;
+            lodash2.shuffle = shuffle;
+            lodash2.slice = slice;
+            lodash2.sortBy = sortBy;
+            lodash2.sortedUniq = sortedUniq;
+            lodash2.sortedUniqBy = sortedUniqBy;
+            lodash2.split = split;
+            lodash2.spread = spread;
+            lodash2.tail = tail;
+            lodash2.take = take2;
+            lodash2.takeRight = takeRight;
+            lodash2.takeRightWhile = takeRightWhile;
+            lodash2.takeWhile = takeWhile;
+            lodash2.tap = tap;
+            lodash2.throttle = throttle;
+            lodash2.thru = thru;
+            lodash2.toArray = toArray2;
+            lodash2.toPairs = toPairs;
+            lodash2.toPairsIn = toPairsIn;
+            lodash2.toPath = toPath;
+            lodash2.toPlainObject = toPlainObject;
+            lodash2.transform = transform;
+            lodash2.unary = unary;
+            lodash2.union = union;
+            lodash2.unionBy = unionBy;
+            lodash2.unionWith = unionWith;
+            lodash2.uniq = uniq2;
+            lodash2.uniqBy = uniqBy;
+            lodash2.uniqWith = uniqWith;
+            lodash2.unset = unset;
+            lodash2.unzip = unzip;
+            lodash2.unzipWith = unzipWith;
+            lodash2.update = update;
+            lodash2.updateWith = updateWith;
+            lodash2.values = values;
+            lodash2.valuesIn = valuesIn;
+            lodash2.without = without;
+            lodash2.words = words;
+            lodash2.wrap = wrap;
+            lodash2.xor = xor;
+            lodash2.xorBy = xorBy;
+            lodash2.xorWith = xorWith;
+            lodash2.zip = zip;
+            lodash2.zipObject = zipObject;
+            lodash2.zipObjectDeep = zipObjectDeep;
+            lodash2.zipWith = zipWith;
+            lodash2.entries = toPairs;
+            lodash2.entriesIn = toPairsIn;
+            lodash2.extend = assignIn;
+            lodash2.extendWith = assignInWith;
+            mixin(lodash2, lodash2);
+            lodash2.add = add;
+            lodash2.attempt = attempt;
+            lodash2.camelCase = camelCase;
+            lodash2.capitalize = capitalize;
+            lodash2.ceil = ceil;
+            lodash2.clamp = clamp2;
+            lodash2.clone = clone;
+            lodash2.cloneDeep = cloneDeep;
+            lodash2.cloneDeepWith = cloneDeepWith;
+            lodash2.cloneWith = cloneWith;
+            lodash2.conformsTo = conformsTo;
+            lodash2.deburr = deburr;
+            lodash2.defaultTo = defaultTo;
+            lodash2.divide = divide;
+            lodash2.endsWith = endsWith;
+            lodash2.eq = eq2;
+            lodash2.escape = escape2;
+            lodash2.escapeRegExp = escapeRegExp;
+            lodash2.every = every;
+            lodash2.find = find;
+            lodash2.findIndex = findIndex;
+            lodash2.findKey = findKey;
+            lodash2.findLast = findLast;
+            lodash2.findLastIndex = findLastIndex;
+            lodash2.findLastKey = findLastKey;
+            lodash2.floor = floor;
+            lodash2.forEach = forEach;
+            lodash2.forEachRight = forEachRight;
+            lodash2.forIn = forIn;
+            lodash2.forInRight = forInRight;
+            lodash2.forOwn = forOwn;
+            lodash2.forOwnRight = forOwnRight;
+            lodash2.get = get2;
+            lodash2.gt = gt;
+            lodash2.gte = gte;
+            lodash2.has = has;
+            lodash2.hasIn = hasIn2;
+            lodash2.head = head2;
+            lodash2.identity = identity2;
+            lodash2.includes = includes;
+            lodash2.indexOf = indexOf;
+            lodash2.inRange = inRange;
+            lodash2.invoke = invoke2;
+            lodash2.isArguments = isArguments2;
+            lodash2.isArray = isArray2;
+            lodash2.isArrayBuffer = isArrayBuffer;
+            lodash2.isArrayLike = isArrayLike2;
+            lodash2.isArrayLikeObject = isArrayLikeObject;
+            lodash2.isBoolean = isBoolean2;
+            lodash2.isBuffer = isBuffer2;
+            lodash2.isDate = isDate;
+            lodash2.isElement = isElement;
+            lodash2.isEmpty = isEmpty;
+            lodash2.isEqual = isEqual;
+            lodash2.isEqualWith = isEqualWith;
+            lodash2.isError = isError;
+            lodash2.isFinite = isFinite2;
+            lodash2.isFunction = isFunction2;
+            lodash2.isInteger = isInteger;
+            lodash2.isLength = isLength2;
+            lodash2.isMap = isMap;
+            lodash2.isMatch = isMatch;
+            lodash2.isMatchWith = isMatchWith;
+            lodash2.isNaN = isNaN2;
+            lodash2.isNative = isNative;
+            lodash2.isNil = isNil2;
+            lodash2.isNull = isNull;
+            lodash2.isNumber = isNumber2;
+            lodash2.isObject = isObject2;
+            lodash2.isObjectLike = isObjectLike2;
+            lodash2.isPlainObject = isPlainObject2;
+            lodash2.isRegExp = isRegExp;
+            lodash2.isSafeInteger = isSafeInteger;
+            lodash2.isSet = isSet;
+            lodash2.isString = isString2;
+            lodash2.isSymbol = isSymbol2;
+            lodash2.isTypedArray = isTypedArray2;
+            lodash2.isUndefined = isUndefined2;
+            lodash2.isWeakMap = isWeakMap;
+            lodash2.isWeakSet = isWeakSet;
+            lodash2.join = join;
+            lodash2.kebabCase = kebabCase;
+            lodash2.last = last2;
+            lodash2.lastIndexOf = lastIndexOf;
+            lodash2.lowerCase = lowerCase;
+            lodash2.lowerFirst = lowerFirst;
+            lodash2.lt = lt;
+            lodash2.lte = lte;
+            lodash2.max = max;
+            lodash2.maxBy = maxBy;
+            lodash2.mean = mean;
+            lodash2.meanBy = meanBy;
+            lodash2.min = min;
+            lodash2.minBy = minBy;
+            lodash2.stubArray = stubArray2;
+            lodash2.stubFalse = stubFalse2;
+            lodash2.stubObject = stubObject;
+            lodash2.stubString = stubString;
+            lodash2.stubTrue = stubTrue;
+            lodash2.multiply = multiply;
+            lodash2.nth = nth;
+            lodash2.noConflict = noConflict;
+            lodash2.noop = noop2;
+            lodash2.now = now;
+            lodash2.pad = pad;
+            lodash2.padEnd = padEnd;
+            lodash2.padStart = padStart;
+            lodash2.parseInt = parseInt2;
+            lodash2.random = random;
+            lodash2.reduce = reduce;
+            lodash2.reduceRight = reduceRight;
+            lodash2.repeat = repeat;
+            lodash2.replace = replace;
+            lodash2.result = result;
+            lodash2.round = round2;
+            lodash2.runInContext = runInContext2;
+            lodash2.sample = sample;
+            lodash2.size = size;
+            lodash2.snakeCase = snakeCase;
+            lodash2.some = some;
+            lodash2.sortedIndex = sortedIndex;
+            lodash2.sortedIndexBy = sortedIndexBy;
+            lodash2.sortedIndexOf = sortedIndexOf;
+            lodash2.sortedLastIndex = sortedLastIndex;
+            lodash2.sortedLastIndexBy = sortedLastIndexBy;
+            lodash2.sortedLastIndexOf = sortedLastIndexOf;
+            lodash2.startCase = startCase;
+            lodash2.startsWith = startsWith;
+            lodash2.subtract = subtract;
+            lodash2.sum = sum;
+            lodash2.sumBy = sumBy;
+            lodash2.template = template;
+            lodash2.times = times;
+            lodash2.toFinite = toFinite2;
+            lodash2.toInteger = toInteger2;
+            lodash2.toLength = toLength;
+            lodash2.toLower = toLower;
+            lodash2.toNumber = toNumber2;
+            lodash2.toSafeInteger = toSafeInteger;
+            lodash2.toString = toString2;
+            lodash2.toUpper = toUpper;
+            lodash2.trim = trim;
+            lodash2.trimEnd = trimEnd;
+            lodash2.trimStart = trimStart;
+            lodash2.truncate = truncate;
+            lodash2.unescape = unescape2;
+            lodash2.uniqueId = uniqueId;
+            lodash2.upperCase = upperCase;
+            lodash2.upperFirst = upperFirst;
+            lodash2.each = forEach;
+            lodash2.eachRight = forEachRight;
+            lodash2.first = head2;
+            mixin(lodash2, (function() {
+              var source = {};
+              baseForOwn2(lodash2, function(func, methodName) {
+                if (!hasOwnProperty2.call(lodash2.prototype, methodName)) {
+                  source[methodName] = func;
+                }
+              });
+              return source;
+            })(), { "chain": false });
+            lodash2.VERSION = VERSION;
+            arrayEach(["bind", "bindKey", "curry", "curryRight", "partial", "partialRight"], function(methodName) {
+              lodash2[methodName].placeholder = lodash2;
+            });
+            arrayEach(["drop", "take"], function(methodName, index) {
+              LazyWrapper.prototype[methodName] = function(n) {
+                n = n === undefined$1 ? 1 : nativeMax2(toInteger2(n), 0);
+                var result2 = this.__filtered__ && !index ? new LazyWrapper(this) : this.clone();
+                if (result2.__filtered__) {
+                  result2.__takeCount__ = nativeMin2(n, result2.__takeCount__);
+                } else {
+                  result2.__views__.push({
+                    "size": nativeMin2(n, MAX_ARRAY_LENGTH),
+                    "type": methodName + (result2.__dir__ < 0 ? "Right" : "")
+                  });
+                }
+                return result2;
+              };
+              LazyWrapper.prototype[methodName + "Right"] = function(n) {
+                return this.reverse()[methodName](n).reverse();
+              };
+            });
+            arrayEach(["filter", "map", "takeWhile"], function(methodName, index) {
+              var type = index + 1, isFilter = type == LAZY_FILTER_FLAG || type == LAZY_WHILE_FLAG;
+              LazyWrapper.prototype[methodName] = function(iteratee2) {
+                var result2 = this.clone();
+                result2.__iteratees__.push({
+                  "iteratee": getIteratee(iteratee2, 3),
+                  "type": type
+                });
+                result2.__filtered__ = result2.__filtered__ || isFilter;
+                return result2;
+              };
+            });
+            arrayEach(["head", "last"], function(methodName, index) {
+              var takeName = "take" + (index ? "Right" : "");
+              LazyWrapper.prototype[methodName] = function() {
+                return this[takeName](1).value()[0];
+              };
+            });
+            arrayEach(["initial", "tail"], function(methodName, index) {
+              var dropName = "drop" + (index ? "" : "Right");
+              LazyWrapper.prototype[methodName] = function() {
+                return this.__filtered__ ? new LazyWrapper(this) : this[dropName](1);
+              };
+            });
+            LazyWrapper.prototype.compact = function() {
+              return this.filter(identity2);
+            };
+            LazyWrapper.prototype.find = function(predicate) {
+              return this.filter(predicate).head();
+            };
+            LazyWrapper.prototype.findLast = function(predicate) {
+              return this.reverse().find(predicate);
+            };
+            LazyWrapper.prototype.invokeMap = baseRest2(function(path, args) {
+              if (typeof path == "function") {
+                return new LazyWrapper(this);
+              }
+              return this.map(function(value) {
+                return baseInvoke2(value, path, args);
+              });
+            });
+            LazyWrapper.prototype.reject = function(predicate) {
+              return this.filter(negate(getIteratee(predicate)));
+            };
+            LazyWrapper.prototype.slice = function(start, end) {
+              start = toInteger2(start);
+              var result2 = this;
+              if (result2.__filtered__ && (start > 0 || end < 0)) {
+                return new LazyWrapper(result2);
+              }
+              if (start < 0) {
+                result2 = result2.takeRight(-start);
+              } else if (start) {
+                result2 = result2.drop(start);
+              }
+              if (end !== undefined$1) {
+                end = toInteger2(end);
+                result2 = end < 0 ? result2.dropRight(-end) : result2.take(end - start);
+              }
+              return result2;
+            };
+            LazyWrapper.prototype.takeRightWhile = function(predicate) {
+              return this.reverse().takeWhile(predicate).reverse();
+            };
+            LazyWrapper.prototype.toArray = function() {
+              return this.take(MAX_ARRAY_LENGTH);
+            };
+            baseForOwn2(LazyWrapper.prototype, function(func, methodName) {
+              var checkIteratee = /^(?:filter|find|map|reject)|While$/.test(methodName), isTaker = /^(?:head|last)$/.test(methodName), lodashFunc = lodash2[isTaker ? "take" + (methodName == "last" ? "Right" : "") : methodName], retUnwrapped = isTaker || /^find/.test(methodName);
+              if (!lodashFunc) {
+                return;
+              }
+              lodash2.prototype[methodName] = function() {
+                var value = this.__wrapped__, args = isTaker ? [1] : arguments, isLazy = value instanceof LazyWrapper, iteratee2 = args[0], useLazy = isLazy || isArray2(value);
+                var interceptor = function(value2) {
+                  var result3 = lodashFunc.apply(lodash2, arrayPush2([value2], args));
+                  return isTaker && chainAll ? result3[0] : result3;
+                };
+                if (useLazy && checkIteratee && typeof iteratee2 == "function" && iteratee2.length != 1) {
+                  isLazy = useLazy = false;
+                }
+                var chainAll = this.__chain__, isHybrid = !!this.__actions__.length, isUnwrapped = retUnwrapped && !chainAll, onlyLazy = isLazy && !isHybrid;
+                if (!retUnwrapped && useLazy) {
+                  value = onlyLazy ? value : new LazyWrapper(this);
+                  var result2 = func.apply(value, args);
+                  result2.__actions__.push({ "func": thru, "args": [interceptor], "thisArg": undefined$1 });
+                  return new LodashWrapper(result2, chainAll);
+                }
+                if (isUnwrapped && onlyLazy) {
+                  return func.apply(this, args);
+                }
+                result2 = this.thru(interceptor);
+                return isUnwrapped ? isTaker ? result2.value()[0] : result2.value() : result2;
+              };
+            });
+            arrayEach(["pop", "push", "shift", "sort", "splice", "unshift"], function(methodName) {
+              var func = arrayProto2[methodName], chainName = /^(?:push|sort|unshift)$/.test(methodName) ? "tap" : "thru", retUnwrapped = /^(?:pop|shift)$/.test(methodName);
+              lodash2.prototype[methodName] = function() {
+                var args = arguments;
+                if (retUnwrapped && !this.__chain__) {
+                  var value = this.value();
+                  return func.apply(isArray2(value) ? value : [], args);
+                }
+                return this[chainName](function(value2) {
+                  return func.apply(isArray2(value2) ? value2 : [], args);
+                });
+              };
+            });
+            baseForOwn2(LazyWrapper.prototype, function(func, methodName) {
+              var lodashFunc = lodash2[methodName];
+              if (lodashFunc) {
+                var key = lodashFunc.name + "";
+                if (!hasOwnProperty2.call(realNames, key)) {
+                  realNames[key] = [];
+                }
+                realNames[key].push({ "name": methodName, "func": lodashFunc });
+              }
+            });
+            realNames[createHybrid(undefined$1, WRAP_BIND_KEY_FLAG).name] = [{
+              "name": "wrapper",
+              "func": undefined$1
+            }];
+            LazyWrapper.prototype.clone = lazyClone;
+            LazyWrapper.prototype.reverse = lazyReverse;
+            LazyWrapper.prototype.value = lazyValue;
+            lodash2.prototype.at = wrapperAt;
+            lodash2.prototype.chain = wrapperChain;
+            lodash2.prototype.commit = wrapperCommit;
+            lodash2.prototype.next = wrapperNext;
+            lodash2.prototype.plant = wrapperPlant;
+            lodash2.prototype.reverse = wrapperReverse;
+            lodash2.prototype.toJSON = lodash2.prototype.valueOf = lodash2.prototype.value = wrapperValue;
+            lodash2.prototype.first = lodash2.prototype.head;
+            if (symIterator) {
+              lodash2.prototype[symIterator] = wrapperToIterator;
+            }
+            return lodash2;
+          });
+          var _ = runInContext();
+          if (freeModule2) {
+            (freeModule2.exports = _)._ = _;
+            freeExports2._ = _;
+          } else {
+            root2._ = _;
+          }
+        }).call(lodash);
+      })(lodash$1, lodash$1.exports);
+      return lodash$1.exports;
+    }
+    var lodashExports = requireLodash();
+    function Bonus({ user }) {
       const { weekStart: lastWeekStart } = getLastSundayToSaturdayDates();
       const { weeklySummary } = useMainStore(user.data.build);
       const lastWeeklySummary = user.data.weeklySummary?.find((item) => {
         return item.data.weekStart === lastWeekStart.toISOString();
       });
-      const bonus = weeklySummary?.data.bonuses?.[0] || { Amount: 0 };
+      const bonuses = weeklySummary?.data?.bonuses ?? [];
+      const Amount = lodashExports.sumBy(bonuses, (bonus) => {
+        return bonus.Amount;
+      });
       const potentialBonus = lastWeeklySummary?.data.potentialBonus || 0;
-      const isRed = bonus?.Amount > 0 && bonus?.Amount < potentialBonus;
-      const isGreen = bonus?.Amount > 0 && bonus?.Amount >= potentialBonus;
+      const isRed = Amount > 0 && Amount < potentialBonus;
+      const isGreen = Amount > 0 && Amount >= potentialBonus;
       return /* @__PURE__ */ jsxRuntimeExports.jsx(TableCell, { children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx(
           "span",
@@ -48536,7 +50787,7 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
               "text-green-dark": isGreen,
               "text-red-dark": isRed
             }),
-            children: toMoney(bonus?.Amount, 0)
+            children: toMoney(Amount, 0)
           }
         ),
         /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "-" }),
@@ -48545,18 +50796,6 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
           toMoney(potentialBonus, 0)
         ] })
       ] }) });
-    }
-    function Bonus({ user }) {
-      return /* @__PURE__ */ jsxRuntimeExports.jsx(TableCell, { className: "md:hidden", user, collapsing: true, children: /* @__PURE__ */ jsxRuntimeExports.jsx(
-        Popup,
-        {
-          position: "right center",
-          trigger: /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: user.data.version }),
-          flowing: true,
-          disabled: !user.data.codePushVersion,
-          children: /* @__PURE__ */ jsxRuntimeExports.jsx(Popup.Content, { children: /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-green-light", children: user.data.codePushVersion }) })
-        }
-      ) });
     }
     function Main() {
       const {
@@ -48605,16 +50844,9 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
         {
           name: /* @__PURE__ */ jsxRuntimeExports.jsx(jsxRuntimeExports.Fragment, { children: "Bonus" }),
           render: (user) => {
-            return /* @__PURE__ */ jsxRuntimeExports.jsx(Bonus$1, { user });
-          },
-          className: "w-[50px]"
-        },
-        {
-          name: /* @__PURE__ */ jsxRuntimeExports.jsx(jsxRuntimeExports.Fragment, { children: "Version" }),
-          render: (user) => {
             return /* @__PURE__ */ jsxRuntimeExports.jsx(Bonus, { user });
           },
-          className: "w-[70px]"
+          className: "w-[50px]"
         },
         /* two last*/
         {
@@ -48704,7 +50936,7 @@ ${s2}` }))), `v2.${this.hasher(s2, this.secretKey)}`.replace(/\+/g, "-").replace
         ] })
       ] });
     }
-    const version = "1.0.246";
+    const version = "1.0.247";
     function App() {
       const [appReady, setAppReady] = reactExports.useState(false);
       reactExports.useEffect(() => {
